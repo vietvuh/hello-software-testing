@@ -12,7 +12,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 | UI library | React 19 | Requirement (REQ-CON-02) |
 | Build tool and dev server | Vite (dev server on port 3000) | Fast, simple, React + TS support |
 | Components | MUI (Material UI) v7+ with a Material 3 theme | Mature React Material library; M3 roles, type scale and shapes via `createTheme` (REQ-NFR-04) |
-| Routing | React Router, hash routes (`/`, `/#login`, `/#profile`) | DEC-03 |
+| Routing | React Router, hash routes (`/`, `/#/login`, `/#/profile`) | DEC-03 |
 | Authentication | `@auth0/auth0-react` (`cacheLocation: "memory"`, `useRefreshTokens: true`) | Auth Code + PKCE, silent login (FT-8, FT-13) |
 | Data fetching | TanStack Query + a thin `fetch` wrapper | Caching, retries, loading and error states |
 | Config validation | Zod | Fail clearly on a bad `config.json` |

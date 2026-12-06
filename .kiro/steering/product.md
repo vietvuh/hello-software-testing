@@ -25,8 +25,8 @@ testing story.
 | Page | URL | Who | Behaviour |
 | --- | --- | --- | --- |
 | Landing | `http://<frontend:port>/` | everyone | Visitor: calls `GET /backend/v0/hello`, shows its `message`; top banner shows a **Login** button. Signed-in user: calls `GET /backend/v0/greeting`, shows its `message`; banner shows **Profile** and **Logout**. |
-| Login | `http://<frontend:port>/#login` | visitor | Shows a **Login** button that redirects to the Auth0 login page (OIDC Authorization Code flow with PKCE). On success the user lands back on `/`. |
-| Profile | `http://<frontend:port>/#profile` | signed-in user | Shows the user information carried in the Auth0 ID token (JWT), e.g. name, email, picture. |
+| Login | `http://<frontend:port>/#/login` | visitor | Shows a **Login** button that redirects to the Auth0 login page (OIDC Authorization Code flow with PKCE). On success the user lands back on `/`. |
+| Profile | `http://<frontend:port>/#/profile` | signed-in user | Shows the user information carried in the Auth0 ID token (JWT), e.g. name, email, picture. |
 
 - **Logout** clears the tokens from memory, ends the Auth0 session and returns to the
   visitor view of `/`.

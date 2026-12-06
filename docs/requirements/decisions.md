@@ -20,7 +20,7 @@
 | DEC-16 | 2026-12-06 | The `config.json` backend URL key is `backendUrl`. | Agreed | REQ-APP-12 |
 | DEC-17 | 2026-12-06 | `config.json` defaults live in `frontend/public/config.json` (React/Vite convention); Docker Compose or a Kubernetes ConfigMap injects the real file at runtime. Replaces the original "config folder". | Agreed | REQ-APP-12 |
 | DEC-18 | 2026-12-06 | Frontend uses Node.js 26 LTS (local, CI, Docker build stage). | Agreed | REQ-CON-02, FT-2 |
-| DEC-19 | 2026-12-06 | Follow React Router's hash URL format: `/#/login` and `/#/profile` (not `/#login`). No extra redirect from the old form. | Agreed | REQ-APP-15, 17, 22 |
+| DEC-19 | 2026-12-06 | Follow React Router's hash URL format: `/#/login` and `/#/profile` (not `/#/login`). No extra redirect from the old form. | Agreed | REQ-APP-15, 17, 22 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
@@ -31,6 +31,6 @@
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
 | OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |
 | OQ-10 | Login button label on the login page: "Login" or "Login with Auth0"? | "Login". | REQ-APP-15 |
-| OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
+| OQ-11 | After signing in from the Profile redirect, return to `/#/profile` or always to `/`? | Return to `/#/profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |

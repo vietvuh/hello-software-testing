@@ -64,7 +64,7 @@ Repo-level files used by the frontend: `.gitattributes` (LF) at the root,
 - `api/client.ts` builds URLs from `config.backendUrl`; for private calls it gets the token
   with `getAccessTokenSilently()` and sets `Authorization: Bearer`. A 401 signs the user out.
 - Landing: visitor → `useQuery(['hello'])`; signed in → `useQuery(['greeting'])`.
-- Profile: `RequireAuth` guard → redirect to `/#login` when signed out (FT-10); claims from
+- Profile: `RequireAuth` guard → redirect to `/#/login` when signed out (FT-10); claims from
   `useAuth0().user` (FT-11).
 
 ## Material 3 theme

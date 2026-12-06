@@ -29,7 +29,7 @@ OQ-12.
 ```gherkin
 Scenario: Show user information
   Given I am signed in as the Auth0 test user "Test Student" with email test.student@example.com
-  When I open http://<frontend>/#profile
+  When I open http://<frontend>/#/profile
   Then I see the name "Test Student"
   And I see the email "test.student@example.com"
   And I see my avatar or my initials

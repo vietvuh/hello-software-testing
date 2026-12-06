@@ -68,7 +68,7 @@ Auth0 setup (one tenant, documented in `docs/design/`):
 
 Flow:
 
-1. User clicks **Login** on `/#login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
+1. User clicks **Login** on `/#/login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
    creates `state`, `nonce` and a PKCE verifier and redirects to Auth0 Universal Login with
    `audience`, `scope=openid profile email offline_access`.
 2. Auth0 redirects back to `http://localhost:3000/` with `code` and `state`. The SDK checks
@@ -93,7 +93,7 @@ or a top-level `prompt=none` redirect, never by moving refresh tokens to `localS
 Full frontend design: [frontend/design/design.md](../../frontend/design/design.md). Summary:
 
 
-- Hash routing: `/` landing, `/#login`, `/#profile`. `/#profile` redirects to `/#login`
+- Hash routing: `/` landing, `/#/login`, `/#/profile`. `/#/profile` redirects to `/#/login`
   when there is no token.
 - On start, `fetch('/config.json')` before rendering routes; values go into a React context.
 - Auth state comes from `Auth0Provider` (configured from `config.json`), memory cache only.
@@ -158,5 +158,5 @@ Follows the test pyramid from the talk.
 
 1. IdP: decided, Auth0 with its user pool issues tokens; the backend only verifies the JWT.
 2. Spelling in spec: `heath` read as `health`; "Welcome" is decided (DEC-11).
-3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
+3. Login URL: `/#/login` (hash routing, matching `/#/profile`) rather than `/login`.
 4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).

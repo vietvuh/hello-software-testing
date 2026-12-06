@@ -14,8 +14,8 @@ Login page.
 
 ## Scope
 
-1. Route guard on `/#profile`: if the user is not signed in (no valid tokens in memory, no
-   silent session restore), redirect to `/#login`.
+1. Route guard on `/#/profile`: if the user is not signed in (no valid tokens in memory, no
+   silent session restore), redirect to `/#/login`.
 2. While the auth state is still loading (e.g. silent login after reload, FT-13), show a loading
    indicator instead of redirecting too early.
 3. After signing in from that redirect, the user returns to the Profile page (proposed,
@@ -26,23 +26,23 @@ Login page.
 ```gherkin
 Scenario: Visitor is redirected to Login
   Given I am not signed in
-  When I open http://<frontend>/#profile
-  Then I am redirected to http://<frontend>/#login
+  When I open http://<frontend>/#/profile
+  Then I am redirected to http://<frontend>/#/login
 
 Scenario: Signed-in user stays on Profile
   Given I am signed in
-  When I open http://<frontend>/#profile
+  When I open http://<frontend>/#/profile
   Then the Profile page is shown
 
 Scenario: After logout Profile is no longer reachable
   Given I was signed in and I log out
-  When I open http://<frontend>/#profile
-  Then I am redirected to http://<frontend>/#login
+  When I open http://<frontend>/#/profile
+  Then I am redirected to http://<frontend>/#/login
 
 Scenario: Return to Profile after login (proposed)
-  Given I was redirected from /#profile to /#login
+  Given I was redirected from /#/profile to /#/login
   When I sign in successfully
-  Then I land on /#profile
+  Then I land on /#/profile
 ```
 
 ## Candidate stories
@@ -53,7 +53,7 @@ Scenario: Return to Profile after login (proposed)
 
 ## Test focus
 
-- State transition: visitor / loading / signed in / logged out × open `/#profile`.
+- State transition: visitor / loading / signed in / logged out × open `/#/profile`.
 - Page reload while signed in (tokens in memory are lost; silent restore or redirect).
 
 ## Dependencies
@@ -62,4 +62,4 @@ Scenario: Return to Profile after login (proposed)
 
 ## Open questions
 
-- OQ-11: after login from the redirect, return to `/#profile` or always to `/`?
+- OQ-11: after login from the redirect, return to `/#/profile` or always to `/`?

@@ -19,7 +19,7 @@ the top bar shows **Profile** and **Logout** instead of **Login**.
    FT-9.
 2. Frontend: when signed in, the landing page calls `/greeting` with the access token and
    shows its message instead of the welcome message.
-3. Top bar when signed in: **Profile** (to `/#profile`) and **Logout** (logout from FT-8).
+3. Top bar when signed in: **Profile** (to `/#/profile`) and **Logout** (logout from FT-8).
 4. On a fresh load, the signed-in view appears without a click when FT-13 restores the
    Auth0 session.
 5. If `/greeting` returns 401, the app signs the user out and shows the visitor view.
@@ -36,7 +36,7 @@ Scenario: Greeting for a signed-in user
 Scenario: Profile button
   Given I am signed in and on the landing page
   When I click "Profile"
-  Then the URL is http://<frontend>/#profile
+  Then the URL is http://<frontend>/#/profile
 
 Scenario: Greeting API success body
   Given a valid Auth0 access token for "Test Student"

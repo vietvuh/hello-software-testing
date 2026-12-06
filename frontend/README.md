@@ -22,8 +22,8 @@ request when the frontend changes.
 | Page | URL | Visitor | Signed in |
 | --- | --- | --- | --- |
 | Landing | `/` | Welcome message, **Login** button | "Hello <name>", **Profile** and **Logout** |
-| Login | `/#login` | **Login** button (Auth0) | Sent to `/` |
-| Profile | `/#profile` | Redirected to `/#login` | User information from the ID token |
+| Login | `/#/login` | **Login** button (Auth0) | Sent to `/` |
+| Profile | `/#/profile` | Redirected to `/#/login` | User information from the ID token |
 
 ## Build and run locally
 
@@ -104,7 +104,7 @@ root (EP-3, FT-6).
 3. Click **Profile**: your name, email and picture.
 4. Open a new tab on http://localhost:3000: you are signed in again without clicking (silent
    login, FT-13).
-5. **Logout**, then open http://localhost:3000/#profile: you are sent to the Login page.
+5. **Logout**, then open http://localhost:3000/#/profile: you are sent to the Login page.
 
 ### Troubleshooting
 

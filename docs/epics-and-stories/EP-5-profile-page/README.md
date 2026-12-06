@@ -13,8 +13,8 @@ token. Visitors who try to open the Profile page are sent to the Login page.
 
 ## Scope
 
-- In: the Profile page at `http://<frontend>/#profile`, its access rule (signed-in only,
-  otherwise redirect to `/#login`), and the user information shown from the JWT.
+- In: the Profile page at `http://<frontend>/#/profile`, its access rule (signed-in only,
+  otherwise redirect to `/#/login`), and the user information shown from the JWT.
 - Out: the **Profile** button in the top bar and the personal greeting on the landing page
   (EP-2, FT-12); login and logout themselves (EP-4, FT-8).
 
@@ -32,7 +32,7 @@ token. Visitors who try to open the Profile page are sent to the Login page.
 
 ## Test strategy
 
-- E2E (Playwright `@e2e`): visitor opening `/#profile` lands on `/#login`; signed-in test
+- E2E (Playwright `@e2e`): visitor opening `/#/profile` lands on `/#/login`; signed-in test
   user sees their name and email.
 - Unit (frontend): guard logic and claim rendering with fake tokens (missing claims, long
   names, no picture).

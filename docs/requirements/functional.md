@@ -27,9 +27,9 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-12 | A `config.json` (default in `frontend/public/`, replaced at runtime by Docker Compose or a Kubernetes ConfigMap) defines the backend URL (`backendUrl`) and IdP (Auth0) settings, and is downloaded from `http://<frontend>/config.json` when the app first loads in the browser. | S1, S3, S4, S15 | Agreed (DEC-16, DEC-17) | FT-2 |
 | REQ-APP-13 | `http://<frontend>/` is the landing page; for visitors it calls `GET /backend/v0/hello` and shows the message. | S1, S4 | Agreed | FT-4 |
 | REQ-APP-14 | The landing page has a top bar with a **Login** button that takes the user to the login page. | S1, S4 | Agreed | FT-4 |
-| REQ-APP-15 | The login page (`http://<frontend>/#login`) has a login button; clicking it redirects to the IdP (Auth0) using the OAuth 2.0 Authorization Code flow. | S1, S3, S9 | Agreed (URL format DEC-19) | FT-8 |
+| REQ-APP-15 | The login page (`http://<frontend>/#/login`) has a login button; clicking it redirects to the IdP (Auth0) using the OAuth 2.0 Authorization Code flow. | S1, S3, S9 | Agreed (URL format DEC-19) | FT-8 |
 | REQ-APP-16 | After a successful login the user returns to `http://<frontend>/`; the page calls `/backend/v0/greeting` and shows the Hello message instead of the welcome message. | S1 | Agreed | FT-12 |
-| REQ-APP-17 | When signed in, the top bar shows **Profile** (to `http://<frontend>/#profile`) and **Logout**. | S1 | Agreed | FT-12 |
+| REQ-APP-17 | When signed in, the top bar shows **Profile** (to `http://<frontend>/#/profile`) and **Logout**. | S1 | Agreed | FT-12 |
 | REQ-APP-18 | When signed in, the Profile page shows the user information from the JWT in the frontend. | S1, S10 | Agreed | FT-11 |
 | REQ-APP-19 | Logout ends the session and returns the user to the visitor view. | S1 | Proposed (behaviour detail is ours) | FT-8 |
 | REQ-APP-22 | When the user is not signed in, opening the Profile page redirects to the Login page. | S10 | Agreed | FT-10 |

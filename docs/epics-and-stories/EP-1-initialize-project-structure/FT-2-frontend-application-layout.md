@@ -30,7 +30,7 @@ differs from other requirements or decisions, these win:
 | Dev server port | Vite 5173 | Vite on **3000** | Same origin as Auth0 callback and CORS settings |
 | Workflow files | `frontend-ci.yml`, `frontend-release.yml` | `frontend-pr.yml`, `frontend-build.yml` | REQ-DEL-08, 09 |
 | Image tags | `latest`, `sha-<short>`, semver | full commit SHA and `latest` | REQ-DEL-03, same as backend |
-| Routing | React Router (paths) | React Router **hash** routes (`/#login`, `/#profile`) | DEC-03 |
+| Routing | React Router (paths) | React Router **hash** routes (`/#/login`, `/#/profile`) | DEC-03 |
 | Auth and tokens | not covered | `@auth0/auth0-react`, memory cache, silent login | FT-8, FT-13, REQ-NFR-01 |
 | Node version | Node 24 LTS | **Node 26 LTS** | DEC-18 |
 
@@ -41,8 +41,8 @@ differs from other requirements or decisions, these win:
    Query, Zod, `@auth0/auth0-react`, pnpm, Vitest + Testing Library + MSW, ESLint 9,
    Prettier, Husky + lint-staged), kept in line with `.kiro/steering/tech.md`.
 2. **Project structure** in `frontend/` per [frontend/design/design.md](../../../frontend/design/design.md):
-   app shell with M3 theme (`src/theme/`), providers, hash routes for `/`, `/#login`,
-   `/#profile` (placeholders), `src/config/` loading, test helpers and MSW mocks, one sample
+   app shell with M3 theme (`src/theme/`), providers, hash routes for `/`, `/#/login`,
+   `/#/profile` (placeholders), `src/config/` loading, test helpers and MSW mocks, one sample
    component with a test, formatting rules (LF, 2 spaces), Husky pre-commit.
 3. **Runtime config**: `frontend/public/config.json` holds local defaults and is served at
    `/config.json`; Docker Compose (bind mount) or a Kubernetes ConfigMap replaces it at

@@ -34,8 +34,8 @@ state and no secrets, so it can be scaled or replaced freely.
 | Page | URL | Feature |
 | --- | --- | --- |
 | Landing | `/` | FT-4 (visitor), FT-12 (signed in) |
-| Login | `/#login` | FT-8, FT-13 |
-| Profile | `/#profile` | FT-10, FT-11 |
+| Login | `/#/login` | FT-8, FT-13 |
+| Profile | `/#/profile` | FT-10, FT-11 |
 
 ## Dependencies
 

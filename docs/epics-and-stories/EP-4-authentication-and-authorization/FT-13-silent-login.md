@@ -21,7 +21,7 @@ clicking **Login**. If not, the page behaves as for a visitor.
 - The Auth0 SPA SDK also sets a small **hint cookie** on the app's domain,
   `auth0.<clientId>.is.authenticated`. It holds **no token**; it only says "this browser
   logged in before". No hint, no silent attempt (saves a round trip for visitors).
-- On a fresh load of `/` or `/#login`, if the hint exists, the app runs the Authorization
+- On a fresh load of `/` or `/#/login`, if the hint exists, the app runs the Authorization
   Code flow with PKCE and `prompt=none`:
   - Auth0 session valid → Auth0 returns a code without showing a page → tokens are
     obtained and kept **in memory**.
@@ -71,7 +71,7 @@ Scenario: Landing page restores the session
 
 Scenario: Login page restores the session
   Given I logged in earlier and my Auth0 session is still valid
-  When I open http://<frontend>/#login in a new tab
+  When I open http://<frontend>/#/login in a new tab
   Then I am taken to http://<frontend>/ signed in without clicking Login
 
 Scenario: Auth0 session expired

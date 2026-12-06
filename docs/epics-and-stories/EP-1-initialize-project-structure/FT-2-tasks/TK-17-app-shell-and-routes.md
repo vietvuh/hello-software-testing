@@ -16,7 +16,7 @@
 - `src/app/router.tsx`: React Router **hash** routes (DEC-03): `/` LandingPage, `/login`
   LoginPage, `/profile` ProfilePage, `*` NotFoundPage; pages lazy-loaded.
 - `src/layouts/AppLayout/`: M3 top app bar with the app title and a **Login** button
-  linking to `/#login` (real behaviour in FT-4 and FT-8), plus `<Outlet/>`.
+  linking to `/#/login` (real behaviour in FT-4 and FT-8), plus `<Outlet/>`.
 - `src/components/ErrorBoundary/` and `LoadingState`.
 - Pages are placeholders with a heading only; this is the sample component set with tests.
 
@@ -36,7 +36,7 @@ Scenario Outline: Routes
 
 Scenario: Top bar
   When any page renders
-  Then the top bar shows the app title and a "Login" button that links to /#login
+  Then the top bar shows the app title and a "Login" button that links to /#/login
 
 Scenario: Render error
   Given a page throws while rendering

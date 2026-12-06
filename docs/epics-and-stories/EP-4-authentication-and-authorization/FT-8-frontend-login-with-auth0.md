@@ -16,7 +16,7 @@ with PKCE. Tokens stay in memory. The user can log out.
 
 ## Scope
 
-1. Login page `http://<frontend>/#login` with a **Login** button (label to confirm, OQ-10).
+1. Login page `http://<frontend>/#/login` with a **Login** button (label to confirm, OQ-10).
 2. Clicking it redirects to Auth0 `/authorize` with `response_type=code`, `state`, `nonce`,
    PKCE `code_challenge` (S256), the API `audience`, and
    `scope=openid profile email offline_access`, using settings from `config.json`.
@@ -39,7 +39,7 @@ automatic sign-in from an existing Auth0 session on page load (FT-13).
 
 ```gherkin
 Scenario: Redirect to Auth0
-  Given a visitor is on http://<frontend>/#login
+  Given a visitor is on http://<frontend>/#/login
   When they click "Login"
   Then the browser goes to https://<auth0 domain>/authorize
   And the request has response_type=code, a state, a code_challenge with method S256 and
