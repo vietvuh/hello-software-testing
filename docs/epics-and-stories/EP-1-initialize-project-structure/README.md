@@ -1,0 +1,41 @@
+# EP-1 Initialize project structure
+
+| Field | Value |
+| --- | --- |
+| Status | Draft |
+| Owner | Viet (PO) |
+
+## Goal
+
+Every later feature starts from a working skeleton: a Go + Echo backend and a React +
+Material UI frontend that build, pass unit tests and lint in CI on every pull request,
+publish Docker images to GitHub Packages on merge to `main`, and can log users in through
+an Auth0 application.
+
+## Scope
+
+- In: backend and frontend tech stack definitions, project layouts, OpenAPI spec for all
+  listed APIs, PR checks and image builds for each app, Auth0 tenant setup.
+- Out: business features (landing page content, greeting, profile), Docker Compose,
+  Playwright and k6 suites. These come in later epics.
+
+## Features
+
+| ID | Feature | Status |
+| --- | --- | --- |
+| [FT-1](FT-1-backend-application-layout.md) | Backend application layout | Draft |
+| [FT-2](FT-2-frontend-application-layout.md) | Frontend application layout | Draft |
+| [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | Draft |
+
+## Risks and non-functional needs
+
+- A merge to `main` with failing unit tests or lint errors breaks the teaching story:
+  PR checks must be required status checks (branch protection).
+- Secrets (Auth0 settings that are private, registry credentials) must never land in git.
+- Images must be reproducible and tagged with the commit SHA for traceability.
+
+## Test strategy
+
+- CI itself is the test: open a PR with a failing unit test or lint error and confirm the
+  merge is blocked; merge a clean PR and confirm the images appear with SHA and `latest`.
+- Contract: the OpenAPI spec is the reference for the Playwright API tests in later epics.

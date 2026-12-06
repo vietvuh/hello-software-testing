@@ -13,7 +13,7 @@ inclusion: always
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
 | Containers | Docker, multi-stage builds | One `Dockerfile` in `backend/`, one in `frontend/` |
-| Registry | GitHub Packages, `ghcr.io/vietvuh/...` | Tags: commit SHA and `latest` |
+| Registry | GitHub Packages: `ghcr.io/vietvuh/hello-software-testing/be` and `/fe` | Tags: commit SHA and `latest` |
 | Local run | Docker Compose | `docker-compose.yml` at repo root |
 | CI | GitHub Actions | `.github/workflows/` |
 | Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
@@ -68,14 +68,14 @@ k6 run test/grafana-k6/hello-load.js                           # performance
 | Workflow | Trigger | Steps | Gate |
 | --- | --- | --- | --- |
 | `backend-pr.yml` | `pull_request` to `main`, paths `backend/**` | `go test ./...`, `golangci-lint` | Required check: merge blocked on failure |
-| `backend-build.yml` | `push` to `main`, paths `backend/**` | Build `backend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing-backend:<sha>` and `:latest` | — |
+| `backend-build.yml` | `push` to `main`, paths `backend/**` | Build `backend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing/be:<sha>` and `:latest` | — |
 | `frontend-pr.yml` | `pull_request` to `main`, paths `frontend/**` | `npm test`, `npm run lint` | Required check: merge blocked on failure |
-| `frontend-build.yml` | `push` to `main`, paths `frontend/**` | Build `frontend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing-frontend:<sha>` and `:latest` | — |
+| `frontend-build.yml` | `push` to `main`, paths `frontend/**` | Build `frontend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing/fe:<sha>` and `:latest` | — |
 
 - Image pushes use `GITHUB_TOKEN` with `packages: write`.
 - "Merge blocked" needs branch protection on `main` with the PR workflows as required
   status checks; workflows alone cannot enforce it.
-- Playwright and k6 workflows are planned later (FT-8, FT-9) and can run against the
+- Playwright and k6 workflows are planned later (later epics) and can run against the
   Compose stack inside the runner.
 
 ## Constraints

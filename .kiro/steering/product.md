@@ -78,22 +78,11 @@ Any unknown path **or unsupported HTTP method** under `/backend/*` (for example
 
 Paths outside `/backend/*` are not covered by this rule.
 
-## Backlog outline
+## Backlog
 
-Starting point for `docs/epics-and-stories/`. Final IDs and wording live there.
-
-- **EP-1 Public welcome**
-  - FT-1 Welcome API (`/hello`, `/health`, 404 handling)
-  - FT-2 Landing page for visitors
-- **EP-2 Sign in with Auth0**
-  - FT-3 Login with Auth0 (OIDC Authorization Code + PKCE, tokens in memory)
-  - FT-4 Personal greeting (`/greeting`, landing page for signed-in users)
-  - FT-5 Profile page and logout
-- **EP-3 Delivery and quality**
-  - FT-6 Containers and local run (Dockerfiles, Docker Compose)
-  - FT-7 CI pipelines (PR checks, image builds)
-  - FT-8 Automated functional and E2E tests (Playwright)
-  - FT-9 Performance tests (k6)
+Epics, features, stories and tasks live in
+[`docs/epics-and-stories/`](../../docs/epics-and-stories/README.md). The backlog grows over
+time; that folder is the source of truth for IDs and scope.
 
 ## Non-functional needs
 

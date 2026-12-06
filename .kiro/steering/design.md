@@ -133,7 +133,7 @@ Follows the test pyramid from the talk.
   Actions secrets. E2E tests log in through Universal Login once and reuse the session
   (Playwright `storageState` only holds the Auth0 cookie; app tokens stay in memory).
   API tests and k6 get access tokens from Auth0 directly (e.g. a test-only
-  password-grant or M2M client in the test tenant). Pick the exact method in the FT-8 spec.
+  password-grant or M2M client in the test tenant). Pick the exact method in the Playwright feature spec.
 - Negative token cases (expired, wrong audience, wrong issuer, bad signature) are best
   covered in backend unit tests with locally generated keys and a stub JWKS.
 - Test design techniques to show: equivalence partitioning on tokens (valid, invalid,
@@ -145,4 +145,4 @@ Follows the test pyramid from the talk.
 1. IdP: decided, Auth0 (replaces GitHub and the earlier backend-issued JWT design).
 2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
 3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
-4. How CI tests obtain Auth0 tokens for a signed-in user (FT-8 spec).
+4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).
