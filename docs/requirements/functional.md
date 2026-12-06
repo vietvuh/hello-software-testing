@@ -15,8 +15,8 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-05 | With a missing token, `/greeting` returns `401` with `{"error-code": "ERR_TOKEN_REQUIRED", "error-message": "Token is missing"}`. | S1 | Agreed | FT-9 |
 | REQ-APP-06 | Authorization uses OIDC with **Auth0** as the IdP. Auth0 holds the user pool and issues the tokens; the backend only verifies the Auth0 JWT access token. | S1, S3, R1, S9 | Agreed (DEC-02) | FT-3 (setup), FT-8, FT-9 |
 | REQ-APP-07 | The user's name for `/greeting` comes from the Auth0 access token claims. | S1, S3 | Proposed (custom claim via Auth0 Action, DEC-04) | FT-3 |
-| REQ-APP-08 | A public health check is provided at `/backend/v0/health`. | S1 | Agreed (path spelling see OQ-01) | FT-1 (spec only) |
-| REQ-APP-09 | Any illegal endpoint or unsupported HTTP method under `http://<backend>/backend/*` returns `404` with `{"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`. Paths outside `/backend/*` are not in scope. | S1 | Agreed | FT-5 (`/hello` methods only), rest Not yet |
+| REQ-APP-08 | A public health check is provided at `/backend/v0/health`. | S1 | Agreed (path spelling see OQ-01) | FT-1 (TK-5) |
+| REQ-APP-09 | Any illegal endpoint or unsupported HTTP method under `http://<backend>/backend/*` returns `404` with `{"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`. Paths outside `/backend/*` are not in scope. | S1 | Agreed | FT-1 (TK-4), FT-5 |
 | REQ-APP-10 | An OpenAPI document describes all listed APIs, kept at `/backend/api-spec`. | S4 | Agreed (location see OQ-02) | FT-1 |
 
 ## Frontend

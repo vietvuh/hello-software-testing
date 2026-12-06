@@ -21,17 +21,20 @@ Epic (EP-n)  ->  Feature (FT-n)  ->  Story (ST-n, with Acceptance Criteria)  -> 
 - **Feature**: a shippable capability inside an epic.
 - **Story**: one user-visible slice of a feature, small enough for one sprint, with testable
   Acceptance Criteria (Given/When/Then). No testable AC, no Ready story.
-- **Task**: a technical step to deliver a story (code, test, CI, docs).
+- **Task**: a technical step to deliver a story (code, test, CI, docs). A purely technical
+  feature (no user-visible flow) breaks down directly into tasks, each with a description
+  and acceptance criteria, e.g. FT-1.
 
 ## Folder layout
 
 ```text
 docs/epics-and-stories/
   README.md                         this index
-  _templates/                       epic.md, feature.md, story.md
+  _templates/                       epic.md, feature.md, story.md, task.md
   EP-<n>-<slug>/
     README.md                       the epic
     FT-<n>-<slug>.md                one file per feature (stories added inside or as ST files)
+    FT-<n>-tasks/TK-<n>-<slug>.md   one file per task when a feature is broken down
 ```
 
 Rules: IDs are global, never reused, never renumbered. Add new items at the end. Mark
@@ -70,5 +73,4 @@ Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
 ## Not yet defined
 
 Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
-as epics later: health check (`/health`) and not-found handling, Playwright functional
-and E2E suites, k6 performance tests, and non-local environments (later features of EP-3).
+as epics later: Playwright functional and E2E suites, k6 performance tests, and non-local environments (later features of EP-3).

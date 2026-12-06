@@ -60,7 +60,7 @@ add it here first, then create or update the epics and features that cover it.
 | Login, silent login, logout, token verification | EP-4 (FT-8, FT-9, FT-13), FT-3 (Auth0 setup) | — |
 | Personal greeting and signed-in top bar | EP-2 (FT-12) | — |
 | Profile page | EP-5 (FT-10, FT-11) | — |
-| Health check and not-found handling | FT-1 (OpenAPI), FT-5 (`/hello` only) | REQ-APP-08, full REQ-APP-09 |
+| Health check and not-found handling | FT-1 (TK-4, TK-5) | — |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
 | Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |
 | Test design, Playwright, k6 suites | EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |

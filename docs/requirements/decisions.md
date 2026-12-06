@@ -30,3 +30,5 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
+| OQ-14 | Use Echo v5 (current stable major) instead of v4 as written in tech.md? | Echo v5. | REQ-CON-01 |
+| OQ-15 | FT-1's sample handler is the real `/health` endpoint and the 404 rule lands in the skeleton, so FT-1 delivers REQ-APP-08 and 09. OK? | Yes. | REQ-APP-08, 09 |
