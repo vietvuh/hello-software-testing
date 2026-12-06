@@ -1,0 +1,83 @@
+---
+inclusion: always
+---
+
+# Tech
+
+## Stack
+
+| Area | Choice | Notes |
+| --- | --- | --- |
+| Backend | Go (current stable), Echo v4 | Module in `backend/` |
+| Frontend | ReactJS, Material UI (MUI) | App in `frontend/`, served as static files |
+| Identity provider | GitHub OAuth App | Authorization Code flow, PKCE + `state` |
+| Containers | Docker, multi-stage builds | One `Dockerfile` in `backend/`, one in `frontend/` |
+| Registry | GitHub Packages, `ghcr.io/vietvuh/...` | Tags: commit SHA and `latest` |
+| Local run | Docker Compose | `docker-compose.yml` at repo root |
+| CI | GitHub Actions | `.github/workflows/` |
+| Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
+| Performance tests | Grafana k6 (JavaScript) | `test/grafana-k6/` |
+| Static analysis | `golangci-lint` (backend), ESLint (frontend) | Gate PRs |
+
+## Ports and URLs (local defaults)
+
+| Service | URL |
+| --- | --- |
+| Frontend | `http://localhost:3000` |
+| Backend | `http://localhost:8000/backend/v0` |
+| Frontend config | `http://localhost:3000/config.json` |
+
+## Configuration
+
+Backend (environment variables, placeholders in `backend/.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `APP_NAME` | Name used in the `/hello` welcome message |
+| `PORT` | Listen port, default `8000` |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth App credentials (secret never committed) |
+| `JWT_SIGNING_KEY` | Key the backend uses to sign and verify its JWTs |
+| `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:3000` |
+
+Frontend: `frontend/config/config.json`, copied to the web root as `/config.json` and
+overridable at deploy time (e.g. a Compose volume mount). Public values only; shape in
+`design.md`.
+
+## Common commands (target state)
+
+```bash
+# Backend
+cd backend && go test ./... && golangci-lint run && go run .
+
+# Frontend
+cd frontend && npm ci && npm test && npm run lint && npm start
+
+# Whole app
+docker compose up --build
+
+# Tests (app must be running)
+cd test/playwright && npm ci && npx playwright test            # all
+npx playwright test --grep @api                                # functional API tests
+npx playwright test --grep @e2e                                # E2E UI tests
+k6 run test/grafana-k6/hello-load.js                           # performance
+```
+
+## CI workflows
+
+| Workflow | Trigger | Steps | Gate |
+| --- | --- | --- | --- |
+| `backend-pr.yml` | `pull_request` to `main`, paths `backend/**` | `go test ./...`, `golangci-lint` | Required check: merge blocked on failure |
+| `backend-build.yml` | `push` to `main`, paths `backend/**` | Build `backend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing-backend:<sha>` and `:latest` | — |
+| `frontend-pr.yml` | `pull_request` to `main`, paths `frontend/**` | `npm test`, `npm run lint` | Required check: merge blocked on failure |
+| `frontend-build.yml` | `push` to `main`, paths `frontend/**` | Build `frontend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing-frontend:<sha>` and `:latest` | — |
+
+- Image pushes use `GITHUB_TOKEN` with `packages: write`.
+- "Merge blocked" needs branch protection on `main` with the PR workflows as required
+  status checks; workflows alone cannot enforce it.
+- Playwright and k6 workflows are planned later (FT-8, FT-9) and can run against the
+  Compose stack inside the runner.
+
+## Constraints
+
+- No secrets in git. CI secrets go in GitHub Actions secrets.
+- Keep dependencies few: this code is read by students.
