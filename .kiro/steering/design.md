@@ -1,0 +1,148 @@
+---
+inclusion: always
+---
+
+# Design
+
+## Architecture
+
+```text
+ Browser (React SPA, tokens in memory)
+   |  GET /config.json, static files            +-----------------+
+   |-------------------------------------------> | frontend :3000  |  nginx serving the build
+   |                                             +-----------------+
+   |  /backend/v0/*  (Bearer Auth0 access token on private APIs)
+   |-------------------------------------------> +-----------------+
+   |                                             | backend :8000   | -- GET JWKS (cached) --+
+   |                                             | Go + Echo       |                        |
+   |                                             +-----------------+                        v
+   |  redirect to Universal Login, code + PKCE exchange (/authorize, /oauth/token)  +-----------------+
+   '----------------------------------------------------------------------------->  | Auth0 tenant    |
+                                                                                    +-----------------+
+```
+
+Two containers, started together by Docker Compose. The browser calls the backend directly
+(CORS enabled for the frontend origin).
+
+## Backend (Go + Echo)
+
+- All routes in one group: `/backend/v0`.
+  - `GET /hello` → `{"message": "Welcome to " + APP_NAME}`
+  - `GET /health` → `{"status": "UP"}`
+  - `GET /greeting` → behind JWT middleware → `{"message": "Hello " + name}`
+- **JWT middleware** returns the exact 401 bodies from `product.md`:
+  missing or empty bearer → `ERR_TOKEN_REQUIRED`; anything else that fails verification
+  (RS256 signature against the Auth0 JWKS, `exp`, `iss` = `https://<AUTH0_DOMAIN>/`, `aud`
+  contains `AUTH0_AUDIENCE`, malformed, non-Bearer scheme) → `ERR_ILLEGAL_TOKEN`.
+  JWKS keys are cached and refreshed on unknown `kid`.
+- **404 handling**: a custom `HTTPErrorHandler` maps Echo's 404 **and 405** under
+  `/backend/*` to `404 {"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`.
+  Echo answers 405 for a known path with the wrong method by default, so this mapping is
+  required by the spec.
+- One shared error type `{ "error-code", "error-message" }` for all error responses.
+- Handlers small and pure enough for table-driven unit tests with `httptest`.
+
+## Authentication (Auth0, OIDC Authorization Code + PKCE)
+
+**Decided (2026-12-06): Auth0 is the IdP**, replacing GitHub. Auth0 issues standard OIDC
+JWTs, so the SPA talks to Auth0 directly and the backend only validates tokens. The backend
+has no login or token endpoints.
+
+Auth0 setup (one tenant, documented in `docs/design/`):
+
+- A **Single Page Application** (public client, no secret). Allowed callback, logout and
+  web origin: `http://localhost:3000`. Refresh token rotation enabled.
+- An **API** whose identifier is `AUTH0_AUDIENCE`. Requesting this audience makes Auth0
+  return a JWT access token (without it the access token is opaque).
+- A **post-login Action** that adds the user's name to the access token as a namespaced
+  custom claim, e.g. `https://hello-software-testing/name`, because Auth0 access tokens
+  don't carry `name` by default. The backend reads that claim, falling back to `sub`.
+
+Flow:
+
+1. User clicks **Login** on `/#login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
+   creates `state`, `nonce` and a PKCE verifier and redirects to Auth0 Universal Login with
+   `audience`, `scope=openid profile email offline_access`.
+2. Auth0 redirects back to `http://localhost:3000/` with `code` and `state`. The SDK checks
+   `state` and exchanges the code plus verifier at Auth0's `/oauth/token`.
+3. The SDK holds the ID token, access token and refresh token **in memory**
+   (`cacheLocation: "memory"`, `useRefreshTokens: true`). The SPA shows `/`.
+4. The landing page calls `GET /backend/v0/greeting` with
+   `Authorization: Bearer <access token>` from `getAccessTokenSilently()`.
+5. The Profile page shows claims from the ID token (`name`, `email`, `picture`, `sub`).
+6. Token renewal uses the refresh token through the SDK. **Logout** calls `logout()`, which
+   clears memory and ends the Auth0 session, then returns to `/`.
+
+Because tokens live only in memory, a page reload loses them. The SDK may restore the
+session silently from the Auth0 session cookie; that is acceptable and keeps tokens out of
+browser storage.
+
+## Frontend (React + Material UI)
+
+- Hash routing: `/` landing, `/#login`, `/#profile`. `/#profile` redirects to `/#login`
+  when there is no token.
+- On start, `fetch('/config.json')` before rendering routes; values go into a React context.
+- Auth state comes from `Auth0Provider` (configured from `config.json`), memory cache only.
+- Top banner (MUI `AppBar`): visitor sees **Login**; signed-in user sees **Profile** and
+  **Logout**.
+- API calls go through one small client that gets the access token with
+  `getAccessTokenSilently()` and adds the bearer header; a 401 logs the user out.
+- Use accessible names on buttons and headings so Playwright can use role locators.
+
+### `config.json`
+
+```json
+{
+  "url": "http://localhost:8000",
+  "idp": {
+    "auth0": {
+      "domain": "<tenant>.auth0.com",
+      "clientId": "<auth0 spa client id>",
+      "audience": "<auth0 api identifier>",
+      "redirectUri": "http://localhost:3000/",
+      "scope": "openid profile email offline_access"
+    }
+  }
+}
+```
+
+`url` is the **backend** base URL. Public values only: the SPA is a public client and has
+no secret.
+
+## Containers
+
+- `backend/Dockerfile`: multi-stage, `golang` build stage, distroless or `alpine` runtime,
+  non-root, exposes 8000.
+- `frontend/Dockerfile`: multi-stage, Node build stage, `nginx` runtime serving the build
+  and `/config.json`, exposes 3000.
+- `docker-compose.yml`: `frontend` (3000) and `backend` (8000), env from `.env`, config
+  mounted over `/config.json`.
+
+## Testing strategy
+
+Follows the test pyramid from the talk.
+
+| Layer | Tool | Location | Examples |
+| --- | --- | --- | --- |
+| Unit | `go test`, frontend test runner | next to code | Handlers, JWT middleware cases, error handler, components |
+| Functional API | Playwright `request` | `test/playwright/` `@api` | Every row of the API contract tables, incl. 401 and 404 cases |
+| E2E | Playwright browser | `test/playwright/` `@e2e` | Visitor sees welcome; login → greeting → profile → logout |
+| Performance | k6 | `test/grafana-k6/` | Load on `/hello` and `/greeting` with p95 and error-rate thresholds |
+
+- Signed-in tests use a dedicated Auth0 test tenant and test user, credentials in GitHub
+  Actions secrets. E2E tests log in through Universal Login once and reuse the session
+  (Playwright `storageState` only holds the Auth0 cookie; app tokens stay in memory).
+  API tests and k6 get access tokens from Auth0 directly (e.g. a test-only
+  password-grant or M2M client in the test tenant). Pick the exact method in the Playwright feature spec.
+- Negative token cases (expired, wrong audience, wrong issuer, bad signature) are best
+  covered in backend unit tests with locally generated keys and a stub JWKS.
+- Test design techniques to show: equivalence partitioning on tokens (valid, invalid,
+  missing), boundary on expiry, state transition for the session (visitor → signed in →
+  logged out), decision table for `/backend/*` path × method → status.
+
+## Open decisions
+
+1. IdP: decided, Auth0 (replaces GitHub and the earlier backend-issued JWT design).
+2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
+3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
+4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).

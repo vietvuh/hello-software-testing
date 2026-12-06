@@ -1,0 +1,112 @@
+# AGENTS.md
+
+Instructions for AI coding agents (Kiro, Claude Code, Copilot, Codex and others) and for
+humans working in this repository.
+
+## Purpose
+
+This repository is the teaching example for the guest talk "Software Testing in Industry"
+(RMIT, Software Engineering Fundamentals for IT). Its job is to **show students how an
+industry team goes from requirement to automated test**. The application is deliberately
+small; the process around it is the point.
+
+So every change must keep the chain visible:
+
+```text
+Epic -> Feature -> Story (with AC) -> Task -> Test case -> Automated test -> CI run
+```
+
+Read these before changing anything:
+
+- [.kiro/steering/product.md](.kiro/steering/product.md): what the app does, exact API contracts
+- [.kiro/steering/tech.md](.kiro/steering/tech.md): stack, commands, CI rules
+- [.kiro/steering/design.md](.kiro/steering/design.md): architecture, auth flow, conventions
+- `docs/courses/`: the talk outline the example must support
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
+| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
+| `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
+| `docs/courses/` | Talk outline |
+| `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
+| `docs/design/` | High level design, diagrams |
+| `docs/test/` | Test plans and test cases per feature |
+| `backend/` | Go + Echo service, `Dockerfile` |
+| `frontend/` | React + Material UI app, `config/config.json`, `Dockerfile` |
+| `test/playwright/` | Playwright functional (API) and E2E tests |
+| `test/grafana-k6/` | k6 performance tests |
+| `test/README.md` | What lives in `test/` and how to run it |
+| `docker-compose.yml` | Frontend on 3000, backend on 8000 |
+
+Do not create new top-level folders without updating this file and the README.
+
+## Rules
+
+### Traceability
+
+1. Every story in `docs/epics-and-stories/` has an ID and testable Acceptance Criteria
+   written as Given/When/Then. No testable AC, no implementation.
+2. Every test case in `docs/test/` has an ID, links to its story and AC, and lists
+   preconditions, test data, steps, expected result, type (positive, negative, boundary,
+   security, performance) and priority.
+3. Every automated test names the test case it implements, in the test title or a tag,
+   e.g. `test('TC-GREET-02 missing token returns 401 @api', ...)`.
+4. When behaviour changes, update the story, the test case and the automated test in the
+   same pull request.
+
+### Suggested ID scheme
+
+| Item | Pattern | Example |
+| --- | --- | --- |
+| Epic | `EP-<n>` | `EP-1` |
+| Feature | `FT-<n>` | `FT-2` |
+| Story | `ST-<n>` | `ST-5` |
+| Task | `TK-<n>` | `TK-12` |
+| Test case | `TC-<AREA>-<nn>` | `TC-GREET-02` |
+
+### API contract
+
+- The contracts in `product.md` are the source of truth: paths, status codes, JSON field
+  names (`message`, `error-code`, `error-message`) and error codes are exact. Tests assert
+  them exactly, so do not rename or reword them without updating `product.md` first.
+- All backend routes live under `/backend/v0/`. Any unknown path or unsupported method
+  under `/backend/*` returns the `404 ERR_NOT_FOUND` body, never Echo's default error.
+
+### Security
+
+- Never commit secrets: Auth0 client secrets, test-user passwords, tokens. Use
+  environment variables locally and GitHub Actions secrets in CI. Provide `.env.example`
+  files with placeholders only.
+- The frontend keeps access and refresh tokens **in memory only**: no `localStorage`,
+  `sessionStorage` or cookies readable by JavaScript.
+- `frontend/config/config.json` holds public settings only (backend URL, Auth0 domain,
+  client id, audience, redirect URI). The SPA is a public client and has no secret.
+
+### Code and tests
+
+- Backend: Go, Echo, `gofmt` clean, `golangci-lint` clean, table-driven unit tests next to
+  the code (`*_test.go`).
+- Frontend: React, Material UI, ESLint clean, unit tests next to components.
+- Playwright: role-based locators, Page Object Model, independent tests that set up their
+  own data. Separate projects or tags for `@api` and `@e2e`.
+- k6: every script declares `thresholds` so it passes or fails on its own; never point a
+  load test at anything but a local or test environment.
+- Keep examples small and readable: students will read this code on a slide.
+
+### CI
+
+- `backend-pr` / `frontend-pr` run on pull requests to `main` that touch `backend/**` or
+  `frontend/**`: unit tests and lint. Both must pass to merge (set as required checks).
+- `backend-build` / `frontend-build` run on push to `main` for the same paths: build the
+  Docker image, push it to `ghcr.io` tagged with the commit SHA and `latest`.
+
+### Working style
+
+- Small pull requests, one story or task each, titled with its ID.
+- Conventional commit messages (`feat:`, `fix:`, `test:`, `docs:`, `ci:`).
+- Run the unit tests and linters for the part you changed before opening a PR.
+- If the spec is ambiguous, ask or record the question in the feature spec. Do not guess
+  silently.

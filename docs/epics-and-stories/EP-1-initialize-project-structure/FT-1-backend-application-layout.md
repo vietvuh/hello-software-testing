@@ -1,0 +1,91 @@
+# FT-1 Backend application layout
+
+| Field | Value |
+| --- | --- |
+| Epic | EP-1 |
+| Status | Draft |
+| Area | backend, CI |
+
+## Description
+
+Set up the Go + Echo backend so developers can add endpoints with tests from day one, with
+an OpenAPI spec covering every API in the product spec, a CI check on pull requests, and a
+Docker image published on merge.
+
+## Scope
+
+1. **Backend tech stack definition, in detail**: Go version, Echo v4, JWT/JWKS library,
+   config loading, logging, test and lint tools (`go test`, `golangci-lint`), documented in
+   `backend/README.md` and kept in line with `.kiro/steering/tech.md`.
+2. **OpenAPI spec** in `backend/api-spec/` (OpenAPI 3.x) covering all listed APIs:
+   `GET /backend/v0/hello`, `GET /backend/v0/greeting` (bearer auth, both 401 cases),
+   `GET /backend/v0/health`, and the shared `404 ERR_NOT_FOUND` error. Schemas use the
+   exact field names from `product.md`.
+3. **Project structure** in `backend/`: Go module, Echo server on port 8000 (`PORT`),
+   `/backend/v0` route group, config from environment, error type and error handler,
+   one sample handler with a table-driven unit test, `Dockerfile` (multi-stage, non-root),
+   `.env.example`.
+4. **CI on pull requests** (`.github/workflows/backend-pr.yml`): runs on PRs to `main` that
+   change `backend/**`; runs `go test ./...` and `golangci-lint`; the PR cannot merge if
+   either fails.
+5. **Image build on merge** (`.github/workflows/backend-build.yml`): runs on push to `main`
+   that changes `backend/**`; builds `backend/Dockerfile` and pushes
+   `ghcr.io/vietvuh/hello-software-testing/be:<commit-sha>` and `:latest`.
+
+Out of scope: implementing `/hello` (FT-5), `/greeting`, Auth0 token validation.
+
+## Feature acceptance criteria
+
+```gherkin
+Scenario: Backend skeleton runs
+  Given the backend is built from backend/
+  When it starts with default settings
+  Then it listens on port 8000 and serves routes under /backend/v0
+
+Scenario: OpenAPI spec covers all listed APIs
+  Given backend/api-spec/ contains the OpenAPI document
+  When it is validated with an OpenAPI linter
+  Then it is valid and describes /hello, /greeting, /health and the 404 error with the exact
+    status codes and JSON fields from product.md
+
+Scenario: Failing PR cannot merge
+  Given a pull request to main changes files under backend/
+  When a unit test fails or golangci-lint reports an issue
+  Then the backend-pr check fails and the PR cannot be merged
+
+Scenario: PR outside backend/ does not trigger the backend check
+  Given a pull request changes only files outside backend/
+  Then backend-pr does not run
+
+Scenario: Image is published on merge
+  Given a change under backend/ is merged to main
+  When backend-build finishes
+  Then ghcr.io/vietvuh/hello-software-testing/be has tags <commit-sha> and latest pointing to
+    the same image
+```
+
+## Candidate stories
+
+- Define backend tech stack in detail (docs).
+- Write the OpenAPI spec for all listed APIs.
+- Scaffold Go module, Echo server, config, error handling, sample unit test.
+- Add backend Dockerfile.
+- Add backend-pr workflow and set it as a required check.
+- Add backend-build workflow publishing to GitHub Packages.
+
+## Test focus
+
+- Unit tests run and fail the build when broken (try it on purpose once).
+- Path filters: backend changes trigger, other changes don't (decision table: path × event).
+- Image tags match the merge commit SHA.
+- OpenAPI spec lint in CI (optional, recommended).
+
+## Dependencies
+
+- None. Branch protection on `main` must be set by a repo admin.
+
+## Open questions
+
+- "OpenAPI doc on `/backend/api-spec`" is read as the folder `backend/api-spec/`. Should
+  the backend also serve it over HTTP (e.g. `GET /backend/api-spec`)? Note that a served
+  path under `/backend/*` must be exempt from the 404 rule.

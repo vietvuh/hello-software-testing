@@ -1,0 +1,58 @@
+# Epics and stories
+
+The product backlog for the example app. It grows over time: new epics, features, stories
+and tasks are added as the course example evolves, never rewritten in one go.
+
+## Hierarchy
+
+```text
+Epic (EP-n)  ->  Feature (FT-n)  ->  Story (ST-n, with Acceptance Criteria)  ->  Task (TK-n)
+                                         |
+                                         '-> Test cases in docs/test/ (TC-<AREA>-nn)
+```
+
+- **Epic**: a large business goal, delivered over several sprints.
+- **Feature**: a shippable capability inside an epic.
+- **Story**: one user-visible slice of a feature, small enough for one sprint, with testable
+  Acceptance Criteria (Given/When/Then). No testable AC, no Ready story.
+- **Task**: a technical step to deliver a story (code, test, CI, docs).
+
+## Folder layout
+
+```text
+docs/epics-and-stories/
+  README.md                         this index
+  _templates/                       epic.md, feature.md, story.md
+  EP-<n>-<slug>/
+    README.md                       the epic
+    FT-<n>-<slug>.md                one file per feature (stories added inside or as ST files)
+```
+
+Rules: IDs are global, never reused, never renumbered. Add new items at the end. Mark
+dropped items `Status: Dropped` instead of deleting them, so test cases keep their links.
+
+Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
+
+## Epics
+
+| ID | Epic | Description | Features | Status |
+| --- | --- | --- | --- | --- |
+| [EP-1](EP-1-initialize-project-structure/README.md) | Initialize project structure | Set up the backend (Go + Echo) and frontend (React + Material UI) projects, their API spec, CI checks and Docker image builds, and the Auth0 application, so every later feature starts from a working, tested, deployable skeleton. | FT-1, FT-2, FT-3 | Draft |
+| [EP-2](EP-2-landing-page/README.md) | Landing page | Give every visitor a landing page with a top bar and a Login button, showing the welcome message served by the backend Welcome API. | FT-4, FT-5 | Draft |
+
+## Features
+
+| ID | Feature | Epic | Status |
+| --- | --- | --- | --- |
+| [FT-1](EP-1-initialize-project-structure/FT-1-backend-application-layout.md) | Backend application layout | EP-1 | Draft |
+| [FT-2](EP-1-initialize-project-structure/FT-2-frontend-application-layout.md) | Frontend application layout | EP-1 | Draft |
+| [FT-3](EP-1-initialize-project-structure/FT-3-auth0-application-setup.md) | Auth0 application setup | EP-1 | Draft |
+| [FT-4](EP-2-landing-page/FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | EP-2 | Draft |
+| [FT-5](EP-2-landing-page/FT-5-backend-welcome-api.md) | Backend Welcome API | EP-2 | Draft |
+
+## Not yet defined
+
+Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
+as epics later: login with Auth0, personal greeting (`/greeting`), profile page and logout,
+health check (`/health`) and not-found handling, Docker Compose local run, Playwright
+functional and E2E suites, k6 performance tests.
