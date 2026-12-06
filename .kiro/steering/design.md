@@ -44,9 +44,14 @@ Two containers, started together by Docker Compose. The browser calls the backen
 
 ## Authentication (Auth0, OIDC Authorization Code + PKCE)
 
-**Decided (2026-12-06): Auth0 is the IdP**, replacing GitHub. Auth0 issues standard OIDC
-JWTs, so the SPA talks to Auth0 directly and the backend only validates tokens. The backend
-has no login or token endpoints.
+**Decided (2026-12-06): Auth0 is the IdP and holds the user pool.** Auth0 authenticates
+users and issues the tokens. The SPA talks to Auth0 directly; the backend only verifies the
+Auth0 JWT access token and has no login or token endpoints.
+
+Setup and protocol reference: [docs/references/Auth0-Getting-Started.md](../../docs/references/Auth0-Getting-Started.md).
+Note: its Go example is a server-side web app on port 8080 with a client secret; this
+project's frontend is a SPA (public client, no secret, port 3000). Its API example
+(§6.3) matches how the backend verifies tokens.
 
 Auth0 setup (one tenant, documented in `docs/design/`):
 
@@ -142,7 +147,7 @@ Follows the test pyramid from the talk.
 
 ## Open decisions
 
-1. IdP: decided, Auth0 (replaces GitHub and the earlier backend-issued JWT design).
+1. IdP: decided, Auth0 with its user pool issues tokens; the backend only verifies the JWT.
 2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
 3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
 4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).

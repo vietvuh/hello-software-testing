@@ -39,12 +39,13 @@ add it here first, then create or update the epics and features that cover it.
 | ID | Date | What |
 | --- | --- | --- |
 | S1 | 2026-12-06 | Original project spec from the product owner (app, APIs, pages, stack, repo layout, CI) |
-| S2 | 2026-12-06 | Decision: backend-issued JWT for GitHub login (later superseded by S3) |
-| S3 | 2026-12-06 | Switch the IdP from GitHub to Auth0 |
+| S2 | 2026-12-06 | Withdrawn (earlier GitHub-only design, replaced by S3) |
+| S3 | 2026-12-06 | Auth0 is the IdP with the user pool; Auth0 issues tokens, backend only verifies the JWT |
 | S4 | 2026-12-06 | Epics and features breakdown (project structure, OpenAPI, CI, GHCR `be`/`fe`, Auth0 app, landing page) |
 | S5 | 2026-12-06 | Keep the backlog in repo docs for review; sync to GitHub Project later |
 | S6 | 2026-12-06 | Add the guest talk outline under `docs/` and link it from the README |
 | S7 | 2026-12-06 | Keep requirements in `docs/requirements/` before epics and features |
+| R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |
 
 ## Coverage summary

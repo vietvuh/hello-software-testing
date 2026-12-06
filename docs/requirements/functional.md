@@ -13,7 +13,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-03 | With a valid token, `/greeting` returns `200` with `{"message": "Hello <name of user from the JWT>"}`. | S1 | Agreed | Not yet |
 | REQ-APP-04 | With an invalid token, `/greeting` returns `401` with `{"error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal"}`. | S1 | Agreed | Not yet |
 | REQ-APP-05 | With a missing token, `/greeting` returns `401` with `{"error-code": "ERR_TOKEN_REQUIRED", "error-message": "Token is missing"}`. | S1 | Agreed | Not yet |
-| REQ-APP-06 | Authorization uses OIDC with **Auth0** as the IdP; the backend validates Auth0 access tokens (JWT). | S1, S3 | Agreed (was GitHub, see DEC-02) | FT-3 (setup), validation Not yet |
+| REQ-APP-06 | Authorization uses OIDC with **Auth0** as the IdP. Auth0 holds the user pool and issues the tokens; the backend only verifies the Auth0 JWT access token. | S1, S3, R1 | Agreed (DEC-02) | FT-3 (setup), validation Not yet |
 | REQ-APP-07 | The user's name for `/greeting` comes from the Auth0 access token claims. | S1, S3 | Proposed (custom claim via Auth0 Action, DEC-04) | FT-3 |
 | REQ-APP-08 | A public health check is provided at `/backend/v0/health`. | S1 | Agreed (path spelling see OQ-01) | FT-1 (spec only) |
 | REQ-APP-09 | Any illegal endpoint or unsupported HTTP method under `http://<backend>/backend/*` returns `404` with `{"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`. Paths outside `/backend/*` are not in scope. | S1 | Agreed | FT-5 (`/hello` methods only), rest Not yet |
@@ -37,4 +37,4 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 
 | ID | Requirement | Source | Status | Covered by |
 | --- | --- | --- | --- | --- |
-| REQ-APP-20 | An Auth0 application is set up that allows login and redirects back to the example app. | S3, S4 | Agreed | FT-3 |
+| REQ-APP-20 | An Auth0 application is set up that allows login and redirects back to the example app, following [Auth0 Getting Started](../references/Auth0-Getting-Started.md). | S3, S4, R1 | Agreed | FT-3 |

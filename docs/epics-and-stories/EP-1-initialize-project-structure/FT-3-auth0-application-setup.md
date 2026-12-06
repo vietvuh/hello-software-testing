@@ -6,14 +6,22 @@
 | Status | Draft |
 | Requirements | REQ-APP-06 (setup), 07, 20; REQ-NFR-02; REQ-CON-03 ([docs/requirements](../../requirements/README.md)) |
 | Area | platform, security |
+| Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) |
 
 ## Description
 
-Configure an Auth0 tenant so users can log in through Auth0 and be redirected back to the
-example app, and so the backend can validate the access tokens it receives.
+Configure an Auth0 tenant as the IdP: its user pool holds the users, Auth0 authenticates
+them and issues the tokens, and redirects back to the example app. The backend only
+verifies the Auth0 JWT access tokens it receives.
+
+**Design reference:** [docs/references/Auth0-Getting-Started.md](../../references/Auth0-Getting-Started.md)
+covers the Free plan, creating the tenant and database connection (user pool), test users,
+registering the API and application, the token endpoints, the Authorization Code + PKCE
+flow, and Go + Echo token validation.
 
 ## Scope
 
+0. Auth0 **tenant and database connection** (the user pool), reference §2.1 to §2.2.
 1. Auth0 **Single Page Application** (public client, no secret): allowed callback URL,
    logout URL and web origin `http://localhost:3000` (plus any deployed URL later).
    Grant types: Authorization Code (PKCE) and Refresh Token, with refresh token rotation.
@@ -21,11 +29,11 @@ example app, and so the backend can validate the access tokens it receives.
    tokens are JWTs the backend can validate via the tenant JWKS.
 3. **Post-login Action** adding the user's name to the access token as a namespaced claim
    (e.g. `https://hello-software-testing/name`) for `/greeting`.
-4. A **test user** (and, later, a test-only client) for automated tests, with credentials
-   stored only in GitHub Actions secrets.
-5. A setup guide in `docs/design/auth0-setup.md` with every setting, so anyone can recreate
-   the tenant. Public values go into `frontend/config/config.json` and backend
-   `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
+4. A **test user** in the user pool (reference §2.4), and later a test-only client, for
+   automated tests. Credentials are stored only in GitHub Actions secrets.
+5. Project-specific settings recorded on top of the reference guide (callback URLs,
+   API identifier, Action), so anyone can recreate the tenant. Public values go into
+   `frontend/config/config.json` and backend `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
 
 Out of scope: the login UI and flow in the app (later epic).
 

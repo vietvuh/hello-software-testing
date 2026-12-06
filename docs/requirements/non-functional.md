@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | REQ-CON-01 | Backend: Go with the Echo framework. | S1, S4 | Agreed | FT-1 |
 | REQ-CON-02 | Frontend: ReactJS with Material UI. | S1, S4 | Agreed | FT-2 |
-| REQ-CON-03 | Identity provider: Auth0 (replaces GitHub). | S3 | Agreed | FT-3 |
+| REQ-CON-03 | Identity provider: Auth0, with its own user pool. | S3, R1 | Agreed | FT-3 |
 | REQ-CON-04 | Functional and E2E testing: Playwright. | S1 | Agreed | Not yet |
 | REQ-CON-05 | Performance testing: Grafana k6. | S1 | Agreed | Not yet |
 | REQ-CON-06 | CI: GitHub Actions; registry: GitHub Packages. | S1 | Agreed | FT-1, FT-2 |

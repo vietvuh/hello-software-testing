@@ -10,3 +10,4 @@
 | REQ-PRC-06 | The backlog is designed and reviewed in repo docs first; it is synced to GitHub Project https://github.com/users/vietvuh/projects/2 only when the product owner asks. | S5 | Agreed | Process (sync not yet requested) |
 | REQ-PRC-07 | The guest talk outline is kept under `docs/` and linked from the README. | S6 | Agreed | Done (`docs/talk/`) |
 | REQ-PRC-08 | Requirements are listed in `docs/requirements/` before they become epics and features. | S7 | Agreed | This folder |
+| REQ-PRC-09 | Reference guides are kept in `docs/references/`; the Auth0 guide is the design reference for FT-3. | R1 | Agreed | Done (`docs/references/`) |

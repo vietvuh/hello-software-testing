@@ -4,8 +4,8 @@
 
 | ID | Date | Decision | Status | Affects |
 | --- | --- | --- | --- | --- |
-| DEC-01 | 2026-12-06 | With GitHub as IdP, the backend exchanges the login code and issues its own JWT (`/auth/token`, `/auth/refresh`), because GitHub tokens are not JWTs and GitHub's token endpoint needs a secret and blocks browser calls. | Superseded by DEC-02 | REQ-APP-06 |
-| DEC-02 | 2026-12-06 | Auth0 replaces GitHub as the IdP. The SPA uses Authorization Code + PKCE against Auth0 directly; the backend validates Auth0 access tokens via JWKS. No backend login endpoints. | Agreed | REQ-APP-06, 15, REQ-CON-03 |
+| DEC-01 | 2026-12-06 | Withdrawn. It belonged to the earlier GitHub-only design and no longer applies; see DEC-02. | Withdrawn | — |
+| DEC-02 | 2026-12-06 | **Auth0 is the IdP and holds the user pool.** Auth0 authenticates users and issues the tokens (ID, access, refresh). The SPA logs in with Authorization Code + PKCE against Auth0 directly. The backend only verifies the Auth0 JWT access token (signature via Auth0 JWKS, issuer, audience, expiry); it has no login or token endpoints. Setup: [Auth0 Getting Started](../references/Auth0-Getting-Started.md). | Agreed | REQ-APP-06, 15, 20, REQ-CON-03 |
 | DEC-03 | 2026-12-06 | Frontend uses hash routes (`/#login`, `/#profile`). | Proposed (OQ-04) | REQ-APP-15, 17 |
 | DEC-04 | 2026-12-06 | The user's name reaches the access token through an Auth0 post-login Action adding a namespaced claim. | Proposed | REQ-APP-07 |
 | DEC-05 | 2026-12-06 | Backlog stays in repo docs until the product owner asks to sync to GitHub Project 2; sync runs with the owner's `gh` CLI. | Agreed | REQ-PRC-06 |
@@ -21,5 +21,5 @@
 | OQ-04 | Login page URL: `/login` or `/#login`? | `/#login`, matching `/#profile`. | REQ-APP-15 |
 | OQ-05 | Material UI implements Material Design 2; the linked guidance is Material Design 3. | MUI with an M3-inspired theme. | REQ-NFR-04 |
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
-| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Dedicated test tenant and user; method decided in the Playwright feature. | REQ-TST-07 |
+| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Test users in the Auth0 user pool; API tests and k6 can use the Resource Owner Password grant (testing only, see the Auth0 reference §4.2); method decided in the Playwright feature. | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |

@@ -72,6 +72,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 docs/
   talk/                  the guest talk outline
   requirements/          requirements, decisions and open questions (before epics)
+  references/            external guides used as design references (e.g. Auth0 setup)
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC
