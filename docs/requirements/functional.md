@@ -17,7 +17,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-07 | The user's name for `/greeting` comes from the Auth0 access token claims. | S1, S3 | Proposed (custom claim via Auth0 Action, DEC-04) | FT-3 |
 | REQ-APP-08 | A public health check is provided at `/backend/v0/health`. | S1 | Agreed (path spelling see OQ-01) | FT-1 (TK-5) |
 | REQ-APP-09 | Any illegal endpoint or unsupported HTTP method under `http://<backend>/backend/*` returns `404` with `{"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`. Paths outside `/backend/*` are not in scope. | S1 | Agreed | FT-1 (TK-4), FT-5 |
-| REQ-APP-10 | An OpenAPI document describes all listed APIs, kept at `/backend/api-spec`. | S4 | Agreed (location see OQ-02) | FT-1 |
+| REQ-APP-10 | An OpenAPI document describes all listed APIs, kept at `/backend/api-spec`, with a readable Markdown version so no extra tool is needed to read it. | S4, S12 | Agreed (location see OQ-02, OQ-16) | FT-1 (TK-2) |
 
 ## Frontend
 

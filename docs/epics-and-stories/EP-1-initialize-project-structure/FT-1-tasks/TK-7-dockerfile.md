@@ -11,8 +11,7 @@
 ## Description
 
 - `backend/Dockerfile`: multi-stage. Build stage on the official Go image, static binary
-  (`CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w"`). Runtime on a distroless static image,
-  non-root user, `EXPOSE 8000`. OCI labels, including
+  (`CGO_ENABLED=0`, `-trimpath`, `-ldflags "-s -w"`). Runtime on `gcr.io/distroless/static:nonroot`, `EXPOSE 8000`. OCI labels, including
   `org.opencontainers.image.source=https://github.com/vietvuh/hello-software-testing` so
   GHCR links the package to the repo.
 - `backend/.dockerignore`.

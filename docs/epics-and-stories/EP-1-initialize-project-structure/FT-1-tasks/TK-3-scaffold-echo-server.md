@@ -10,19 +10,26 @@
 
 ## Description
 
-Create the backend skeleton:
+Create the backend skeleton following the design reference
+[backend-techstack-and-layout.md](../../../references/backend-techstack-and-layout.md) §3 to §5:
 
 ```text
 backend/
   go.mod                      module github.com/vietvuh/hello-software-testing/backend
-  cmd/server/main.go          entry point: load config, build server, start, graceful shutdown
-  internal/config/            typed config from env: PORT (default 8000), APP_NAME,
-                              CORS_ALLOWED_ORIGINS, AUTH0_DOMAIN, AUTH0_AUDIENCE (later)
-  internal/server/            Echo instance, middleware (recover, request ID, slog logger,
-                              CORS), route group /backend/v0
-  internal/handler/           HTTP handlers, one file per resource
-  api-spec/                   OpenAPI (TK-2)
+  cmd/backend/main.go         load config, wire validator -> handlers -> server, graceful shutdown
+  internal/config/            env -> struct: PORT (default 8000), APP_NAME,
+                              CORS_ALLOWED_ORIGINS, AUTH0_DOMAIN, AUTH0_AUDIENCE (FT-9)
+  internal/server/            server.go (Echo, middleware, HTTPErrorHandler),
+                              routes.go (all /backend/v0 routes), server_test.go
+  internal/handler/           one file per endpoint + tests
+  internal/auth/              placeholder for FT-9 (middleware, validator interface)
+  internal/apierror/          shared error body and codes (TK-4)
+  api-spec/                   OpenAPI + Markdown (TK-2)
 ```
+
+Design rules from the reference: `internal/` not `pkg/`, flat packages by role, no globals,
+explicit wiring in `main.go`, graceful shutdown with `signal.NotifyContext` and
+`e.Shutdown(ctx)`. Middleware: recover, request ID, `slog` request logging, CORS.
 
 Graceful shutdown on SIGINT/SIGTERM with a timeout. No business endpoints yet beyond the
 sample in TK-5.
@@ -32,7 +39,7 @@ sample in TK-5.
 ```gherkin
 Scenario: Server starts on the default port
   Given no PORT variable is set
-  When I run "go run ./cmd/server" in backend/
+  When I run "go run ./cmd/backend" in backend/
   Then the server listens on port 8000
 
 Scenario: Port is configurable

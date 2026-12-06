@@ -32,3 +32,5 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
+| OQ-16 | The backend design reference puts the spec at `backend/api/openapi.yaml`; earlier you asked for `/backend/api-spec`. Which folder? | `backend/api-spec/`. | REQ-APP-10 |
+| OQ-17 | The backend design reference says "Wellcome to <APP_NAME>" again. Is that spelling intended? | "Welcome" until confirmed. | REQ-APP-01 |

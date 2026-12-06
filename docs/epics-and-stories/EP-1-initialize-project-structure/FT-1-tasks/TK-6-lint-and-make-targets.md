@@ -10,10 +10,17 @@
 
 ## Description
 
-- `backend/.golangci.yml` enabling a sensible linter set (e.g. `govet`, `staticcheck`,
-  `errcheck`, `ineffassign`, `unused`, `gosec`, `revive`, `gofmt`/`goimports`).
-- `backend/Makefile` (works on Windows via WSL or Git Bash; also document plain commands):
-  `run`, `test` (race + coverage), `lint`, `api-lint`, `docker-build`.
+Per the design reference [backend-techstack-and-layout.md](../../../references/backend-techstack-and-layout.md) §6 to §7:
+
+- `backend/.golangci.yml` (golangci-lint v2) with the reference linter set (govet,
+  staticcheck, errcheck, ineffassign, unused, errorlint, bodyclose, noctx, contextcheck,
+  gosec, revive, misspell) and gofumpt + goimports formatters.
+- `backend/.editorconfig` and a root `.gitattributes` (`* text=auto eol=lf`): Unix line
+  endings, Go files keep tabs (gofmt requires them) shown as 2 columns; YAML, JSON and
+  Markdown use 2 spaces.
+- `backend/Makefile` targets: `fmt`, `lint`, `test` (race + coverage), `vuln`
+  (govulncheck), `tidy` (`go mod tidy -diff`), `build`, `ci` (tidy, lint, test, vuln,
+  build), plus `api-lint` and `api-docs` (TK-2) and `docker-build`.
 
 ## Acceptance criteria
 
@@ -28,6 +35,10 @@ Scenario: Lint catches a problem
   Then it reports the issue and exits non-zero
 
 Scenario: Developer commands
-  When I run "make test" and "make lint" in backend/
-  Then they run the same commands CI runs
+  When I run "make ci" in backend/
+  Then it runs tidy, lint, test, vuln and build, the same steps CI runs
+
+Scenario: Line endings
+  Given a file is committed from Windows with CRLF
+  Then git stores it with LF
 ```

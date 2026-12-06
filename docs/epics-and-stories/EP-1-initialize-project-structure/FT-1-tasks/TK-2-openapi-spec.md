@@ -21,7 +21,13 @@ Create `backend/api-spec/openapi.yaml` (OpenAPI 3.1) describing every backend AP
   response (`ERR_NOT_FOUND`, "Page not Found").
 - Server URL `http://localhost:8000`, info, tags, and examples for every response.
 
-Add a lint config (e.g. Redocly CLI or Spectral) and a `make api-lint` target. Whether the
+Add a lint config (e.g. Redocly CLI or Spectral) and a `make api-lint` target.
+
+Also provide **`backend/api-spec/README.md`**: a readable Markdown version of the whole
+spec (endpoints, auth, request and response schemas, status codes, examples) so readers can
+understand the API on GitHub without any extra tool. It is generated from `openapi.yaml`
+(`make api-docs`, generator chosen in this task) rather than written by hand, and CI checks
+it is up to date. Whether the
 backend also serves the spec over HTTP is OQ-02; this task only creates the file.
 
 ## Acceptance criteria
@@ -39,4 +45,17 @@ Scenario: Spec matches the contract
 
 Scenario: Examples are present
   Then every response in the spec has an example body
+
+Scenario: Readable Markdown version of the spec
+  Given backend/api-spec/README.md
+  When I open it on GitHub without any other tool
+  Then for every endpoint I can read the method, path, description, authentication,
+    parameters, each response status with its schema, and example bodies
+  And the shared error format and all error codes are listed
+
+Scenario: Markdown stays in sync with the spec
+  Given openapi.yaml was changed
+  When "make api-docs" is run
+  Then backend/api-spec/README.md is regenerated
+  And CI fails if the committed README.md differs from the regenerated one
 ```

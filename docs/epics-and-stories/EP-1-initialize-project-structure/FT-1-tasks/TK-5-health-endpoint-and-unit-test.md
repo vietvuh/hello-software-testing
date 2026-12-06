@@ -27,8 +27,9 @@ Scenario: Health check
   And the body is {"status": "UP"}
   And the Content-Type is application/json
 
-Scenario: Unit tests
-  When I run "go test ./..." in backend/
+Scenario: Full-router tests
+  Given internal/server/server_test.go sends requests through e.ServeHTTP
+  When I run "go test -race ./..." in backend/
   Then the health handler tests and the not-found tests (TK-4) pass
   And a coverage report is produced
 ```

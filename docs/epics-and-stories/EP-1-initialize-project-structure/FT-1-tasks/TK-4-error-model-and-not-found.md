@@ -10,7 +10,8 @@
 
 ## Description
 
-Add one error type for all JSON errors, `{"error-code": "...", "error-message": "..."}`,
+Add `internal/apierror` with one error type and the error-code constants for all JSON
+errors, `{"error-code": "...", "error-message": "..."}`,
 and a custom Echo `HTTPErrorHandler`:
 
 - Under `/backend/*`, Echo's 404 (unknown route) **and 405** (known path, wrong method)

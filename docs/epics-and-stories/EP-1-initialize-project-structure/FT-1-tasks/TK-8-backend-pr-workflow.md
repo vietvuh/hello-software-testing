@@ -16,9 +16,10 @@
   never reports, so a required check would block unrelated PRs. Use a workflow that always
   runs with a change-detection step (e.g. `dorny/paths-filter`) and a final summary job
   named `backend-pr` that passes when backend is unchanged.
-- When changed: `actions/setup-go` (version from `go.mod`, module cache),
-  `go test -race -coverprofile ./...`, `golangci-lint` (official action, pinned version),
-  OpenAPI lint (TK-2), upload coverage as an artifact.
+- When changed, steps in the reference order (fail fast): `actions/setup-go` (version
+  from `go.mod`, module cache) → tidy check → format check → golangci-lint v2 (official
+  action, pinned) → `go test -race` with coverage → govulncheck → build. Plus OpenAPI lint
+  and the Markdown-in-sync check (TK-2). Upload coverage as an artifact.
 - Least-privilege `permissions: contents: read`; pin action versions.
 
 ## Acceptance criteria
@@ -27,7 +28,8 @@
 Scenario: Backend change with passing checks
   Given a PR to main changes backend/
   When backend-pr runs
-  Then tests, lint and OpenAPI lint run and the "backend-pr" check passes
+  Then tidy, format, lint, tests, vulnerability scan, build and the API spec checks run
+  And the "backend-pr" check passes
 
 Scenario: Failing unit test
   Given a PR to main changes backend/ and breaks a unit test

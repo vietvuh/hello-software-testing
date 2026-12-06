@@ -6,12 +6,28 @@
 | Status | Draft |
 | Requirements | REQ-APP-08, 09, 10 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, CI |
+| Design reference | [Backend tech stack and layout](../../references/backend-techstack-and-layout.md) |
 
 ## Description
 
 Set up the Go + Echo backend so developers can add endpoints with tests from day one, with
 an OpenAPI spec covering every API in the product spec, a CI check on pull requests, and a
 Docker image published on merge.
+
+## Design reference
+
+[docs/references/backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md)
+is the design for this feature: tech stack, project layout, design rules, route
+registration, Makefile, lint/editor config and testing approach. Where it differs from a
+later decision, the decision wins:
+
+| Topic | Reference says | Use | Why |
+| --- | --- | --- | --- |
+| Echo version | v4 | **v5** | DEC-09 |
+| Welcome text | "Wellcome to …" | "Welcome to …" until confirmed | OQ-01 |
+| OpenAPI location | `backend/api/openapi.yaml` | `backend/api-spec/openapi.yaml` | REQ-APP-10 asked for `/backend/api-spec` (OQ-16) |
+| `deploy/k8s/` | Kubernetes manifests | Not now | Local only (REQ-DEL-11) |
+| Health body | `200` (no body defined) | `200 {"status": "UP"}` | product.md |
 
 ## Scope
 

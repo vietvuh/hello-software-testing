@@ -32,7 +32,7 @@ Read these before changing anything:
 | `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
-| `docs/references/` | Reference guides used as design input (e.g. `Auth0-Getting-Started.md`) |
+| `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
 | `docs/requirements/` | Requirements (REQ-*), decisions and open questions |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
