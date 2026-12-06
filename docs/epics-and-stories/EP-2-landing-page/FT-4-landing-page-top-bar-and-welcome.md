@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-2 |
 | Status | Draft |
+| Requirements | REQ-APP-11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend |
 
 ## Description
@@ -14,7 +15,7 @@ shows the welcome message returned by `GET /backend/v0/hello`.
 ## Scope
 
 1. Top bar (Material UI app bar) with the app title and a **Login** button.
-2. Clicking **Login** navigates to `/#login`.
+2. Clicking **Login** navigates to `/#/login`.
 3. On load, the page calls `GET <config.url>/backend/v0/hello` and shows the `message`.
 4. Loading state while waiting, and an error message if the call fails.
 
@@ -32,7 +33,7 @@ Scenario: Visitor sees the welcome message
 Scenario: Login button opens the login page
   Given a visitor is on the landing page
   When they click "Login"
-  Then the URL is http://<frontend:port>/#login
+  Then the URL is http://<frontend:port>/#/login
 
 Scenario: Backend unavailable
   Given the backend cannot be reached or returns an error

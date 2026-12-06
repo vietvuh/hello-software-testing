@@ -4,7 +4,9 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-11, 12; REQ-DEL-01 to 04, 08, 09; REQ-NFR-02, 04; REQ-CON-02 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, CI |
+| Design reference | [frontend/design/](../../../frontend/design/) (maintained); original input [frontend-techstack-and-layout.md](../../references/frontend-techstack-and-layout.md) |
 
 ## Description
 
@@ -12,24 +14,54 @@ Set up the React + Material UI frontend so later features can add pages with tes
 runtime configuration loaded from `config.json`, a CI check on pull requests, and a Docker
 image published on merge.
 
+## Design reference
+
+The maintained frontend design is [frontend/design/](../../../frontend/design/) (`product.md`,
+`tech.md`, `design.md`) with [frontend/README.md](../../../frontend/README.md). The original
+input is [docs/references/frontend-techstack-and-layout.md](../../references/frontend-techstack-and-layout.md).
+It is followed for `backendUrl` (DEC-16) and `public/config.json` (DEC-17). Where it
+differs from other requirements or decisions, these win:
+
+| Topic | Reference says | Use | Why |
+| --- | --- | --- | --- |
+| IdP settings in `config.json` | `github { clientId, owner, repo, apiUrl }`, `api/github.ts` | `idp.auth0 { domain, clientId, audience, redirectUri, scope }`, `src/auth/` | Auth0 is the IdP (DEC-02) |
+| Backend URL default | `http://localhost:8080` | `http://localhost:8000` | Backend port 8000 (REQ-DEL-05) |
+| Container port | nginx-unprivileged on 8080 | nginx listens on **3000** | Frontend port 3000 (REQ-DEL-05) |
+| Dev server port | Vite 5173 | Vite on **3000** | Same origin as Auth0 callback and CORS settings |
+| Workflow files | `frontend-ci.yml`, `frontend-release.yml` | `frontend-pr.yml`, `frontend-build.yml` | REQ-DEL-08, 09 |
+| Image tags | `latest`, `sha-<short>`, semver | full commit SHA and `latest` | REQ-DEL-03, same as backend |
+| Routing | React Router (paths) | React Router **hash** routes (`/#/login`, `/#/profile`) | DEC-03 |
+| Auth and tokens | not covered | `@auth0/auth0-react`, memory cache, silent login | FT-8, FT-13, REQ-NFR-01 |
+| Node version | Node 24 LTS | **Node 26 LTS** | DEC-18 |
+
 ## Scope
 
-1. **Frontend tech stack definition, in detail**: Node version, React, build tool, Material
-   UI, router (hash routing), Auth0 SDK, unit test runner, ESLint, documented in
-   `frontend/README.md` and kept in line with `.kiro/steering/tech.md`.
-2. **Project structure** in `frontend/`: React app with Material UI theme following
-   [Material Design 3](https://m3.material.io/get-started) guidance, app shell, hash routes
-   for `/`, `/#login`, `/#profile` (placeholders), one sample component with a unit test,
-   `Dockerfile` (multi-stage, nginx serving on port 3000).
-3. **Runtime config**: `frontend/config/config.json` is served at `/config.json`. On first
-   load the app fetches it before rendering and reads the backend `url` and the
-   `idp.auth0` settings (domain, client id, audience, redirect URI). The file can be
-   replaced at deploy time without rebuilding the image.
-4. **CI on pull requests** (`.github/workflows/frontend-pr.yml`): runs on PRs to `main` that
-   change `frontend/**`; runs unit tests and ESLint; the PR cannot merge if either fails.
-5. **Image build on merge** (`.github/workflows/frontend-build.yml`): runs on push to `main`
+1. **Frontend tech stack definition, in detail**: [frontend/design/tech.md](../../../frontend/design/tech.md)
+   (Node, TypeScript strict, React 19, Vite, MUI v7+ with M3 theme, React Router, TanStack
+   Query, Zod, `@auth0/auth0-react`, pnpm, Vitest + Testing Library + MSW, ESLint 9,
+   Prettier, Husky + lint-staged), kept in line with `.kiro/steering/tech.md`.
+2. **Project structure** in `frontend/` per [frontend/design/design.md](../../../frontend/design/design.md):
+   app shell with M3 theme (`src/theme/`), providers, hash routes for `/`, `/#/login`,
+   `/#/profile` (placeholders), `src/config/` loading, test helpers and MSW mocks, one sample
+   component with a test, formatting rules (LF, 2 spaces), Husky pre-commit.
+3. **Runtime config**: `frontend/public/config.json` holds local defaults and is served at
+   `/config.json`; Docker Compose (bind mount) or a Kubernetes ConfigMap replaces it at
+   runtime. On first
+   load the app fetches it (`cache: no-store`) before rendering, validates it with Zod, and
+   exposes `backendUrl` and `idp.auth0` through `useConfig()`. Invalid or missing config
+   shows an error screen. The file can be replaced at deploy time (volume mount) without
+   rebuilding the image.
+4. **Dockerfile**: multi-stage, Node build stage, nginx-unprivileged runtime listening on
+   3000, SPA fallback, `no-store` for `index.html` and `config.json`.
+5. **CI on pull requests** (`.github/workflows/frontend-pr.yml`): always runs, detects
+   `frontend/**` changes, then install (frozen lockfile) → format check → lint
+   (`--max-warnings=0`) → typecheck → tests with coverage thresholds → build; the PR cannot
+   merge if any step fails (required check).
+6. **Image build on merge** (`.github/workflows/frontend-build.yml`): runs on push to `main`
    that changes `frontend/**`; builds `frontend/Dockerfile` and pushes
    `ghcr.io/vietvuh/hello-software-testing/fe:<commit-sha>` and `:latest`.
+7. **[frontend/README.md](../../../frontend/README.md)** with a local build and run guide,
+   verified once the code exists.
 
 Out of scope: landing page content (FT-4), login and profile behaviour.
 
@@ -54,8 +86,13 @@ Scenario: Config is missing or invalid
 
 Scenario: Failing PR cannot merge
   Given a pull request to main changes files under frontend/
-  When a unit test fails or ESLint reports an error
+  When formatting, lint, typecheck, a unit test, coverage threshold or the build fails
   Then the frontend-pr check fails and the PR cannot be merged
+
+Scenario: Local guide works
+  Given a fresh clone with the prerequisites in frontend/README.md
+  When I follow its "Build and run locally" steps
+  Then each command succeeds and the app opens on http://localhost:3000
 
 Scenario: Image is published on merge
   Given a change under frontend/ is merged to main
@@ -63,14 +100,28 @@ Scenario: Image is published on merge
   Then ghcr.io/vietvuh/hello-software-testing/fe has tags <commit-sha> and latest
 ```
 
-## Candidate stories
+## Tasks
 
-- Define frontend tech stack in detail (docs).
-- Scaffold React + Material UI app with theme and hash routes.
-- Load `config.json` at start-up, with error state.
-- Add frontend Dockerfile (nginx, port 3000, replaceable config).
-- Add frontend-pr workflow and set it as a required check.
-- Add frontend-build workflow publishing to GitHub Packages.
+Purely technical feature, so it breaks down directly into tasks (no user stories).
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-11](FT-2-tasks/TK-11-frontend-tech-stack.md) | Confirm and pin the frontend tech stack; verify the README guide | — | S | Draft |
+| [TK-12](FT-2-tasks/TK-12-scaffold-vite-react.md) | Scaffold the Vite + React + TypeScript app | TK-11 | M | Draft |
+| [TK-13](FT-2-tasks/TK-13-format-lint-hooks.md) | Formatting, lint and Git hooks | TK-12 | M | Draft |
+| [TK-14](FT-2-tasks/TK-14-unit-test-setup.md) | Unit and component test setup | TK-12 | M | Draft |
+| [TK-15](FT-2-tasks/TK-15-runtime-config.md) | Load runtime configuration from /config.json | TK-12, TK-14 | M | Draft |
+| [TK-16](FT-2-tasks/TK-16-material3-theme.md) | Material 3 theme with MUI | TK-12 | M | Draft |
+| [TK-17](FT-2-tasks/TK-17-app-shell-and-routes.md) | App shell, providers and hash routes | TK-15, TK-16 | M | Draft |
+| [TK-18](FT-2-tasks/TK-18-api-client.md) | API client and query client | TK-15 | S | Draft |
+| [TK-19](FT-2-tasks/TK-19-dockerfile-nginx.md) | Frontend Dockerfile and nginx config | TK-15, TK-17 | M | Draft |
+| [TK-20](FT-2-tasks/TK-20-frontend-pr-workflow.md) | frontend-pr workflow (checks on PRs) | TK-13, TK-14 | M | Draft |
+| [TK-21](FT-2-tasks/TK-21-frontend-required-check.md) | Make frontend-pr a required check on main (repo admin) | TK-20, TK-9 | S | Draft |
+| [TK-22](FT-2-tasks/TK-22-frontend-build-workflow.md) | frontend-build workflow (publish image on merge) | TK-19 | M | Draft |
+| [TK-23](FT-2-tasks/TK-23-dependabot.md) | Dependency updates (Dependabot) | TK-12, TK-19 | S | Draft |
+
+Suggested order: TK-11 → TK-12 → TK-13, TK-14, TK-16 in parallel → TK-15 → TK-17, TK-18 →
+TK-19 → TK-20 → TK-21, TK-22, TK-23.
 
 ## Test focus
 
@@ -81,8 +132,4 @@ Scenario: Image is published on merge
 
 - FT-3 provides the Auth0 values for `config.json`.
 
-## Open questions
 
-- The link given is Material Design 3. Material UI (MUI) is built on Material Design 2
-  with M3-style theming possible; plan is MUI with an M3-inspired theme. Confirm, or
-  choose Google's Material Web components instead.

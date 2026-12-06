@@ -39,8 +39,8 @@ A "hello" app with a React frontend, a Go backend, and [Auth0](https://auth0.com
 | Page / API | Public? | What it does |
 | --- | --- | --- |
 | Landing page `/` | yes | Calls `GET /backend/v0/hello` and shows the welcome message. After login it calls `GET /backend/v0/greeting` and shows "Hello &lt;user&gt;" instead. |
-| Login page `/#login` | yes | "Login" button that redirects to Auth0 (OIDC Authorization Code flow with PKCE). |
-| Profile page `/#profile` | after login | Shows the user information from the Auth0 ID token (JWT). |
+| Login page `/#/login` | yes | "Login" button that redirects to Auth0 (OIDC Authorization Code flow with PKCE). |
+| Profile page `/#/profile` | after login | Shows the user information from the Auth0 ID token (JWT). |
 | `GET /backend/v0/hello` | yes | `200 {"message": "Welcome to <NAME from env>"}` |
 | `GET /backend/v0/greeting` | no | `200 {"message": "Hello <name from the Auth0 JWT>"}`, or `401` with `ERR_TOKEN_REQUIRED` / `ERR_ILLEGAL_TOKEN` |
 | `GET /backend/v0/health` | yes | Health check |
@@ -71,11 +71,13 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 .github/workflows/       CI: backend-pr, backend-build, frontend-pr, frontend-build
 docs/
   talk/                  the guest talk outline
+  requirements/          requirements, decisions and open questions (before epics)
+  references/            external guides used as design references (e.g. Auth0 setup)
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC
-backend/                 Go + Echo service and its Dockerfile
-frontend/                React + Material UI app and its Dockerfile
+backend/                 Go + Echo service: README, design/ (product, tech, design), api/, Dockerfile
+frontend/                React + Material UI app: README, design/ (product, tech, design), Dockerfile
 test/
   playwright/            functional (API) and E2E tests
   grafana-k6/            performance tests

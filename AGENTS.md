@@ -13,7 +13,7 @@ small; the process around it is the point.
 So every change must keep the chain visible:
 
 ```text
-Epic -> Feature -> Story (with AC) -> Task -> Test case -> Automated test -> CI run
+Requirement -> Epic -> Feature -> Story (with AC) -> Task -> Test case -> Automated test -> CI run
 ```
 
 Read these before changing anything:
@@ -21,6 +21,12 @@ Read these before changing anything:
 - [.kiro/steering/product.md](.kiro/steering/product.md): what the app does, exact API contracts
 - [.kiro/steering/tech.md](.kiro/steering/tech.md): stack, commands, CI rules
 - [.kiro/steering/design.md](.kiro/steering/design.md): architecture, auth flow, conventions
+- [backend/README.md](backend/README.md) and [backend/design/](backend/design/)
+  (`product.md`, `tech.md`, `design.md`): **source of truth for the backend**; read them
+  before changing anything in `backend/`
+- [frontend/README.md](frontend/README.md) and [frontend/design/](frontend/design/)
+  (`product.md`, `tech.md`, `design.md`): **source of truth for the frontend**; read them
+  before changing anything in `frontend/`
 - [docs/talk/software-testing-in-industry-guest-talk.md](docs/talk/software-testing-in-industry-guest-talk.md):
   the talk outline the example must support
 
@@ -29,14 +35,16 @@ Read these before changing anything:
 | Path | Contents |
 | --- | --- |
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
-| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
+| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on), `backend.md` (loaded for `backend/**`), `frontend.md` (loaded for `frontend/**`) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
+| `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
+| `docs/requirements/` | Requirements (REQ-*), decisions and open questions |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
-| `backend/` | Go + Echo service, `Dockerfile` |
-| `frontend/` | React + Material UI app, `config/config.json`, `Dockerfile` |
+| `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
+| `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `public/config.json`, `Dockerfile` |
 | `test/playwright/` | Playwright functional (API) and E2E tests |
 | `test/grafana-k6/` | k6 performance tests |
 | `test/README.md` | What lives in `test/` and how to run it |
@@ -44,10 +52,36 @@ Read these before changing anything:
 
 Do not create new top-level folders without updating this file and the README.
 
+## Scope of work
+
+Backend and frontend are separate services. Keep every task inside its own service:
+
+- A **backend** task (FT-1, FT-5, FT-9, backend parts of FT-12, …) is implemented and
+  reasoned about **only inside `backend/`**. Do not read frontend code to decide backend
+  behaviour; use the API contract (`backend/api/`, `.kiro/steering/product.md`).
+- A **frontend** task (FT-2, FT-4, FT-8, FT-10, FT-11, FT-13, frontend parts of FT-12, …)
+  is implemented and reasoned about **only inside `frontend/`**, again against the API
+  contract, never the backend's internals.
+- A task that needs both sides (e.g. FT-12) is split into a backend part and a frontend part,
+  each done in its own folder (and ideally its own PR).
+
+Allowed exceptions, kept to the files that belong to that service:
+
+| Path | When |
+| --- | --- |
+| `.github/workflows/backend-*.yml` / `frontend-*.yml` | That service's CI tasks (FT-1 TK-8, TK-10; FT-2) |
+| `docs/` (requirements, epics-and-stories, test) | Updating status, traceability or test cases for the task |
+| Root `.gitattributes`, `.github/dependabot.yml` | Shared repo settings, touched only when the task needs it |
+| `docker-compose.yml`, `test/` | Only EP-3 and test-automation tasks, not service tasks |
+
+If a task seems to need changes in the other service, stop and raise it as a separate task.
+
 ## Rules
 
 ### Traceability
 
+0. New or changed requirements go into `docs/requirements/` first, with a source and
+   status. Every epic and feature lists the requirements it covers.
 1. Every story in `docs/epics-and-stories/` has an ID and testable Acceptance Criteria
    written as Given/When/Then. No testable AC, no implementation.
 2. Every test case in `docs/test/` has an ID, links to its story and AC, and lists
@@ -62,6 +96,8 @@ Do not create new top-level folders without updating this file and the README.
 
 | Item | Pattern | Example |
 | --- | --- | --- |
+| Requirement | `REQ-<GROUP>-<nn>` (APP, DEL, TST, NFR, CON, PRC) | `REQ-APP-04` |
+| Decision / open question | `DEC-<nn>` / `OQ-<nn>` | `OQ-02` |
 | Epic | `EP-<n>` | `EP-1` |
 | Feature | `FT-<n>` | `FT-2` |
 | Story | `ST-<n>` | `ST-5` |
@@ -83,14 +119,17 @@ Do not create new top-level folders without updating this file and the README.
   files with placeholders only.
 - The frontend keeps access and refresh tokens **in memory only**: no `localStorage`,
   `sessionStorage` or cookies readable by JavaScript.
-- `frontend/config/config.json` holds public settings only (backend URL, Auth0 domain,
+- `frontend/public/config.json` holds public settings only (backend URL, Auth0 domain,
   client id, audience, redirect URI). The SPA is a public client and has no secret.
 
 ### Code and tests
 
-- Backend: Go, Echo, `gofmt` clean, `golangci-lint` clean, table-driven unit tests next to
-  the code (`*_test.go`).
-- Frontend: React, Material UI, ESLint clean, unit tests next to components.
+- Backend: follow `backend/design/`. Go, Echo v5, golangci-lint v2 clean (gofumpt,
+  goimports), table-driven unit tests next to the code (`*_test.go`). Update
+  `backend/design/` in the same PR when the backend changes.
+- Frontend: follow `frontend/design/`. React 19, TypeScript strict, MUI with the M3 theme,
+  ESLint and Prettier clean, Vitest tests next to components. Update `frontend/design/` in
+  the same PR when the frontend changes.
 - Playwright: role-based locators, Page Object Model, independent tests that set up their
   own data. Separate projects or tags for `@api` and `@e2e`.
 - k6: every script declares `thresholds` so it passes or fails on its own; never point a

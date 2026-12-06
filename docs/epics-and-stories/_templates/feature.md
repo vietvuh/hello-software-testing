@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-<n> |
 | Status | Draft |
+| Requirements | REQ-... |
 | Area | backend / frontend / platform |
 
 ## Description

@@ -4,15 +4,24 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-06 (setup), 07, 20; REQ-NFR-02; REQ-CON-03 ([docs/requirements](../../requirements/README.md)) |
 | Area | platform, security |
+| Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) |
 
 ## Description
 
-Configure an Auth0 tenant so users can log in through Auth0 and be redirected back to the
-example app, and so the backend can validate the access tokens it receives.
+Configure an Auth0 tenant as the IdP: its user pool holds the users, Auth0 authenticates
+them and issues the tokens, and redirects back to the example app. The backend only
+verifies the Auth0 JWT access tokens it receives.
+
+**Design reference:** [docs/references/Auth0-Getting-Started.md](../../references/Auth0-Getting-Started.md)
+covers the Free plan, creating the tenant and database connection (user pool), test users,
+registering the API and application, the token endpoints, the Authorization Code + PKCE
+flow, and Go + Echo token validation.
 
 ## Scope
 
+0. Auth0 **tenant and database connection** (the user pool), reference §2.1 to §2.2.
 1. Auth0 **Single Page Application** (public client, no secret): allowed callback URL,
    logout URL and web origin `http://localhost:3000` (plus any deployed URL later).
    Grant types: Authorization Code (PKCE) and Refresh Token, with refresh token rotation.
@@ -20,11 +29,11 @@ example app, and so the backend can validate the access tokens it receives.
    tokens are JWTs the backend can validate via the tenant JWKS.
 3. **Post-login Action** adding the user's name to the access token as a namespaced claim
    (e.g. `https://hello-software-testing/name`) for `/greeting`.
-4. A **test user** (and, later, a test-only client) for automated tests, with credentials
-   stored only in GitHub Actions secrets.
-5. A setup guide in `docs/design/auth0-setup.md` with every setting, so anyone can recreate
-   the tenant. Public values go into `frontend/config/config.json` and backend
-   `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
+4. A **test user** in the user pool (reference §2.4), and later a test-only client, for
+   automated tests. Credentials are stored only in GitHub Actions secrets.
+5. Project-specific settings recorded on top of the reference guide (callback URLs,
+   API identifier, Action), so anyone can recreate the tenant. Public values go into
+   `frontend/public/config.json` and backend `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
 
 Out of scope: the login UI and flow in the app (later epic).
 
@@ -46,12 +55,22 @@ Scenario: Access token is a JWT for our API
     and the name claim
 ```
 
-## Candidate stories
+## Tasks
 
-- Create Auth0 SPA application and API.
-- Add post-login Action for the name claim.
-- Create test user and store credentials as GitHub secrets.
-- Write the Auth0 setup guide.
+Configuration feature, so it breaks down directly into tasks. Tasks marked **Viet** need the
+Auth0 dashboard or GitHub settings, which only the tenant and repo owner can change.
+
+| ID | Task | Owner | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- | --- |
+| [TK-24](FT-3-tasks/TK-24-auth0-tenant-and-user-pool.md) | Create the Auth0 tenant and user pool | Viet | — | S | Draft |
+| [TK-25](FT-3-tasks/TK-25-auth0-api.md) | Register the backend API (audience) | Viet | TK-24 | S | Draft |
+| [TK-26](FT-3-tasks/TK-26-auth0-spa-application.md) | Create the Single Page Application | Viet | TK-24, TK-25 | S | Draft |
+| [TK-27](FT-3-tasks/TK-27-name-claim-action.md) | Post-login Action: name claim in the access token | Dev writes, Viet deploys | TK-25 | S | Draft |
+| [TK-28](FT-3-tasks/TK-28-test-users.md) | Create test users and store their credentials | Viet | TK-24 | S | Draft |
+| [TK-29](FT-3-tasks/TK-29-test-token-client.md) | Test-only client for automated tokens | Viet | TK-25, TK-27, TK-28 | S | Draft |
+| [TK-30](FT-3-tasks/TK-30-auth0-setup-doc.md) | Record the project's Auth0 settings | Dev | TK-24 to TK-29 | S | Draft |
+
+Suggested order: TK-24 → TK-25 → TK-26, TK-27, TK-28 → TK-29 → TK-30.
 
 ## Test focus
 
@@ -63,4 +82,4 @@ Scenario: Access token is a JWT for our API
 
 ## Open questions
 
-- Auth0 tenant name and region (affects the domain).
+- OQ-21: Auth0 tenant name and region (affects the domain).

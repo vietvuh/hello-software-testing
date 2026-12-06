@@ -4,7 +4,9 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-08, 09, 10 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, CI |
+| Design reference | [backend/design/](../../../backend/design/) (maintained); original input [backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md) |
 
 ## Description
 
@@ -12,18 +14,30 @@ Set up the Go + Echo backend so developers can add endpoints with tests from day
 an OpenAPI spec covering every API in the product spec, a CI check on pull requests, and a
 Docker image published on merge.
 
+## Design reference
+
+The maintained backend design is [backend/design/](../../../backend/design/) (`product.md`,
+`tech.md`, `design.md`) with [backend/README.md](../../../backend/README.md). The original input is
+[docs/references/backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md),
+which covers tech stack, project layout, design rules, route
+registration, Makefile, lint/editor config and testing approach. It is aligned with the
+decisions (Echo v5, "Welcome", `backend/api/`). Two notes:
+
+- `deploy/k8s/` in the reference is future design, not built in this feature (REQ-DEL-11).
+- Health body: `200 {"status": "UP"}` as in product.md.
+
 ## Scope
 
-1. **Backend tech stack definition, in detail**: Go version, Echo v4, JWT/JWKS library,
+1. **Backend tech stack definition, in detail**: Go version, Echo v5 (DEC-09), JWT/JWKS library,
    config loading, logging, test and lint tools (`go test`, `golangci-lint`), documented in
    `backend/README.md` and kept in line with `.kiro/steering/tech.md`.
-2. **OpenAPI spec** in `backend/api-spec/` (OpenAPI 3.x) covering all listed APIs:
+2. **OpenAPI spec** in `backend/api/` (OpenAPI 3.1, plus a generated Markdown version) covering all listed APIs:
    `GET /backend/v0/hello`, `GET /backend/v0/greeting` (bearer auth, both 401 cases),
    `GET /backend/v0/health`, and the shared `404 ERR_NOT_FOUND` error. Schemas use the
    exact field names from `product.md`.
 3. **Project structure** in `backend/`: Go module, Echo server on port 8000 (`PORT`),
    `/backend/v0` route group, config from environment, error type and error handler,
-   one sample handler with a table-driven unit test, `Dockerfile` (multi-stage, non-root),
+   the health endpoint as the sample handler with a table-driven unit test (TK-5), `Dockerfile` (multi-stage, non-root),
    `.env.example`.
 4. **CI on pull requests** (`.github/workflows/backend-pr.yml`): runs on PRs to `main` that
    change `backend/**`; runs `go test ./...` and `golangci-lint`; the PR cannot merge if
@@ -43,7 +57,7 @@ Scenario: Backend skeleton runs
   Then it listens on port 8000 and serves routes under /backend/v0
 
 Scenario: OpenAPI spec covers all listed APIs
-  Given backend/api-spec/ contains the OpenAPI document
+  Given backend/api/ contains the OpenAPI document
   When it is validated with an OpenAPI linter
   Then it is valid and describes /hello, /greeting, /health and the 404 error with the exact
     status codes and JSON fields from product.md
@@ -64,14 +78,26 @@ Scenario: Image is published on merge
     the same image
 ```
 
-## Candidate stories
+## Tasks
 
-- Define backend tech stack in detail (docs).
-- Write the OpenAPI spec for all listed APIs.
-- Scaffold Go module, Echo server, config, error handling, sample unit test.
-- Add backend Dockerfile.
-- Add backend-pr workflow and set it as a required check.
-- Add backend-build workflow publishing to GitHub Packages.
+Purely technical feature, so it breaks down directly into tasks (no user stories). Each task
+has its own description and acceptance criteria.
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-1](FT-1-tasks/TK-1-backend-tech-stack.md) | Define the backend tech stack in detail | — | S | Draft |
+| [TK-2](FT-1-tasks/TK-2-openapi-spec.md) | Write the OpenAPI spec for all listed APIs | TK-1 | M | Draft |
+| [TK-3](FT-1-tasks/TK-3-scaffold-echo-server.md) | Scaffold the Go module and Echo server | TK-1 | M | Draft |
+| [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Draft |
+| [TK-5](FT-1-tasks/TK-5-health-endpoint-and-unit-test.md) | Health endpoint as the sample handler, with unit tests | TK-3, TK-4 | S | Draft |
+| [TK-6](FT-1-tasks/TK-6-lint-and-make-targets.md) | Lint configuration and developer commands | TK-3 | S | Draft |
+| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Draft |
+| [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft |
+| [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft |
+| [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft |
+
+Suggested order: TK-1 → TK-2 and TK-3 in parallel → TK-4, TK-6 → TK-5 → TK-7 → TK-8 →
+TK-9, TK-10.
 
 ## Test focus
 
@@ -86,6 +112,5 @@ Scenario: Image is published on merge
 
 ## Open questions
 
-- "OpenAPI doc on `/backend/api-spec`" is read as the folder `backend/api-spec/`. Should
-  the backend also serve it over HTTP (e.g. `GET /backend/api-spec`)? Note that a served
+- OQ-02: should the backend also serve the spec over HTTP? Note that a served
   path under `/backend/*` must be exempt from the 404 rule.

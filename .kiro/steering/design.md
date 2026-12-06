@@ -26,6 +26,9 @@ Two containers, started together by Docker Compose. The browser calls the backen
 
 ## Backend (Go + Echo)
 
+Full backend design: [backend/design/design.md](../../backend/design/design.md). Summary:
+
+
 - All routes in one group: `/backend/v0`.
   - `GET /hello` → `{"message": "Welcome to " + APP_NAME}`
   - `GET /health` → `{"status": "UP"}`
@@ -44,9 +47,14 @@ Two containers, started together by Docker Compose. The browser calls the backen
 
 ## Authentication (Auth0, OIDC Authorization Code + PKCE)
 
-**Decided (2026-12-06): Auth0 is the IdP**, replacing GitHub. Auth0 issues standard OIDC
-JWTs, so the SPA talks to Auth0 directly and the backend only validates tokens. The backend
-has no login or token endpoints.
+**Decided (2026-12-06): Auth0 is the IdP and holds the user pool.** Auth0 authenticates
+users and issues the tokens. The SPA talks to Auth0 directly; the backend only verifies the
+Auth0 JWT access token and has no login or token endpoints.
+
+Setup and protocol reference: [docs/references/Auth0-Getting-Started.md](../../docs/references/Auth0-Getting-Started.md).
+Note: its Go example is a server-side web app on port 8080 with a client secret; this
+project's frontend is a SPA (public client, no secret, port 3000). Its API example
+(§6.3) matches how the backend verifies tokens.
 
 Auth0 setup (one tenant, documented in `docs/design/`):
 
@@ -60,7 +68,7 @@ Auth0 setup (one tenant, documented in `docs/design/`):
 
 Flow:
 
-1. User clicks **Login** on `/#login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
+1. User clicks **Login** on `/#/login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
    creates `state`, `nonce` and a PKCE verifier and redirects to Auth0 Universal Login with
    `audience`, `scope=openid profile email offline_access`.
 2. Auth0 redirects back to `http://localhost:3000/` with `code` and `state`. The SDK checks
@@ -73,13 +81,19 @@ Flow:
 6. Token renewal uses the refresh token through the SDK. **Logout** calls `logout()`, which
    clears memory and ends the Auth0 session, then returns to `/`.
 
-Because tokens live only in memory, a page reload loses them. The SDK may restore the
-session silently from the Auth0 session cookie; that is acceptable and keeps tokens out of
-browser storage.
+Because tokens live only in memory, a page reload or new tab loses them. **Silent login**
+(FT-13): if the SDK's hint cookie `auth0.<clientId>.is.authenticated` (no token inside) is
+present, the app runs the code flow with `prompt=none` and gets new tokens from the Auth0
+session without a click; `login_required` means stay signed out. Browsers blocking
+third-party cookies break the default iframe check; mitigate with an Auth0 custom domain
+or a top-level `prompt=none` redirect, never by moving refresh tokens to `localStorage`.
 
 ## Frontend (React + Material UI)
 
-- Hash routing: `/` landing, `/#login`, `/#profile`. `/#profile` redirects to `/#login`
+Full frontend design: [frontend/design/design.md](../../frontend/design/design.md). Summary:
+
+
+- Hash routing: `/` landing, `/#/login`, `/#/profile`. `/#/profile` redirects to `/#/login`
   when there is no token.
 - On start, `fetch('/config.json')` before rendering routes; values go into a React context.
 - Auth state comes from `Auth0Provider` (configured from `config.json`), memory cache only.
@@ -93,7 +107,7 @@ browser storage.
 
 ```json
 {
-  "url": "http://localhost:8000",
+  "backendUrl": "http://localhost:8000",
   "idp": {
     "auth0": {
       "domain": "<tenant>.auth0.com",
@@ -106,7 +120,7 @@ browser storage.
 }
 ```
 
-`url` is the **backend** base URL. Public values only: the SPA is a public client and has
+`backendUrl` is the backend base URL (DEC-16). Public values only: the SPA is a public client and has
 no secret.
 
 ## Containers
@@ -142,7 +156,7 @@ Follows the test pyramid from the talk.
 
 ## Open decisions
 
-1. IdP: decided, Auth0 (replaces GitHub and the earlier backend-issued JWT design).
-2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
-3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
+1. IdP: decided, Auth0 with its user pool issues tokens; the backend only verifies the JWT.
+2. Spelling in spec: `heath` read as `health`; "Welcome" is decided (DEC-11).
+3. Login URL: `/#/login` (hash routing, matching `/#/profile`) rather than `/login`.
 4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).
