@@ -24,7 +24,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | ID | Requirement | Source | Status | Covered by |
 | --- | --- | --- | --- | --- |
 | REQ-APP-11 | The frontend has a Landing page, a Login page and a Profile page. | S1 | Agreed | FT-4 (landing), FT-2 (route placeholders) |
-| REQ-APP-12 | A `config.json` in the frontend `config` folder defines the backend URL and IdP (Auth0) settings, and is downloaded from `http://<frontend>/config.json` when the app first loads in the browser. | S1, S3, S4 | Agreed (field meaning see OQ-03) | FT-2 |
+| REQ-APP-12 | A `config.json` in the frontend `config` folder defines the backend URL (`backendUrl`) and IdP (Auth0) settings, and is downloaded from `http://<frontend>/config.json` when the app first loads in the browser. | S1, S3, S4 | Agreed (field meaning see OQ-03) | FT-2 |
 | REQ-APP-13 | `http://<frontend>/` is the landing page; for visitors it calls `GET /backend/v0/hello` and shows the message. | S1, S4 | Agreed | FT-4 |
 | REQ-APP-14 | The landing page has a top bar with a **Login** button that takes the user to the login page. | S1, S4 | Agreed | FT-4 |
 | REQ-APP-15 | The login page (`http://<frontend>/#login`) has a login button; clicking it redirects to the IdP (Auth0) using the OAuth 2.0 Authorization Code flow. | S1, S3, S9 | Agreed (URL see OQ-04) | FT-8 |

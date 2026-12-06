@@ -11,3 +11,5 @@
 | REQ-PRC-07 | The guest talk outline is kept under `docs/` and linked from the README. | S6 | Agreed | Done (`docs/talk/`) |
 | REQ-PRC-08 | Requirements are listed in `docs/requirements/` before they become epics and features. | S7 | Agreed | This folder |
 | REQ-PRC-09 | Reference guides are kept in `docs/references/`; the Auth0 guide is the design reference for FT-3. | R1 | Agreed | Done (`docs/references/`) |
+| REQ-PRC-10 | Backend tasks are implemented and considered only within `backend/`, frontend tasks only within `frontend/`; documented in AGENTS.md with limited exceptions. | S14 | Agreed | AGENTS.md |
+| REQ-PRC-11 | Each service has `README.md` (intro, references, local build guide) and `design/` (`product.md`, `tech.md`, `design.md`), linked from `.kiro/steering` and AGENTS.md. | S14 | Agreed | Done (`backend/`, `frontend/`) |

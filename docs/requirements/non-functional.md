@@ -7,7 +7,7 @@
 | REQ-NFR-01 | After login, the access token and refresh token are kept in browser memory only, for security (no local or session storage). | S1 | Agreed | FT-8 |
 | REQ-NFR-02 | No secrets (client secrets, signing keys, test passwords, tokens) are committed to the repo or put in `config.json`. | Derived (S1, public repo) | Proposed | FT-2, FT-3 |
 | REQ-NFR-03 | `/hello` and `/greeting` keep p95 latency under 500 ms and error rate under 1% under the k6 load profile. | Derived from T1 | Proposed (targets to confirm) | Not yet |
-| REQ-NFR-04 | The frontend look follows Material Design 3 guidance (https://m3.material.io/get-started). | S4 | Open (OQ-05) | FT-2 |
+| REQ-NFR-04 | The frontend look follows Material Design 3 guidance (https://m3.material.io/get-started). | S4, R3 | Agreed (MUI with M3 theme, DEC-14) | FT-2 |
 | REQ-NFR-05 | Example code stays small and readable, because students read it on slides. | Derived from T1 | Proposed | All |
 
 ## Technology constraints

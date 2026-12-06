@@ -7,7 +7,7 @@ fileMatchPattern: "backend/**"
 
 When working on anything under `backend/`, follow the backend design documents. They are
 the source of truth for the backend and must be updated in the same change when the backend
-changes.
+changes. Work only inside `backend/` (see AGENTS.md "Scope of work").
 
 #[[file:backend/design/product.md]]
 #[[file:backend/design/tech.md]]

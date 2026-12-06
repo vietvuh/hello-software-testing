@@ -24,6 +24,9 @@ Read these before changing anything:
 - [backend/README.md](backend/README.md) and [backend/design/](backend/design/)
   (`product.md`, `tech.md`, `design.md`): **source of truth for the backend**; read them
   before changing anything in `backend/`
+- [frontend/README.md](frontend/README.md) and [frontend/design/](frontend/design/)
+  (`product.md`, `tech.md`, `design.md`): **source of truth for the frontend**; read them
+  before changing anything in `frontend/`
 - [docs/talk/software-testing-in-industry-guest-talk.md](docs/talk/software-testing-in-industry-guest-talk.md):
   the talk outline the example must support
 
@@ -32,7 +35,7 @@ Read these before changing anything:
 | Path | Contents |
 | --- | --- |
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
-| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on), `backend.md` (loaded for `backend/**`) |
+| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on), `backend.md` (loaded for `backend/**`), `frontend.md` (loaded for `frontend/**`) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
 | `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
@@ -41,13 +44,37 @@ Read these before changing anything:
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
 | `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
-| `frontend/` | React + Material UI app, `config/config.json`, `Dockerfile` |
+| `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `config/config.json`, `Dockerfile` |
 | `test/playwright/` | Playwright functional (API) and E2E tests |
 | `test/grafana-k6/` | k6 performance tests |
 | `test/README.md` | What lives in `test/` and how to run it |
 | `docker-compose.yml` | Frontend on 3000, backend on 8000 |
 
 Do not create new top-level folders without updating this file and the README.
+
+## Scope of work
+
+Backend and frontend are separate services. Keep every task inside its own service:
+
+- A **backend** task (FT-1, FT-5, FT-9, backend parts of FT-12, …) is implemented and
+  reasoned about **only inside `backend/`**. Do not read frontend code to decide backend
+  behaviour; use the API contract (`backend/api/`, `.kiro/steering/product.md`).
+- A **frontend** task (FT-2, FT-4, FT-8, FT-10, FT-11, FT-13, frontend parts of FT-12, …)
+  is implemented and reasoned about **only inside `frontend/`**, again against the API
+  contract, never the backend's internals.
+- A task that needs both sides (e.g. FT-12) is split into a backend part and a frontend part,
+  each done in its own folder (and ideally its own PR).
+
+Allowed exceptions, kept to the files that belong to that service:
+
+| Path | When |
+| --- | --- |
+| `.github/workflows/backend-*.yml` / `frontend-*.yml` | That service's CI tasks (FT-1 TK-8, TK-10; FT-2) |
+| `docs/` (requirements, epics-and-stories, test) | Updating status, traceability or test cases for the task |
+| Root `.gitattributes`, `.github/dependabot.yml` | Shared repo settings, touched only when the task needs it |
+| `docker-compose.yml`, `test/` | Only EP-3 and test-automation tasks, not service tasks |
+
+If a task seems to need changes in the other service, stop and raise it as a separate task.
 
 ## Rules
 
@@ -100,7 +127,9 @@ Do not create new top-level folders without updating this file and the README.
 - Backend: follow `backend/design/`. Go, Echo v5, golangci-lint v2 clean (gofumpt,
   goimports), table-driven unit tests next to the code (`*_test.go`). Update
   `backend/design/` in the same PR when the backend changes.
-- Frontend: React, Material UI, ESLint clean, unit tests next to components.
+- Frontend: follow `frontend/design/`. React 19, TypeScript strict, MUI with the M3 theme,
+  ESLint and Prettier clean, Vitest tests next to components. Update `frontend/design/` in
+  the same PR when the frontend changes.
 - Playwright: role-based locators, Page Object Model, independent tests that set up their
   own data. Separate projects or tags for `@api` and `@e2e`.
 - k6: every script declares `thresholds` so it passes or fails on its own; never point a

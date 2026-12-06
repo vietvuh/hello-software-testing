@@ -90,6 +90,9 @@ or a top-level `prompt=none` redirect, never by moving refresh tokens to `localS
 
 ## Frontend (React + Material UI)
 
+Full frontend design: [frontend/design/design.md](../../frontend/design/design.md). Summary:
+
+
 - Hash routing: `/` landing, `/#login`, `/#profile`. `/#profile` redirects to `/#login`
   when there is no token.
 - On start, `fetch('/config.json')` before rendering routes; values go into a React context.
@@ -104,7 +107,7 @@ or a top-level `prompt=none` redirect, never by moving refresh tokens to `localS
 
 ```json
 {
-  "url": "http://localhost:8000",
+  "backendUrl": "http://localhost:8000",
   "idp": {
     "auth0": {
       "domain": "<tenant>.auth0.com",
@@ -117,7 +120,7 @@ or a top-level `prompt=none` redirect, never by moving refresh tokens to `localS
 }
 ```
 
-`url` is the **backend** base URL. Public values only: the SPA is a public client and has
+`backendUrl` is the backend base URL (key name OQ-03). Public values only: the SPA is a public client and has
 no secret.
 
 ## Containers

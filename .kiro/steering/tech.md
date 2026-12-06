@@ -19,6 +19,7 @@ inclusion: always
 | Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
 | Performance tests | Grafana k6 (JavaScript) | `test/grafana-k6/` |
 | Static analysis | golangci-lint v2 + govulncheck (backend), ESLint (frontend) | Gate PRs |
+| Frontend design | [frontend/design/](../../frontend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the frontend; also loaded via `frontend.md` steering |
 | Backend design | [backend/design/](../../backend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the backend; also loaded via `backend.md` steering |
 
 ## Ports and URLs (local defaults)
