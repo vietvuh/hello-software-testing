@@ -3,6 +3,13 @@
 Example project for the guest talk **"Software Testing in Industry"**, given to students of
 RMIT's *Software Engineering Fundamentals for IT* course (Hanoi and Saigon South campuses).
 
+## Guest talk
+
+The talk outline, with its agenda, learning goals, examples and demo plan, is in
+[docs/talk/software-testing-in-industry-guest-talk.md](docs/talk/software-testing-in-industry-guest-talk.md).
+The talk runs 60 minutes: testing in the Agile delivery flow, test design and test cases,
+then automation with Playwright and k6. This repository is the demo it uses.
+
 ## Why this repository exists
 
 The course teaches the software development lifecycle (Agile and Waterfall), requirements,
@@ -24,9 +31,6 @@ all the way:
    - Performance tests with [Grafana k6](https://grafana.com/docs/k6/).
 4. **CI.** Unit tests, static analysis and image builds run in GitHub Actions; a red check
    blocks the merge.
-
-The talk outline lives in
-[`docs/courses/Software Testing in Industry — Guest Talk Skeleton (RMIT).md`](docs/courses/).
 
 ## The example application
 
@@ -66,7 +70,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
   steering/              product.md, tech.md, design.md: project-wide context for agents
 .github/workflows/       CI: backend-pr, backend-build, frontend-pr, frontend-build
 docs/
-  courses/               the guest talk outline
+  talk/                  the guest talk outline
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC

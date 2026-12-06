@@ -21,7 +21,8 @@ Read these before changing anything:
 - [.kiro/steering/product.md](.kiro/steering/product.md): what the app does, exact API contracts
 - [.kiro/steering/tech.md](.kiro/steering/tech.md): stack, commands, CI rules
 - [.kiro/steering/design.md](.kiro/steering/design.md): architecture, auth flow, conventions
-- `docs/courses/`: the talk outline the example must support
+- [docs/talk/software-testing-in-industry-guest-talk.md](docs/talk/software-testing-in-industry-guest-talk.md):
+  the talk outline the example must support
 
 ## Layout
 
@@ -30,7 +31,7 @@ Read these before changing anything:
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
 | `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
-| `docs/courses/` | Talk outline |
+| `docs/talk/` | Guest talk outline |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
