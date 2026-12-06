@@ -77,13 +77,13 @@ Do not create new top-level folders without updating this file and the README.
 
 ### Security
 
-- Never commit secrets: GitHub OAuth client secret, JWT signing keys, tokens. Use
+- Never commit secrets: Auth0 client secrets, test-user passwords, tokens. Use
   environment variables locally and GitHub Actions secrets in CI. Provide `.env.example`
   files with placeholders only.
 - The frontend keeps access and refresh tokens **in memory only**: no `localStorage`,
   `sessionStorage` or cookies readable by JavaScript.
-- `frontend/config/config.json` holds public settings only (backend URL, GitHub client id,
-  redirect URI). Never put the client secret in it.
+- `frontend/config/config.json` holds public settings only (backend URL, Auth0 domain,
+  client id, audience, redirect URI). The SPA is a public client and has no secret.
 
 ### Code and tests
 

@@ -30,15 +30,15 @@ The talk outline lives in
 
 ## The example application
 
-A "hello" app with a React frontend, a Go backend, and GitHub as the identity provider.
+A "hello" app with a React frontend, a Go backend, and [Auth0](https://auth0.com) as the identity provider (OIDC).
 
 | Page / API | Public? | What it does |
 | --- | --- | --- |
 | Landing page `/` | yes | Calls `GET /backend/v0/hello` and shows the welcome message. After login it calls `GET /backend/v0/greeting` and shows "Hello &lt;user&gt;" instead. |
-| Login page `/#login` | yes | "Login with GitHub" button, OAuth 2.0 Authorization Code flow. |
-| Profile page `/#profile` | after login | Shows the user information from the token. |
+| Login page `/#login` | yes | "Login" button that redirects to Auth0 (OIDC Authorization Code flow with PKCE). |
+| Profile page `/#profile` | after login | Shows the user information from the Auth0 ID token (JWT). |
 | `GET /backend/v0/hello` | yes | `200 {"message": "Welcome to <NAME from env>"}` |
-| `GET /backend/v0/greeting` | no | `200 {"message": "Hello <name from JWT>"}`, or `401` with `ERR_TOKEN_REQUIRED` / `ERR_ILLEGAL_TOKEN` |
+| `GET /backend/v0/greeting` | no | `200 {"message": "Hello <name from the Auth0 JWT>"}`, or `401` with `ERR_TOKEN_REQUIRED` / `ERR_ILLEGAL_TOKEN` |
 | `GET /backend/v0/health` | yes | Health check |
 | anything else under `/backend/*` | — | `404 {"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}` |
 
@@ -51,7 +51,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 | --- | --- |
 | Backend | Go, [Echo](https://echo.labstack.com) |
 | Frontend | ReactJS, Material UI |
-| Identity provider | GitHub (OAuth 2.0 Authorization Code flow) |
+| Identity provider | Auth0 (OIDC, Authorization Code flow with PKCE) |
 | Packaging | Docker images, published to GitHub Packages (ghcr.io) |
 | Local run | Docker Compose: frontend on port 3000, backend on port 8000 |
 | CI | GitHub Actions |

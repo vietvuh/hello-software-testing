@@ -10,7 +10,8 @@ inclusion: always
 | --- | --- | --- |
 | Backend | Go (current stable), Echo v4 | Module in `backend/` |
 | Frontend | ReactJS, Material UI (MUI) | App in `frontend/`, served as static files |
-| Identity provider | GitHub OAuth App | Authorization Code flow, PKCE + `state` |
+| Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
+| Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
 | Containers | Docker, multi-stage builds | One `Dockerfile` in `backend/`, one in `frontend/` |
 | Registry | GitHub Packages, `ghcr.io/vietvuh/...` | Tags: commit SHA and `latest` |
 | Local run | Docker Compose | `docker-compose.yml` at repo root |
@@ -35,8 +36,8 @@ Backend (environment variables, placeholders in `backend/.env.example`):
 | --- | --- |
 | `APP_NAME` | Name used in the `/hello` welcome message |
 | `PORT` | Listen port, default `8000` |
-| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth App credentials (secret never committed) |
-| `JWT_SIGNING_KEY` | Key the backend uses to sign and verify its JWTs |
+| `AUTH0_DOMAIN` | Auth0 tenant domain, e.g. `your-tenant.eu.auth0.com`; issuer and JWKS URL derive from it |
+| `AUTH0_AUDIENCE` | Identifier of the Auth0 API the access token must be issued for |
 | `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:3000` |
 
 Frontend: `frontend/config/config.json`, copied to the web root as `/config.json` and
@@ -79,5 +80,5 @@ k6 run test/grafana-k6/hello-load.js                           # performance
 
 ## Constraints
 
-- No secrets in git. CI secrets go in GitHub Actions secrets.
+- No secrets in git. CI secrets (e.g. Auth0 test-user credentials) go in GitHub Actions secrets.
 - Keep dependencies few: this code is read by students.

@@ -17,7 +17,7 @@ testing story.
 ## Users
 
 - **Visitor**: anyone opening the app without logging in.
-- **Signed-in user**: a visitor who has logged in with their GitHub account.
+- **Signed-in user**: a visitor who has logged in through Auth0.
 - **Students and lecturer** (the real audience): read the backlog, test cases and test code.
 
 ## Pages (frontend)
@@ -25,14 +25,15 @@ testing story.
 | Page | URL | Who | Behaviour |
 | --- | --- | --- | --- |
 | Landing | `http://<frontend:port>/` | everyone | Visitor: calls `GET /backend/v0/hello`, shows its `message`; top banner shows a **Login** button. Signed-in user: calls `GET /backend/v0/greeting`, shows its `message`; banner shows **Profile** and **Logout**. |
-| Login | `http://<frontend:port>/#login` | visitor | Shows a **Login with GitHub** button that starts the OAuth 2.0 Authorization Code flow. On success the user lands back on `/`. |
-| Profile | `http://<frontend:port>/#profile` | signed-in user | Shows the user information carried in the JWT (e.g. login, name, avatar). |
+| Login | `http://<frontend:port>/#login` | visitor | Shows a **Login** button that redirects to the Auth0 login page (OIDC Authorization Code flow with PKCE). On success the user lands back on `/`. |
+| Profile | `http://<frontend:port>/#profile` | signed-in user | Shows the user information carried in the Auth0 ID token (JWT), e.g. name, email, picture. |
 
-- **Logout** clears the tokens from memory and returns to the visitor view of `/`.
-- Tokens (access and refresh) are kept **in memory only**. Reloading the page logs the user
-  out; that is accepted for security.
+- **Logout** clears the tokens from memory, ends the Auth0 session and returns to the
+  visitor view of `/`.
+- Tokens (access and refresh) are kept **in memory only**. A page reload drops them; the app
+  may restore the session silently from Auth0, otherwise the user logs in again.
 - On first load the app downloads `http://<frontend:port>/config.json` and reads the
-  backend URL and GitHub IdP settings from it (see `design.md`).
+  backend URL and Auth0 settings from it (see `design.md`).
 
 ## Backend API
 
@@ -56,37 +57,18 @@ Requires `Authorization: Bearer <token>`.
 
 | Case | Status | Body |
 | --- | --- | --- |
-| Valid token | `200 OK` | `{ "message": "Hello <name from JWT>" }` |
-| Invalid token (bad signature, expired, malformed, wrong scheme) | `401 Unauthorized` | `{ "error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal" }` |
+| Valid Auth0 access token | `200 OK` | `{ "message": "Hello <name from JWT>" }` |
+| Invalid token (bad signature, expired, wrong issuer or audience, malformed, wrong scheme) | `401 Unauthorized` | `{ "error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal" }` |
 | Missing token (no header, or empty bearer) | `401 Unauthorized` | `{ "error-code": "ERR_TOKEN_REQUIRED", "error-message": "Token is missing" }` |
 
 ### `GET /backend/v0/health` (public)
 
 `200 OK` while the service is up, e.g. `{ "status": "UP" }`.
 
-### `POST /backend/v0/auth/token` (public)
-
-Body `{ "code": "<github code>", "code_verifier": "<pkce verifier>" }`. The backend
-exchanges the code with GitHub, reads the GitHub user and returns its own tokens:
-
-`200 OK`
-
-```json
-{ "access_token": "<JWT>", "refresh_token": "<opaque>", "token_type": "Bearer", "expires_in": 900 }
-```
-
-A code GitHub rejects returns `401 { "error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal" }`.
-Exact error contract to be fixed in the FT-3 spec.
-
-### `POST /backend/v0/auth/refresh` (public)
-
-Body `{ "refresh_token": "<opaque>" }` → `200` with the same shape as `/auth/token`, or
-`401 ERR_ILLEGAL_TOKEN`.
-
 ### Not found
 
 Any unknown path **or unsupported HTTP method** under `/backend/*` (for example
-`POST /backend/v0/hello`, `GET /backend/v0/auth/token`, `GET /backend/v0/nope`, `GET /backend/v1/hello`):
+`POST /backend/v0/hello`, `GET /backend/v0/nope`, `GET /backend/v1/hello`):
 
 `404 Not Found`
 
@@ -103,8 +85,8 @@ Starting point for `docs/epics-and-stories/`. Final IDs and wording live there.
 - **EP-1 Public welcome**
   - FT-1 Welcome API (`/hello`, `/health`, 404 handling)
   - FT-2 Landing page for visitors
-- **EP-2 Sign in with GitHub**
-  - FT-3 Login with GitHub (Authorization Code flow, tokens in memory)
+- **EP-2 Sign in with Auth0**
+  - FT-3 Login with Auth0 (OIDC Authorization Code + PKCE, tokens in memory)
   - FT-4 Personal greeting (`/greeting`, landing page for signed-in users)
   - FT-5 Profile page and logout
 - **EP-3 Delivery and quality**
