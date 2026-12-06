@@ -26,6 +26,9 @@ Two containers, started together by Docker Compose. The browser calls the backen
 
 ## Backend (Go + Echo)
 
+Full backend design: [backend/design/design.md](../../backend/design/design.md). Summary:
+
+
 - All routes in one group: `/backend/v0`.
   - `GET /hello` → `{"message": "Welcome to " + APP_NAME}`
   - `GET /health` → `{"status": "UP"}`

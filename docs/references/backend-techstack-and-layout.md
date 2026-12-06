@@ -1,5 +1,8 @@
 # Backend Tech Stack & Project Layout
 
+> Original design input for FT-1. The maintained version is in
+> [backend/design/](../../backend/design/) (`product.md`, `tech.md`, `design.md`).
+
 > Go + Echo backend exposing public and JWT-protected APIs under `/backend/*`.
 
 ## 1. Scope

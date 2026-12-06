@@ -76,7 +76,7 @@ docs/
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC
-backend/                 Go + Echo service and its Dockerfile
+backend/                 Go + Echo service: README, design/ (product, tech, design), api/, Dockerfile
 frontend/                React + Material UI app and its Dockerfile
 test/
   playwright/            functional (API) and E2E tests

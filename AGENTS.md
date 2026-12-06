@@ -21,6 +21,9 @@ Read these before changing anything:
 - [.kiro/steering/product.md](.kiro/steering/product.md): what the app does, exact API contracts
 - [.kiro/steering/tech.md](.kiro/steering/tech.md): stack, commands, CI rules
 - [.kiro/steering/design.md](.kiro/steering/design.md): architecture, auth flow, conventions
+- [backend/README.md](backend/README.md) and [backend/design/](backend/design/)
+  (`product.md`, `tech.md`, `design.md`): **source of truth for the backend**; read them
+  before changing anything in `backend/`
 - [docs/talk/software-testing-in-industry-guest-talk.md](docs/talk/software-testing-in-industry-guest-talk.md):
   the talk outline the example must support
 
@@ -29,7 +32,7 @@ Read these before changing anything:
 | Path | Contents |
 | --- | --- |
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
-| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
+| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on), `backend.md` (loaded for `backend/**`) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
 | `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
@@ -37,7 +40,7 @@ Read these before changing anything:
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
-| `backend/` | Go + Echo service, `Dockerfile` |
+| `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
 | `frontend/` | React + Material UI app, `config/config.json`, `Dockerfile` |
 | `test/playwright/` | Playwright functional (API) and E2E tests |
 | `test/grafana-k6/` | k6 performance tests |
@@ -94,8 +97,9 @@ Do not create new top-level folders without updating this file and the README.
 
 ### Code and tests
 
-- Backend: Go, Echo, `gofmt` clean, `golangci-lint` clean, table-driven unit tests next to
-  the code (`*_test.go`).
+- Backend: follow `backend/design/`. Go, Echo v5, golangci-lint v2 clean (gofumpt,
+  goimports), table-driven unit tests next to the code (`*_test.go`). Update
+  `backend/design/` in the same PR when the backend changes.
 - Frontend: React, Material UI, ESLint clean, unit tests next to components.
 - Playwright: role-based locators, Page Object Model, independent tests that set up their
   own data. Separate projects or tags for `@api` and `@e2e`.

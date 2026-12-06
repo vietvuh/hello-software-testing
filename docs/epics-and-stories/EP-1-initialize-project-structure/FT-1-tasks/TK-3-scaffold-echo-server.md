@@ -10,8 +10,7 @@
 
 ## Description
 
-Create the backend skeleton following the design reference
-[backend-techstack-and-layout.md](../../../references/backend-techstack-and-layout.md) §3 to §5:
+Create the backend skeleton following [backend/design/design.md](../../../../backend/design/design.md):
 
 ```text
 backend/

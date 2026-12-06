@@ -6,7 +6,7 @@
 | Status | Draft |
 | Requirements | REQ-APP-08, 09, 10 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, CI |
-| Design reference | [Backend tech stack and layout](../../references/backend-techstack-and-layout.md) |
+| Design reference | [backend/design/](../../../backend/design/) (maintained); original input [backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md) |
 
 ## Description
 
@@ -16,8 +16,10 @@ Docker image published on merge.
 
 ## Design reference
 
-[docs/references/backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md)
-is the design for this feature: tech stack, project layout, design rules, route
+The maintained backend design is [backend/design/](../../../backend/design/) (`product.md`,
+`tech.md`, `design.md`) with [backend/README.md](../../../backend/README.md). The original input is
+[docs/references/backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md),
+which covers tech stack, project layout, design rules, route
 registration, Makefile, lint/editor config and testing approach. It is aligned with the
 decisions (Echo v5, "Welcome", `backend/api/`). Two notes:
 
