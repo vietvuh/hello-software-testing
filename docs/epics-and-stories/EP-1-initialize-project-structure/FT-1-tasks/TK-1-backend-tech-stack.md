@@ -11,12 +11,12 @@
 ## Description
 
 Write `backend/README.md` with the backend's tech stack, versions and conventions, and keep
-`.kiro/steering/tech.md` consistent with it. Proposed stack (to confirm, see OQ-14):
+`.kiro/steering/tech.md` consistent with it. Agreed stack (Echo v5: DEC-09):
 
 | Concern | Choice |
 | --- | --- |
 | Language | Go, latest stable (1.27 at time of writing), pinned in `go.mod` |
-| Web framework | Echo **v5** (current stable major; steering currently says v4) |
+| Web framework | Echo v5 |
 | Config | Environment variables, small typed config struct, no framework |
 | Logging | Standard library `log/slog`, JSON output, request logging middleware |
 | JWT / JWKS | A maintained JWKS-aware JWT library (e.g. `lestrrat-go/jwx`), chosen in FT-9 |

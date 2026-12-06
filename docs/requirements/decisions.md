@@ -12,6 +12,8 @@
 | DEC-06 | 2026-12-06 | The talk outline is published at `docs/talk/` without its private prep checklist. | Agreed | REQ-PRC-07 |
 | DEC-07 | 2026-12-06 | EP-4 covers only authentication and authorization (login, logout, token verification). The personal greeting and signed-in top bar extend the landing page (EP-2, FT-12); the Profile page is its own epic (EP-5). | Proposed | REQ-APP-03, 16 to 18, 22 |
 | DEC-08 | 2026-12-06 | Silent login uses the Auth0 session (hint cookie `auth0.<clientId>.is.authenticated` + `prompt=none`); tokens stay in memory, refresh tokens are not stored in `localStorage`. | Agreed | REQ-APP-23, REQ-NFR-01 |
+| DEC-09 | 2026-12-06 | Backend uses Echo v5 (current stable major), not v4. | Agreed | REQ-CON-01, FT-1 |
+| DEC-10 | 2026-12-06 | FT-1's sample handler is the real `/health` endpoint and the 404 rule is built into the skeleton, so FT-1 delivers REQ-APP-08 and REQ-APP-09. | Agreed | REQ-APP-08, 09, FT-1 |
 
 ## Open questions
 
@@ -30,5 +32,3 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
-| OQ-14 | Use Echo v5 (current stable major) instead of v4 as written in tech.md? | Echo v5. | REQ-CON-01 |
-| OQ-15 | FT-1's sample handler is the real `/health` endpoint and the 404 rule lands in the skeleton, so FT-1 delivers REQ-APP-08 and 09. OK? | Yes. | REQ-APP-08, 09 |

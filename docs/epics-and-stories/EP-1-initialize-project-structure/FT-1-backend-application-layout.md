@@ -15,7 +15,7 @@ Docker image published on merge.
 
 ## Scope
 
-1. **Backend tech stack definition, in detail**: Go version, Echo v4, JWT/JWKS library,
+1. **Backend tech stack definition, in detail**: Go version, Echo v5 (DEC-09), JWT/JWKS library,
    config loading, logging, test and lint tools (`go test`, `golangci-lint`), documented in
    `backend/README.md` and kept in line with `.kiro/steering/tech.md`.
 2. **OpenAPI spec** in `backend/api-spec/` (OpenAPI 3.x) covering all listed APIs:
@@ -99,9 +99,6 @@ TK-9, TK-10.
 
 ## Open questions
 
-- OQ-14: Echo v5 (current stable) instead of v4? See TK-1.
-- OQ-15: the sample handler is the real `/health` endpoint and the not-found rule lands in
-  the skeleton (TK-4, TK-5), so FT-1 now delivers REQ-APP-08 and REQ-APP-09.
 - "OpenAPI doc on `/backend/api-spec`" is read as the folder `backend/api-spec/`. Should
   the backend also serve it over HTTP (e.g. `GET /backend/api-spec`)? Note that a served
   path under `/backend/*` must be exempt from the 404 rule.

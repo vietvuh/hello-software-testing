@@ -8,7 +8,7 @@ inclusion: always
 
 | Area | Choice | Notes |
 | --- | --- | --- |
-| Backend | Go (current stable), Echo v4 | Module in `backend/` |
+| Backend | Go (latest stable, 1.27+), Echo v5 | Module in `backend/` |
 | Frontend | ReactJS, Material UI (MUI) | App in `frontend/`, served as static files |
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |

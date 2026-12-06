@@ -16,7 +16,7 @@ Compose health checks need it, FT-6). This sets the pattern every later handler 
 handler in `internal/handler/`, test next to it, assertions on status, headers and exact
 JSON body.
 
-Note: this pulls REQ-APP-08 into FT-1 (previously "spec only"); see OQ-15.
+FT-1 delivers REQ-APP-08 and REQ-APP-09 this way (DEC-10).
 
 ## Acceptance criteria
 
