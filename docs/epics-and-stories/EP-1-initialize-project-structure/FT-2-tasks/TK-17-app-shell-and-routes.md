@@ -43,5 +43,4 @@ Scenario: Render error
   Then the ErrorBoundary shows a friendly message instead of a blank page
 ```
 
-Note: React Router hash URLs look like `/#/login`; whether `/#login` (no slash) is required
-is OQ-20.
+URLs follow React Router's hash format, `/#/login` and `/#/profile` (DEC-19).

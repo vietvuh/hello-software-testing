@@ -132,7 +132,4 @@ TK-19 → TK-20 → TK-21, TK-22, TK-23.
 
 - FT-3 provides the Auth0 values for `config.json`.
 
-## Open questions
-
-- OQ-20: React Router hash URLs are `/#/login` and `/#/profile`; the spec writes `/#login`.
 

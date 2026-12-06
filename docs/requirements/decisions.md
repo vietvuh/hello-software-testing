@@ -4,7 +4,7 @@
 | --- | --- | --- | --- | --- |
 | DEC-01 | 2026-12-06 | Withdrawn. It belonged to the earlier GitHub-only design and no longer applies; see DEC-02. | Withdrawn | — |
 | DEC-02 | 2026-12-06 | **Auth0 is the IdP and holds the user pool.** Auth0 authenticates users and issues the tokens (ID, access, refresh). The SPA logs in with Authorization Code + PKCE against Auth0 directly. The backend only verifies the Auth0 JWT access token (signature via Auth0 JWKS, issuer, audience, expiry); it has no login or token endpoints. Setup: [Auth0 Getting Started](../references/Auth0-Getting-Started.md). | Agreed | REQ-APP-06, 15, 20, REQ-CON-03 |
-| DEC-03 | 2026-12-06 | Frontend uses hash routes (`/#login`, `/#profile`). | Proposed (OQ-04) | REQ-APP-15, 17 |
+| DEC-03 | 2026-12-06 | Frontend uses React Router hash routes: `/`, `/#/login`, `/#/profile` (DEC-19). | Agreed | REQ-APP-15, 17 |
 | DEC-04 | 2026-12-06 | The user's name reaches the access token through an Auth0 post-login Action adding a namespaced claim. | Proposed | REQ-APP-07 |
 | DEC-05 | 2026-12-06 | Backlog stays in repo docs until the product owner asks to sync to GitHub Project 2; sync runs with the owner's `gh` CLI. | Agreed | REQ-PRC-06 |
 | DEC-06 | 2026-12-06 | The talk outline is published at `docs/talk/` without its private prep checklist. | Agreed | REQ-PRC-07 |
@@ -20,12 +20,12 @@
 | DEC-16 | 2026-12-06 | The `config.json` backend URL key is `backendUrl`. | Agreed | REQ-APP-12 |
 | DEC-17 | 2026-12-06 | `config.json` defaults live in `frontend/public/config.json` (React/Vite convention); Docker Compose or a Kubernetes ConfigMap injects the real file at runtime. Replaces the original "config folder". | Agreed | REQ-APP-12 |
 | DEC-18 | 2026-12-06 | Frontend uses Node.js 26 LTS (local, CI, Docker build stage). | Agreed | REQ-CON-02, FT-2 |
+| DEC-19 | 2026-12-06 | Follow React Router's hash URL format: `/#/login` and `/#/profile` (not `/#login`). No extra redirect from the old form. | Agreed | REQ-APP-15, 17, 22 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
 | OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
 | OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
-| OQ-04 | Login page URL: `/login` or `/#login`? | `/#login`, matching `/#profile`. | REQ-APP-15 |
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
 | OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Test users in the Auth0 user pool; API tests and k6 can use the Resource Owner Password grant (testing only, see the Auth0 reference §4.2); method decided in the Playwright feature. | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
@@ -34,4 +34,3 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
-| OQ-20 | React Router's hash router makes `/#/login` and `/#/profile`; the spec writes `/#login` and `/#profile`. Accept `/#/login`, or add a small redirect so `/#login` also works? | Use `/#/login` and also redirect `/#login` → `/#/login`. | REQ-APP-15, 17, 22 |
