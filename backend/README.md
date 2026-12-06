@@ -29,17 +29,124 @@ these files in the same pull request.
 
 Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and the OpenAPI spec.
 
-## Quick start (target state)
+## Build and run locally
+
+> Written against the planned design. TK-1 checks every step once the code lands.
+
+### Prerequisites
+
+| Tool | Version | Needed for |
+| --- | --- | --- |
+| Go | the version in `go.mod` (1.27+) | Build, run, test |
+| GNU Make | any recent | `make` targets (on Windows use WSL or Git Bash, or run the plain commands below) |
+| golangci-lint | v2 (version pinned in the Makefile) | `make lint`, `make fmt` |
+| Docker | recent Docker Desktop or Engine | Container build and run |
+| curl | any | Trying the API |
+
+govulncheck and mockgen need no install: they run through `go tool`.
+
+### 1. Configure
 
 ```bash
 cd backend
-cp .env.example .env        # set APP_NAME, AUTH0_DOMAIN, AUTH0_AUDIENCE
-make ci                     # tidy, lint, test, vulnerability scan, build
-go run ./cmd/backend        # listens on :8000
-curl http://localhost:8000/backend/v0/health
+cp .env.example .env
 ```
 
-Run the whole app with Docker Compose from the repo root (EP-3, FT-6).
+Edit `.env`:
+
+| Variable | Example | Notes |
+| --- | --- | --- |
+| `PORT` | `8000` | Optional, default 8000 |
+| `APP_NAME` | `Hello Testing` | Shown in the `/hello` message |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | The frontend origin |
+| `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
+| `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |
+| `LOG_LEVEL` | `info` | Optional |
+
+`.env` is git-ignored. Never commit real values.
+
+### 2. Check, test and build
+
+```bash
+make ci          # tidy check, lint, unit tests (race + coverage), govulncheck, build
+```
+
+Or step by step:
+
+| Make target | Plain command |
+| --- | --- |
+| `make tidy` | `go mod tidy -diff` |
+| `make fmt` | `golangci-lint fmt` |
+| `make lint` | `golangci-lint run` |
+| `make test` | `go test -race -coverprofile=coverage.out ./...` |
+| `make vuln` | `go tool govulncheck ./...` |
+| `make build` | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/backend ./cmd/backend` |
+| `make api-lint` / `make api-docs` | Lint `api/openapi.yaml` / regenerate `api/README.md` |
+
+See test coverage: `go tool cover -html=coverage.out`.
+
+### 3. Run with Go
+
+```bash
+set -a; . ./.env; set +a     # load .env into the shell (PowerShell: set each variable with $env:NAME="value")
+go run ./cmd/backend         # or ./bin/backend after make build
+```
+
+The server listens on `http://localhost:8000`. Stop it with Ctrl+C (graceful shutdown).
+
+### 4. Run with Docker
+
+```bash
+make docker-build                         # or: docker build -t hello-be .
+docker run --rm -p 8000:8000 --env-file .env hello-be
+```
+
+Or run the published image:
+
+```bash
+docker run --rm -p 8000:8000 --env-file .env ghcr.io/vietvuh/hello-software-testing/be:latest
+```
+
+To run the frontend and backend together, use Docker Compose from the repo root (EP-3, FT-6).
+
+### 5. Try the API
+
+```bash
+curl -i http://localhost:8000/backend/v0/health
+# 200 {"status":"UP"}
+
+curl -i http://localhost:8000/backend/v0/hello
+# 200 {"message":"Welcome to Hello Testing"}
+
+curl -i http://localhost:8000/backend/v0/greeting
+# 401 {"error-code":"ERR_TOKEN_REQUIRED","error-message":"Token is missing"}
+
+curl -i -H "Authorization: Bearer not-a-jwt" http://localhost:8000/backend/v0/greeting
+# 401 {"error-code":"ERR_ILLEGAL_TOKEN","error-message":"Token is illegal"}
+
+curl -i -X POST http://localhost:8000/backend/v0/hello
+# 404 {"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}
+```
+
+With a real token: get an access token for your Auth0 API (for a test user, see the
+[Auth0 guide](../docs/references/Auth0-Getting-Started.md) §4), then:
+
+```bash
+curl -i -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8000/backend/v0/greeting
+# 200 {"message":"Hello <your name>"}
+```
+
+`/greeting` needs FT-9 (token verification) and FT-12 (greeting body); before those land it
+is not available.
+
+### Troubleshooting
+
+| Symptom | Likely cause |
+| --- | --- |
+| Exits at start with a config error | A required variable is missing or invalid in `.env` |
+| `bind: address already in use` | Port 8000 is taken; set `PORT` or stop the other process |
+| `/greeting` always `ERR_ILLEGAL_TOKEN` | `AUTH0_DOMAIN` or `AUTH0_AUDIENCE` does not match the token's `iss` / `aud`, or the token expired |
+| Browser call blocked by CORS | `CORS_ALLOWED_ORIGINS` does not include the frontend origin |
 
 ## Related
 
