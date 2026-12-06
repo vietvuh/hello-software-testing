@@ -44,7 +44,7 @@ Two containers, started together by Docker Compose. The browser calls the backen
 GitHub OAuth access tokens are opaque strings, not JWTs, GitHub's token endpoint needs the
 client secret, and it does not allow browser (CORS) calls. So the SPA cannot finish the
 flow alone, and there is no GitHub JWT to read the user's name from. The design below
-resolves this; it is the **proposed** option and still needs the owner's confirmation.
+resolves this. **Decided (2026-12-06): the backend exchanges the code and issues its own JWT.**
 
 1. User clicks **Login with GitHub** on `/#login`. The SPA creates `state` and a PKCE
    `code_verifier`/`code_challenge`, keeps them in memory, and redirects to
@@ -61,9 +61,9 @@ resolves this; it is the **proposed** option and still needs the owner's confirm
 6. `POST /backend/v0/auth/refresh` swaps a refresh token for a new access token.
    Logout drops the tokens from memory.
 
-`/auth/token` and `/auth/refresh` are additions to the user's API list, needed for this
-option. The alternative is an OIDC broker (e.g. Dex with a GitHub connector) as a third
-Compose service that issues standard OIDC ID tokens.
+`/auth/token` and `/auth/refresh` are public endpoints added for this design (contracts in
+`product.md`). An OIDC broker (Dex) and using the opaque GitHub token directly were
+considered and rejected.
 
 ## Frontend (React + Material UI)
 
@@ -124,6 +124,6 @@ Follows the test pyramid from the talk.
 
 ## Open decisions
 
-1. Auth option: backend token exchange with backend-issued JWT (proposed) or OIDC broker.
+1. Auth option: decided, backend token exchange with backend-issued JWT.
 2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
 3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.

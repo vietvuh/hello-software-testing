@@ -64,10 +64,29 @@ Requires `Authorization: Bearer <token>`.
 
 `200 OK` while the service is up, e.g. `{ "status": "UP" }`.
 
+### `POST /backend/v0/auth/token` (public)
+
+Body `{ "code": "<github code>", "code_verifier": "<pkce verifier>" }`. The backend
+exchanges the code with GitHub, reads the GitHub user and returns its own tokens:
+
+`200 OK`
+
+```json
+{ "access_token": "<JWT>", "refresh_token": "<opaque>", "token_type": "Bearer", "expires_in": 900 }
+```
+
+A code GitHub rejects returns `401 { "error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal" }`.
+Exact error contract to be fixed in the FT-3 spec.
+
+### `POST /backend/v0/auth/refresh` (public)
+
+Body `{ "refresh_token": "<opaque>" }` → `200` with the same shape as `/auth/token`, or
+`401 ERR_ILLEGAL_TOKEN`.
+
 ### Not found
 
 Any unknown path **or unsupported HTTP method** under `/backend/*` (for example
-`POST /backend/v0/hello`, `GET /backend/v0/nope`, `GET /backend/v1/hello`):
+`POST /backend/v0/hello`, `GET /backend/v0/auth/token`, `GET /backend/v0/nope`, `GET /backend/v1/hello`):
 
 `404 Not Found`
 
