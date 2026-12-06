@@ -46,7 +46,7 @@ Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
 | [EP-1](EP-1-initialize-project-structure/README.md) | Initialize project structure | Set up the backend (Go + Echo) and frontend (React + Material UI) projects, their API spec, CI checks and Docker image builds, and the Auth0 application, so every later feature starts from a working, tested, deployable skeleton. | FT-1, FT-2, FT-3 | Draft |
 | [EP-2](EP-2-landing-page/README.md) | Landing page | Give every visitor a landing page with a top bar and a Login button, showing the welcome message served by the backend Welcome API. After login, it greets the user by name and the top bar shows Profile and Logout. | FT-4, FT-5, FT-12 | Draft |
 | [EP-3](EP-3-environment-and-deployment/README.md) | Environment and deployment | Provide the environments the app runs in. For now local only: Docker Compose runs frontend and backend, and the Playwright and k6 tests run locally against it. | FT-6, FT-7 | Draft |
-| [EP-4](EP-4-authentication-and-authorization/README.md) | Authentication and authorization | Users sign in through Auth0 (Authorization Code flow with PKCE, tokens in memory) and the backend verifies every private API token with Auth0. | FT-8, FT-9 | Draft |
+| [EP-4](EP-4-authentication-and-authorization/README.md) | Authentication and authorization | Users sign in through Auth0 (Authorization Code flow with PKCE, tokens in memory), are signed in again automatically while their Auth0 session lasts, and the backend verifies every private API token with Auth0. | FT-8, FT-9, FT-13 | Draft |
 | [EP-5](EP-5-profile-page/README.md) | Profile page | Signed-in users see their user information from the Auth0 JWT on the Profile page; visitors who open it are redirected to the Login page. | FT-10, FT-11 | Draft |
 
 ## Features
@@ -65,6 +65,7 @@ Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
 | [FT-10](EP-5-profile-page/FT-10-profile-access-guard.md) | Profile access guard | EP-5 | Draft |
 | [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Draft |
 | [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | Draft |
+| [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | Draft |
 
 ## Not yet defined
 

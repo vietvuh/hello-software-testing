@@ -16,7 +16,7 @@ Login page.
 
 1. Route guard on `/#profile`: if the user is not signed in (no valid tokens in memory, no
    silent session restore), redirect to `/#login`.
-2. While the auth state is still loading (e.g. silent restore after reload), show a loading
+2. While the auth state is still loading (e.g. silent login after reload, FT-13), show a loading
    indicator instead of redirecting too early.
 3. After signing in from that redirect, the user returns to the Profile page (proposed,
    OQ-11).

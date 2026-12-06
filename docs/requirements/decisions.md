@@ -11,6 +11,7 @@
 | DEC-05 | 2026-12-06 | Backlog stays in repo docs until the product owner asks to sync to GitHub Project 2; sync runs with the owner's `gh` CLI. | Agreed | REQ-PRC-06 |
 | DEC-06 | 2026-12-06 | The talk outline is published at `docs/talk/` without its private prep checklist. | Agreed | REQ-PRC-07 |
 | DEC-07 | 2026-12-06 | EP-4 covers only authentication and authorization (login, logout, token verification). The personal greeting and signed-in top bar extend the landing page (EP-2, FT-12); the Profile page is its own epic (EP-5). | Proposed | REQ-APP-03, 16 to 18, 22 |
+| DEC-08 | 2026-12-06 | Silent login uses the Auth0 session (hint cookie `auth0.<clientId>.is.authenticated` + `prompt=none`); tokens stay in memory, refresh tokens are not stored in `localStorage`. | Agreed | REQ-APP-23, REQ-NFR-01 |
 
 ## Open questions
 
@@ -28,3 +29,4 @@
 | OQ-10 | Login button label on the login page: "Login" or "Login with Auth0"? | "Login". | REQ-APP-15 |
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
+| OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |

@@ -48,6 +48,7 @@ add it here first, then create or update the epics and features that cover it.
 | S8 | 2026-12-06 | Epic for environment and deployment: local Docker Compose only, and run tests locally |
 | S9 | 2026-12-06 | Epic for authentication and authorization: frontend login via Auth0 Authorization Code flow, backend verifies JWT with Auth0 |
 | S10 | 2026-12-06 | Epic for the Profile page: redirect to Login when not signed in, show user information from the JWT when signed in |
+| S11 | 2026-12-06 | Silent login: reuse an existing Auth0 session on fresh page loads, added to EP-4 |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |
 
@@ -56,7 +57,7 @@ add it here first, then create or update the epics and features that cover it.
 | Requirement group | Covered by | Gaps (no epic yet) |
 | --- | --- | --- |
 | Public welcome API and landing page | EP-2 (FT-4, FT-5), EP-1 (FT-1 OpenAPI) | — |
-| Login, logout, token verification | EP-4 (FT-8, FT-9), FT-3 (Auth0 setup) | — |
+| Login, silent login, logout, token verification | EP-4 (FT-8, FT-9, FT-13), FT-3 (Auth0 setup) | — |
 | Personal greeting and signed-in top bar | EP-2 (FT-12) | — |
 | Profile page | EP-5 (FT-10, FT-11) | — |
 | Health check and not-found handling | FT-1 (OpenAPI), FT-5 (`/hello` only) | REQ-APP-08, full REQ-APP-09 |

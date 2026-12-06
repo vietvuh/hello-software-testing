@@ -20,7 +20,9 @@ the top bar shows **Profile** and **Logout** instead of **Login**.
 2. Frontend: when signed in, the landing page calls `/greeting` with the access token and
    shows its message instead of the welcome message.
 3. Top bar when signed in: **Profile** (to `/#profile`) and **Logout** (logout from FT-8).
-4. If `/greeting` returns 401, the app signs the user out and shows the visitor view.
+4. On a fresh load, the signed-in view appears without a click when FT-13 restores the
+   Auth0 session.
+5. If `/greeting` returns 401, the app signs the user out and shows the visitor view.
 
 ## Feature acceptance criteria
 
@@ -60,5 +62,5 @@ Scenario: Rejected token
 
 ## Dependencies
 
-- FT-4, FT-5 (landing page), FT-8 (login, logout), FT-9 (token verification), FT-3 (name
+- FT-4, FT-5 (landing page), FT-8 (login, logout), FT-13 (silent login), FT-9 (token verification), FT-3 (name
   claim).

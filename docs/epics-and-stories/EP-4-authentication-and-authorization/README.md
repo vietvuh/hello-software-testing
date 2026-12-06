@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Draft |
-| Requirements | REQ-APP-02, 04, 05, 06, 15, 19, 21; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-02, 04, 05, 06, 15, 19, 21, 23; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal
@@ -26,6 +26,7 @@ user pool and issues the tokens; the frontend obtains them with the Authorizatio
 | --- | --- | --- |
 | [FT-8](FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | Draft |
 | [FT-9](FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | Draft |
+| [FT-13](FT-13-silent-login.md) | Silent login with an existing Auth0 session | Draft |
 
 ## Risks and non-functional needs
 

@@ -33,6 +33,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-18 | When signed in, the Profile page shows the user information from the JWT in the frontend. | S1, S10 | Agreed | FT-11 |
 | REQ-APP-19 | Logout ends the session and returns the user to the visitor view. | S1 | Proposed (behaviour detail is ours) | FT-8 |
 | REQ-APP-22 | When the user is not signed in, opening the Profile page redirects to the Login page. | S10 | Agreed | FT-10 |
+| REQ-APP-23 | On a fresh load of the landing page or the login page, if the user still has an Auth0 session, the app obtains new tokens automatically (Authorization Code flow with `prompt=none`) without a click; if not, the landing page shows the welcome message and the login page shows the Login button. Tokens stay in memory. | S11 | Agreed | FT-13 |
 
 ## Identity provider setup
 

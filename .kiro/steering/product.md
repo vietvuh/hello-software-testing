@@ -30,8 +30,9 @@ testing story.
 
 - **Logout** clears the tokens from memory, ends the Auth0 session and returns to the
   visitor view of `/`.
-- Tokens (access and refresh) are kept **in memory only**. A page reload drops them; the app
-  may restore the session silently from Auth0, otherwise the user logs in again.
+- Tokens (access and refresh) are kept **in memory only**. A page reload or new tab drops them;
+  while the user's Auth0 session lasts the app signs them in again automatically on the
+  landing and login pages (silent login), otherwise they log in again.
 - On first load the app downloads `http://<frontend:port>/config.json` and reads the
   backend URL and Auth0 settings from it (see `design.md`).
 

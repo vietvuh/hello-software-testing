@@ -78,9 +78,12 @@ Flow:
 6. Token renewal uses the refresh token through the SDK. **Logout** calls `logout()`, which
    clears memory and ends the Auth0 session, then returns to `/`.
 
-Because tokens live only in memory, a page reload loses them. The SDK may restore the
-session silently from the Auth0 session cookie; that is acceptable and keeps tokens out of
-browser storage.
+Because tokens live only in memory, a page reload or new tab loses them. **Silent login**
+(FT-13): if the SDK's hint cookie `auth0.<clientId>.is.authenticated` (no token inside) is
+present, the app runs the code flow with `prompt=none` and gets new tokens from the Auth0
+session without a click; `login_required` means stay signed out. Browsers blocking
+third-party cookies break the default iframe check; mitigate with an Auth0 custom domain
+or a top-level `prompt=none` redirect, never by moving refresh tokens to `localStorage`.
 
 ## Frontend (React + Material UI)
 
