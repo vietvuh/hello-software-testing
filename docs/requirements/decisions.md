@@ -27,10 +27,11 @@
 | OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
 | OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
-| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Test users in the Auth0 user pool; API tests and k6 can use the Resource Owner Password grant (testing only, see the Auth0 reference §4.2); method decided in the Playwright feature. | REQ-TST-07 |
+| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Proposed in FT-3 TK-29: a separate test-only client with the password-realm grant for API tests and k6; E2E logs in through Universal Login with test users (TK-28). | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
 | OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |
 | OQ-10 | Login button label on the login page: "Login" or "Login with Auth0"? | "Login". | REQ-APP-15 |
 | OQ-11 | After signing in from the Profile redirect, return to `/#/profile` or always to `/`? | Return to `/#/profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
+| OQ-21 | Auth0 tenant name and region (sets `AUTH0_DOMAIN`). | Not decided. | REQ-APP-06 |

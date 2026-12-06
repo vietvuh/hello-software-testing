@@ -55,12 +55,22 @@ Scenario: Access token is a JWT for our API
     and the name claim
 ```
 
-## Candidate stories
+## Tasks
 
-- Create Auth0 SPA application and API.
-- Add post-login Action for the name claim.
-- Create test user and store credentials as GitHub secrets.
-- Write the Auth0 setup guide.
+Configuration feature, so it breaks down directly into tasks. Tasks marked **Viet** need the
+Auth0 dashboard or GitHub settings, which only the tenant and repo owner can change.
+
+| ID | Task | Owner | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- | --- |
+| [TK-24](FT-3-tasks/TK-24-auth0-tenant-and-user-pool.md) | Create the Auth0 tenant and user pool | Viet | — | S | Draft |
+| [TK-25](FT-3-tasks/TK-25-auth0-api.md) | Register the backend API (audience) | Viet | TK-24 | S | Draft |
+| [TK-26](FT-3-tasks/TK-26-auth0-spa-application.md) | Create the Single Page Application | Viet | TK-24, TK-25 | S | Draft |
+| [TK-27](FT-3-tasks/TK-27-name-claim-action.md) | Post-login Action: name claim in the access token | Dev writes, Viet deploys | TK-25 | S | Draft |
+| [TK-28](FT-3-tasks/TK-28-test-users.md) | Create test users and store their credentials | Viet | TK-24 | S | Draft |
+| [TK-29](FT-3-tasks/TK-29-test-token-client.md) | Test-only client for automated tokens | Viet | TK-25, TK-27, TK-28 | S | Draft |
+| [TK-30](FT-3-tasks/TK-30-auth0-setup-doc.md) | Record the project's Auth0 settings | Dev | TK-24 to TK-29 | S | Draft |
+
+Suggested order: TK-24 → TK-25 → TK-26, TK-27, TK-28 → TK-29 → TK-30.
 
 ## Test focus
 
@@ -72,4 +82,4 @@ Scenario: Access token is a JWT for our API
 
 ## Open questions
 
-- Auth0 tenant name and region (affects the domain).
+- OQ-21: Auth0 tenant name and region (affects the domain).
