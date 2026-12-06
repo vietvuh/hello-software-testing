@@ -9,7 +9,7 @@ inclusion: always
 | Area | Choice | Notes |
 | --- | --- | --- |
 | Backend | Go (latest stable, 1.27+), Echo v5 | Module in `backend/` |
-| Frontend | ReactJS, Material UI (MUI) | App in `frontend/`, served as static files |
+| Frontend | React 19, TypeScript, Material UI (MUI) v7+ with M3 theme, Node 26 LTS | App in `frontend/`, served as static files |
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
 | Containers | Docker, multi-stage builds | One `Dockerfile` in `backend/`, one in `frontend/` |
@@ -42,7 +42,7 @@ Backend (environment variables, placeholders in `backend/.env.example`):
 | `AUTH0_AUDIENCE` | Identifier of the Auth0 API the access token must be issued for |
 | `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:3000` |
 
-Frontend: `frontend/config/config.json`, copied to the web root as `/config.json` and
+Frontend: `frontend/public/config.json` (defaults), served as `/config.json` and
 overridable at deploy time (e.g. a Compose volume mount). Public values only; shape in
 `design.md`.
 

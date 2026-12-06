@@ -17,12 +17,14 @@
 | DEC-13 | 2026-12-06 | Kubernetes manifests (`backend/deploy/k8s/`) stay in the backend design as future work; not built now. | Agreed | REQ-DEL-11 |
 | DEC-14 | 2026-12-06 | Frontend uses MUI (Material UI) v7+ with a Material 3 theme, per the frontend design reference. | Agreed | REQ-NFR-04, FT-2 |
 | DEC-15 | 2026-12-06 | Each task stays inside its own service folder: backend tasks in `backend/`, frontend tasks in `frontend/` (exceptions in AGENTS.md). | Agreed | REQ-PRC-10 |
+| DEC-16 | 2026-12-06 | The `config.json` backend URL key is `backendUrl`. | Agreed | REQ-APP-12 |
+| DEC-17 | 2026-12-06 | `config.json` defaults live in `frontend/public/config.json` (React/Vite convention); Docker Compose or a Kubernetes ConfigMap injects the real file at runtime. Replaces the original "config folder". | Agreed | REQ-APP-12 |
+| DEC-18 | 2026-12-06 | Frontend uses Node.js 26 LTS (local, CI, Docker build stage). | Agreed | REQ-CON-02, FT-2 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
 | OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
 | OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
-| OQ-03 | `config.json` backend URL key: the original spec's `url`, or `backendUrl` as in the frontend design reference? | `backendUrl` (clearer; it is the backend URL). | REQ-APP-12 |
 | OQ-04 | Login page URL: `/login` or `/#login`? | `/#login`, matching `/#profile`. | REQ-APP-15 |
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
 | OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Test users in the Auth0 user pool; API tests and k6 can use the Resource Owner Password grant (testing only, see the Auth0 reference §4.2); method decided in the Playwright feature. | REQ-TST-07 |
@@ -32,5 +34,3 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
-| OQ-18 | `config.json` location: `frontend/config/config.json` (original spec) or `frontend/public/config.json` (frontend design reference)? | `frontend/config/config.json`, served at `/config.json`. | REQ-APP-12 |
-| OQ-19 | Node 26 is now Active LTS; the frontend design reference says Node 24. Keep 24 or move to 26? | Not decided (24 for now). | REQ-CON-02 |

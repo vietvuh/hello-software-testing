@@ -7,7 +7,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 
 | Area | Choice | Why |
 | --- | --- | --- |
-| Runtime | Node.js 24 LTS, pinned in `.nvmrc` and `engines` (Node 26 question: OQ-19) | Same locally, in CI and in the Docker build |
+| Runtime | Node.js 26 LTS, pinned in `.nvmrc` and `engines` (DEC-18) | Same locally, in CI and in the Docker build |
 | Language | TypeScript, strict | Type safety |
 | UI library | React 19 | Requirement (REQ-CON-02) |
 | Build tool and dev server | Vite (dev server on port 3000) | Fast, simple, React + TS support |
@@ -25,7 +25,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 | Format | Prettier (LF, 2 spaces, single quotes, width 100) + `.editorconfig` + root `.gitattributes` | REQ-CON-07 |
 | Git hooks | Husky (`frontend/.husky`) + lint-staged | Lint and format staged files |
 | Dependency hygiene | Dependabot for `frontend/`, Docker and Actions; `pnpm audit --prod` in CI | Keep current |
-| Container | Multi-stage Docker: `node:24-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **3000** | Small, non-root |
+| Container | Multi-stage Docker: `node:26-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **3000** | Small, non-root |
 | CI | GitHub Actions: `frontend-pr`, `frontend-build` | REQ-DEL-08, 09 |
 | Registry | `ghcr.io/vietvuh/hello-software-testing/fe` | REQ-DEL-02 |
 
@@ -46,8 +46,10 @@ Source of truth for the frontend's technology choices. Decisions are in
 }
 ```
 
-Source file `frontend/config/config.json` (location: OQ-18), served at `/config.json` with
-`Cache-Control: no-store`. Public values only; the SPA is a public client with no secret.
+Default file `frontend/public/config.json` (local values, DEC-17), served at `/config.json`
+with `Cache-Control: no-store`. At runtime Docker Compose bind-mounts, or a Kubernetes
+ConfigMap mounts, an environment-specific file over
+`/usr/share/nginx/html/config.json`; the image is never rebuilt for config. Public values only; the SPA is a public client with no secret.
 
 ## Scripts
 

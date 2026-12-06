@@ -33,7 +33,7 @@ flow, and Go + Echo token validation.
    automated tests. Credentials are stored only in GitHub Actions secrets.
 5. Project-specific settings recorded on top of the reference guide (callback URLs,
    API identifier, Action), so anyone can recreate the tenant. Public values go into
-   `frontend/config/config.json` and backend `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
+   `frontend/public/config.json` and backend `AUTH0_DOMAIN` / `AUTH0_AUDIENCE`.
 
 Out of scope: the login UI and flow in the app (later epic).
 

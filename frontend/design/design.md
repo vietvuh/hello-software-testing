@@ -6,8 +6,6 @@
 frontend/
 ├── README.md                    introduction, links, local build and run guide
 ├── design/                      product.md, tech.md, design.md (this folder)
-├── config/
-│   └── config.json              local runtime config, served at /config.json (OQ-18)
 ├── .husky/pre-commit            runs lint-staged
 ├── .editorconfig  .nvmrc  .npmrc  .prettierrc.json  .prettierignore  .dockerignore
 ├── Dockerfile                   node build → nginx-unprivileged runtime on :3000
@@ -18,7 +16,9 @@ frontend/
 ├── tsconfig.json  tsconfig.app.json  tsconfig.node.json
 ├── vite.config.ts               React plugin, alias @ → src, dev server port 3000
 ├── vitest.config.ts             jsdom, setup file, coverage thresholds
-├── public/favicon.svg
+├── public/
+│   ├── config.json              local defaults, served at /config.json; replaced at runtime (Compose / ConfigMap)
+│   └── favicon.svg
 └── src/
     ├── main.tsx                 loadConfig() then render <App />
     ├── app/

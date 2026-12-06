@@ -120,7 +120,7 @@ Full frontend design: [frontend/design/design.md](../../frontend/design/design.m
 }
 ```
 
-`backendUrl` is the backend base URL (key name OQ-03). Public values only: the SPA is a public client and has
+`backendUrl` is the backend base URL (DEC-16). Public values only: the SPA is a public client and has
 no secret.
 
 ## Containers

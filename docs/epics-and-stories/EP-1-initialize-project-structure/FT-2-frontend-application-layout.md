@@ -19,20 +19,20 @@ image published on merge.
 The maintained frontend design is [frontend/design/](../../../frontend/design/) (`product.md`,
 `tech.md`, `design.md`) with [frontend/README.md](../../../frontend/README.md). The original
 input is [docs/references/frontend-techstack-and-layout.md](../../references/frontend-techstack-and-layout.md).
-Where it differs from requirements or decisions, these win:
+It is followed for `backendUrl` (DEC-16) and `public/config.json` (DEC-17). Where it
+differs from other requirements or decisions, these win:
 
 | Topic | Reference says | Use | Why |
 | --- | --- | --- | --- |
 | IdP settings in `config.json` | `github { clientId, owner, repo, apiUrl }`, `api/github.ts` | `idp.auth0 { domain, clientId, audience, redirectUri, scope }`, `src/auth/` | Auth0 is the IdP (DEC-02) |
-| Backend URL key and default | `backendUrl`, `http://localhost:8080` | `backendUrl`, `http://localhost:8000` | Backend port 8000 (REQ-DEL-05); key name OQ-03 |
-| `config.json` location | `frontend/public/config.json` | `frontend/config/config.json`, served at `/config.json` | Original spec (REQ-APP-12); OQ-18 |
+| Backend URL default | `http://localhost:8080` | `http://localhost:8000` | Backend port 8000 (REQ-DEL-05) |
 | Container port | nginx-unprivileged on 8080 | nginx listens on **3000** | Frontend port 3000 (REQ-DEL-05) |
 | Dev server port | Vite 5173 | Vite on **3000** | Same origin as Auth0 callback and CORS settings |
 | Workflow files | `frontend-ci.yml`, `frontend-release.yml` | `frontend-pr.yml`, `frontend-build.yml` | REQ-DEL-08, 09 |
 | Image tags | `latest`, `sha-<short>`, semver | full commit SHA and `latest` | REQ-DEL-03, same as backend |
 | Routing | React Router (paths) | React Router **hash** routes (`/#login`, `/#profile`) | DEC-03 |
 | Auth and tokens | not covered | `@auth0/auth0-react`, memory cache, silent login | FT-8, FT-13, REQ-NFR-01 |
-| Node version | Node 24 LTS | Node 24 for now | Node 26 is now Active LTS; OQ-19 |
+| Node version | Node 24 LTS | **Node 26 LTS** | DEC-18 |
 
 ## Scope
 
@@ -42,9 +42,11 @@ Where it differs from requirements or decisions, these win:
    Prettier, Husky + lint-staged), kept in line with `.kiro/steering/tech.md`.
 2. **Project structure** in `frontend/` per [frontend/design/design.md](../../../frontend/design/design.md):
    app shell with M3 theme (`src/theme/`), providers, hash routes for `/`, `/#login`,
-   `/#profile` (placeholders), `config/` loading, test helpers and MSW mocks, one sample
+   `/#profile` (placeholders), `src/config/` loading, test helpers and MSW mocks, one sample
    component with a test, formatting rules (LF, 2 spaces), Husky pre-commit.
-3. **Runtime config**: `frontend/config/config.json` is served at `/config.json`. On first
+3. **Runtime config**: `frontend/public/config.json` holds local defaults and is served at
+   `/config.json`; Docker Compose (bind mount) or a Kubernetes ConfigMap replaces it at
+   runtime. On first
    load the app fetches it (`cache: no-store`) before rendering, validates it with Zod, and
    exposes `backendUrl` and `idp.auth0` through `useConfig()`. Invalid or missing config
    shows an error screen. The file can be replaced at deploy time (volume mount) without
@@ -118,5 +120,3 @@ Scenario: Image is published on merge
 
 ## Open questions
 
-- OQ-03 / OQ-18 / OQ-19: `config.json` key name, file location, Node version (see the
-  table above).

@@ -33,7 +33,7 @@ request when the frontend changes.
 
 | Tool | Version | Needed for |
 | --- | --- | --- |
-| Node.js | from `.nvmrc` (24) | Build, dev server, tests |
+| Node.js | from `.nvmrc` (26 LTS) | Build, dev server, tests |
 | pnpm | from `packageManager`, via Corepack | Installing dependencies |
 | Docker | recent | Container build and run |
 | A running backend | `http://localhost:8000` | Data on the landing page ([backend/README.md](../backend/README.md)) |
@@ -50,7 +50,8 @@ pnpm install
 
 ### 2. Configure
 
-Edit `config/config.json` (public values only, never a secret):
+Edit `public/config.json` (local defaults, public values only, never a secret). In Docker Compose or
+Kubernetes this file is replaced at runtime by a mounted file or ConfigMap:
 
 ```json
 {
@@ -89,7 +90,7 @@ The pre-commit hook (Husky + lint-staged) formats and lints staged files automat
 ```bash
 docker build -t hello-fe .
 docker run --rm -p 3000:3000 \
-  -v "$PWD/config/config.json:/usr/share/nginx/html/config.json:ro" hello-fe
+  -v "$PWD/public/config.json:/usr/share/nginx/html/config.json:ro" hello-fe
 ```
 
 Or the published image: `ghcr.io/vietvuh/hello-software-testing/fe:latest` with the same

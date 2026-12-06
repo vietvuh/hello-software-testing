@@ -44,7 +44,7 @@ Read these before changing anything:
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
 | `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
-| `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `config/config.json`, `Dockerfile` |
+| `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `public/config.json`, `Dockerfile` |
 | `test/playwright/` | Playwright functional (API) and E2E tests |
 | `test/grafana-k6/` | k6 performance tests |
 | `test/README.md` | What lives in `test/` and how to run it |
@@ -119,7 +119,7 @@ If a task seems to need changes in the other service, stop and raise it as a sep
   files with placeholders only.
 - The frontend keeps access and refresh tokens **in memory only**: no `localStorage`,
   `sessionStorage` or cookies readable by JavaScript.
-- `frontend/config/config.json` holds public settings only (backend URL, Auth0 domain,
+- `frontend/public/config.json` holds public settings only (backend URL, Auth0 domain,
   client id, audience, redirect URI). The SPA is a public client and has no secret.
 
 ### Code and tests
