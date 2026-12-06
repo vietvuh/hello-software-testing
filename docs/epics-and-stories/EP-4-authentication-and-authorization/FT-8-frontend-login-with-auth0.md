@@ -32,7 +32,7 @@ with PKCE. Tokens stay in memory. The user can log out.
 Implementation: `@auth0/auth0-react` with `cacheLocation: "memory"` and
 `useRefreshTokens: true` (see `design.md`).
 
-Out of scope: the greeting and Profile page shown after login (later epic).
+Out of scope: the greeting and signed-in top bar (FT-12) and the Profile page (EP-5).
 
 ## Feature acceptance criteria
 

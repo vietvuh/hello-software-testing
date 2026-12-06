@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Draft |
-| Requirements | REQ-APP-01, 09 (partly), 11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-01, 03, 09 (partly), 11, 13, 14, 16, 17 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal
@@ -16,8 +16,9 @@ frontend, backend and their contract.
 
 - In: landing page with top bar and Login button (frontend), `GET /backend/v0/hello`
   (backend), calling the API and showing its message.
-- Out: what happens after Login is clicked beyond navigating to `/#login` (login epic),
-  the signed-in greeting.
+- Out: the login flow itself (EP-4) and the Profile page (EP-5).
+- Added later: the signed-in view with personal greeting and Profile / Logout buttons
+  (FT-12).
 
 ## Features
 
@@ -25,6 +26,7 @@ frontend, backend and their contract.
 | --- | --- | --- |
 | [FT-4](FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | Draft |
 | [FT-5](FT-5-backend-welcome-api.md) | Backend Welcome API | Draft |
+| [FT-12](FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | Draft |
 
 ## Risks and non-functional needs
 

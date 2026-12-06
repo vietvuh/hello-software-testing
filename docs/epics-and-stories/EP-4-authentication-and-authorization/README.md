@@ -18,8 +18,7 @@ user pool and issues the tokens; the frontend obtains them with the Authorizatio
   JWT verification with Auth0 (JWKS, issuer, audience, expiry) protecting private APIs with
   the exact 401 responses.
 - Out: what signed-in users see (personal greeting on the landing page, Profile page,
-  signed-in top bar). Those belong to a later "personal greeting and profile" epic. Auth0
-  tenant setup is FT-3.
+  signed-in top bar): EP-2 FT-12; the Profile page: EP-5. Auth0 tenant setup is FT-3.
 
 ## Features
 

@@ -10,7 +10,7 @@
 | DEC-04 | 2026-12-06 | The user's name reaches the access token through an Auth0 post-login Action adding a namespaced claim. | Proposed | REQ-APP-07 |
 | DEC-05 | 2026-12-06 | Backlog stays in repo docs until the product owner asks to sync to GitHub Project 2; sync runs with the owner's `gh` CLI. | Agreed | REQ-PRC-06 |
 | DEC-06 | 2026-12-06 | The talk outline is published at `docs/talk/` without its private prep checklist. | Agreed | REQ-PRC-07 |
-| DEC-07 | 2026-12-06 | Authentication and authorization (login, logout, token verification) is EP-4; what signed-in users see (greeting, signed-in top bar, Profile page) goes to a separate later epic. | Proposed | REQ-APP-03, 16 to 18 |
+| DEC-07 | 2026-12-06 | EP-4 covers only authentication and authorization (login, logout, token verification). The personal greeting and signed-in top bar extend the landing page (EP-2, FT-12); the Profile page is its own epic (EP-5). | Proposed | REQ-APP-03, 16 to 18, 22 |
 
 ## Open questions
 
@@ -26,3 +26,5 @@
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
 | OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |
 | OQ-10 | Login button label on the login page: "Login" or "Login with Auth0"? | "Login". | REQ-APP-15 |
+| OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
+| OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |

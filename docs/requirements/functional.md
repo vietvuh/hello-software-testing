@@ -10,7 +10,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | --- | --- | --- | --- | --- |
 | REQ-APP-01 | `GET http://<backend>/backend/v0/hello` is public and returns `200` with `{"message": "Welcome to <name from environment>"}`. | S1, S4 | Agreed (spelling see OQ-01) | FT-5, FT-1 (spec) |
 | REQ-APP-02 | `GET http://<backend>/backend/v0/greeting` is private and requires `Authorization: Bearer <token>`. | S1 | Agreed | FT-9, FT-1 (spec) |
-| REQ-APP-03 | With a valid token, `/greeting` returns `200` with `{"message": "Hello <name of user from the JWT>"}`. | S1 | Agreed | Not yet |
+| REQ-APP-03 | With a valid token, `/greeting` returns `200` with `{"message": "Hello <name of user from the JWT>"}`. | S1 | Agreed | FT-12 |
 | REQ-APP-04 | With an invalid token, `/greeting` returns `401` with `{"error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal"}`. | S1 | Agreed | FT-9 |
 | REQ-APP-05 | With a missing token, `/greeting` returns `401` with `{"error-code": "ERR_TOKEN_REQUIRED", "error-message": "Token is missing"}`. | S1 | Agreed | FT-9 |
 | REQ-APP-06 | Authorization uses OIDC with **Auth0** as the IdP. Auth0 holds the user pool and issues the tokens; the backend only verifies the Auth0 JWT access token. | S1, S3, R1, S9 | Agreed (DEC-02) | FT-3 (setup), FT-8, FT-9 |
@@ -28,10 +28,11 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-13 | `http://<frontend>/` is the landing page; for visitors it calls `GET /backend/v0/hello` and shows the message. | S1, S4 | Agreed | FT-4 |
 | REQ-APP-14 | The landing page has a top bar with a **Login** button that takes the user to the login page. | S1, S4 | Agreed | FT-4 |
 | REQ-APP-15 | The login page (`http://<frontend>/#login`) has a login button; clicking it redirects to the IdP (Auth0) using the OAuth 2.0 Authorization Code flow. | S1, S3, S9 | Agreed (URL see OQ-04) | FT-8 |
-| REQ-APP-16 | After a successful login the user returns to `http://<frontend>/`; the page calls `/backend/v0/greeting` and shows the Hello message instead of the welcome message. | S1 | Agreed | Not yet |
-| REQ-APP-17 | When signed in, the top bar shows **Profile** (to `http://<frontend>/#profile`) and **Logout**. | S1 | Agreed | Not yet |
-| REQ-APP-18 | The Profile page shows the user information from the JWT in the frontend. | S1 | Agreed | Not yet |
+| REQ-APP-16 | After a successful login the user returns to `http://<frontend>/`; the page calls `/backend/v0/greeting` and shows the Hello message instead of the welcome message. | S1 | Agreed | FT-12 |
+| REQ-APP-17 | When signed in, the top bar shows **Profile** (to `http://<frontend>/#profile`) and **Logout**. | S1 | Agreed | FT-12 |
+| REQ-APP-18 | When signed in, the Profile page shows the user information from the JWT in the frontend. | S1, S10 | Agreed | FT-11 |
 | REQ-APP-19 | Logout ends the session and returns the user to the visitor view. | S1 | Proposed (behaviour detail is ours) | FT-8 |
+| REQ-APP-22 | When the user is not signed in, opening the Profile page redirects to the Login page. | S10 | Agreed | FT-10 |
 
 ## Identity provider setup
 

@@ -30,7 +30,7 @@ backend never issues or exchanges tokens itself.
 7. Configuration: `AUTH0_DOMAIN`, `AUTH0_AUDIENCE`; startup fails clearly if missing.
 
 Out of scope: the `/greeting` success body ("Hello <name>"), which comes with the later
-personal greeting epic. Until then the handler can return a minimal 200.
+personal greeting feature (FT-12). Until then the handler can return a minimal 200.
 
 ## Feature acceptance criteria
 
