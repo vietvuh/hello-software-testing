@@ -34,3 +34,4 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
+| OQ-20 | React Router's hash router makes `/#/login` and `/#/profile`; the spec writes `/#login` and `/#profile`. Accept `/#/login`, or add a small redirect so `/#login` also works? | Use `/#/login` and also redirect `/#login` → `/#/login`. | REQ-APP-15, 17, 22 |

@@ -1,0 +1,41 @@
+# TK-19 Frontend Dockerfile and nginx config
+
+| Field | Value |
+| --- | --- |
+| Feature | [FT-2](../FT-2-frontend-application-layout.md) |
+| Status | Draft |
+| Requirements | REQ-DEL-01, REQ-APP-12 |
+| Depends on | TK-15, TK-17 |
+| Estimate | M |
+
+## Description
+
+- `frontend/Dockerfile`: build stage `node:26-alpine` (Corepack, frozen lockfile,
+  `pnpm build`); runtime `nginxinc/nginx-unprivileged:stable-alpine`, copy `dist/`.
+  OCI label `org.opencontainers.image.source` = repo URL.
+- `frontend/docker/nginx.conf`: `listen 3000`; `try_files $uri /index.html`; long
+  cache for hashed `/assets/*`; `Cache-Control: no-store` for `index.html` and
+  `config.json`; gzip; basic security headers.
+- `.dockerignore` (`node_modules`, `dist`, `coverage`, `.git`).
+- `config.json` replaced at runtime by mounting a file at
+  `/usr/share/nginx/html/config.json` (Compose bind mount, Kubernetes ConfigMap).
+
+## Acceptance criteria
+
+```gherkin
+Scenario: Image runs on port 3000
+  When I run "docker build -t hello-fe frontend/" and "docker run -p 3000:3000 hello-fe"
+  Then http://localhost:3000 serves the app
+
+Scenario: Runtime config mount
+  Given I mount a config.json with backendUrl http://example.test:8000
+  When I open the app
+  Then GET /config.json returns the mounted file with Cache-Control: no-store
+
+Scenario: Deep link
+  When I request http://localhost:3000/some/path
+  Then index.html is returned
+
+Scenario: Non-root
+  Then the container runs as a non-root user
+```

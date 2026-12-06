@@ -100,14 +100,28 @@ Scenario: Image is published on merge
   Then ghcr.io/vietvuh/hello-software-testing/fe has tags <commit-sha> and latest
 ```
 
-## Candidate stories
+## Tasks
 
-- Define frontend tech stack in detail (docs).
-- Scaffold React + Material UI app with theme and hash routes.
-- Load `config.json` at start-up, with error state.
-- Add frontend Dockerfile (nginx, port 3000, replaceable config).
-- Add frontend-pr workflow and set it as a required check.
-- Add frontend-build workflow publishing to GitHub Packages.
+Purely technical feature, so it breaks down directly into tasks (no user stories).
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-11](FT-2-tasks/TK-11-frontend-tech-stack.md) | Confirm and pin the frontend tech stack; verify the README guide | — | S | Draft |
+| [TK-12](FT-2-tasks/TK-12-scaffold-vite-react.md) | Scaffold the Vite + React + TypeScript app | TK-11 | M | Draft |
+| [TK-13](FT-2-tasks/TK-13-format-lint-hooks.md) | Formatting, lint and Git hooks | TK-12 | M | Draft |
+| [TK-14](FT-2-tasks/TK-14-unit-test-setup.md) | Unit and component test setup | TK-12 | M | Draft |
+| [TK-15](FT-2-tasks/TK-15-runtime-config.md) | Load runtime configuration from /config.json | TK-12, TK-14 | M | Draft |
+| [TK-16](FT-2-tasks/TK-16-material3-theme.md) | Material 3 theme with MUI | TK-12 | M | Draft |
+| [TK-17](FT-2-tasks/TK-17-app-shell-and-routes.md) | App shell, providers and hash routes | TK-15, TK-16 | M | Draft |
+| [TK-18](FT-2-tasks/TK-18-api-client.md) | API client and query client | TK-15 | S | Draft |
+| [TK-19](FT-2-tasks/TK-19-dockerfile-nginx.md) | Frontend Dockerfile and nginx config | TK-15, TK-17 | M | Draft |
+| [TK-20](FT-2-tasks/TK-20-frontend-pr-workflow.md) | frontend-pr workflow (checks on PRs) | TK-13, TK-14 | M | Draft |
+| [TK-21](FT-2-tasks/TK-21-frontend-required-check.md) | Make frontend-pr a required check on main (repo admin) | TK-20, TK-9 | S | Draft |
+| [TK-22](FT-2-tasks/TK-22-frontend-build-workflow.md) | frontend-build workflow (publish image on merge) | TK-19 | M | Draft |
+| [TK-23](FT-2-tasks/TK-23-dependabot.md) | Dependency updates (Dependabot) | TK-12, TK-19 | S | Draft |
+
+Suggested order: TK-11 → TK-12 → TK-13, TK-14, TK-16 in parallel → TK-15 → TK-17, TK-18 →
+TK-19 → TK-20 → TK-21, TK-22, TK-23.
 
 ## Test focus
 
@@ -119,4 +133,6 @@ Scenario: Image is published on merge
 - FT-3 provides the Auth0 values for `config.json`.
 
 ## Open questions
+
+- OQ-20: React Router hash URLs are `/#/login` and `/#/profile`; the spec writes `/#login`.
 
