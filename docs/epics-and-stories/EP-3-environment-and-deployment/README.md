@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#6](https://github.com/vietvuh/hello-software-testing/issues/6) |
 | Status | Draft |
 | Requirements | REQ-DEL-05, 10, 11; REQ-TST-06 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
@@ -22,10 +23,10 @@ automated tests (Playwright and k6) against it, without a shared environment.
 
 ## Features
 
-| ID | Feature | Status |
-| --- | --- | --- |
-| [FT-6](FT-6-local-environment-docker-compose.md) | Local environment with Docker Compose | Draft |
-| [FT-7](FT-7-run-tests-locally.md) | Run tests locally against the Compose stack | Draft |
+| ID | Feature | Status | Issue |
+| --- | --- | --- | --- |
+| [FT-6](FT-6-local-environment-docker-compose.md) | Local environment with Docker Compose | Draft | [#14](https://github.com/vietvuh/hello-software-testing/issues/14) |
+| [FT-7](FT-7-run-tests-locally.md) | Run tests locally against the Compose stack | Draft | [#15](https://github.com/vietvuh/hello-software-testing/issues/15) |
 
 ## Risks and non-functional needs
 

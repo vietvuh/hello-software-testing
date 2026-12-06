@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
 | Epic | EP-4 |
 | Status | Draft |
 | Requirements | REQ-APP-15, 19; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |

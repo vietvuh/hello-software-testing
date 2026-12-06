@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#7](https://github.com/vietvuh/hello-software-testing/issues/7) |
 | Status | Draft |
 | Requirements | REQ-APP-02, 04, 05, 06, 15, 19, 21, 23; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
@@ -22,11 +23,11 @@ user pool and issues the tokens; the frontend obtains them with the Authorizatio
 
 ## Features
 
-| ID | Feature | Status |
-| --- | --- | --- |
-| [FT-8](FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | Draft |
-| [FT-9](FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | Draft |
-| [FT-13](FT-13-silent-login.md) | Silent login with an existing Auth0 session | Draft |
+| ID | Feature | Status | Issue |
+| --- | --- | --- | --- |
+| [FT-8](FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | Draft | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
+| [FT-9](FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | Draft | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
+| [FT-13](FT-13-silent-login.md) | Silent login with an existing Auth0 session | Draft | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
 
 ## Risks and non-functional needs
 

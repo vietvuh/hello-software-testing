@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#38](https://github.com/vietvuh/hello-software-testing/issues/38) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
 | Status | Draft |
 | Requirements | REQ-APP-11 |

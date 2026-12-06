@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
 | Epic | EP-1 |
 | Status | Draft |
 | Requirements | REQ-APP-08, 09, 10 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
@@ -83,18 +84,18 @@ Scenario: Image is published on merge
 Purely technical feature, so it breaks down directly into tasks (no user stories). Each task
 has its own description and acceptance criteria.
 
-| ID | Task | Depends on | Estimate | Status |
-| --- | --- | --- | --- | --- |
-| [TK-1](FT-1-tasks/TK-1-backend-tech-stack.md) | Define the backend tech stack in detail | — | S | Draft |
-| [TK-2](FT-1-tasks/TK-2-openapi-spec.md) | Write the OpenAPI spec for all listed APIs | TK-1 | M | Draft |
-| [TK-3](FT-1-tasks/TK-3-scaffold-echo-server.md) | Scaffold the Go module and Echo server | TK-1 | M | Draft |
-| [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Draft |
-| [TK-5](FT-1-tasks/TK-5-health-endpoint-and-unit-test.md) | Health endpoint as the sample handler, with unit tests | TK-3, TK-4 | S | Draft |
-| [TK-6](FT-1-tasks/TK-6-lint-and-make-targets.md) | Lint configuration and developer commands | TK-3 | S | Draft |
-| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Draft |
-| [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft |
-| [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft |
-| [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft |
+| ID | Task | Depends on | Estimate | Status | Issue |
+| --- | --- | --- | --- | --- | --- |
+| [TK-1](FT-1-tasks/TK-1-backend-tech-stack.md) | Define the backend tech stack in detail | — | S | Draft | [#22](https://github.com/vietvuh/hello-software-testing/issues/22) |
+| [TK-2](FT-1-tasks/TK-2-openapi-spec.md) | Write the OpenAPI spec for all listed APIs | TK-1 | M | Draft | [#23](https://github.com/vietvuh/hello-software-testing/issues/23) |
+| [TK-3](FT-1-tasks/TK-3-scaffold-echo-server.md) | Scaffold the Go module and Echo server | TK-1 | M | Draft | [#24](https://github.com/vietvuh/hello-software-testing/issues/24) |
+| [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Draft | [#25](https://github.com/vietvuh/hello-software-testing/issues/25) |
+| [TK-5](FT-1-tasks/TK-5-health-endpoint-and-unit-test.md) | Health endpoint as the sample handler, with unit tests | TK-3, TK-4 | S | Draft | [#26](https://github.com/vietvuh/hello-software-testing/issues/26) |
+| [TK-6](FT-1-tasks/TK-6-lint-and-make-targets.md) | Lint configuration and developer commands | TK-3 | S | Draft | [#27](https://github.com/vietvuh/hello-software-testing/issues/27) |
+| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Draft | [#28](https://github.com/vietvuh/hello-software-testing/issues/28) |
+| [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft | [#29](https://github.com/vietvuh/hello-software-testing/issues/29) |
+| [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft | [#30](https://github.com/vietvuh/hello-software-testing/issues/30) |
+| [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft | [#31](https://github.com/vietvuh/hello-software-testing/issues/31) |
 
 Suggested order: TK-1 → TK-2 and TK-3 in parallel → TK-4, TK-6 → TK-5 → TK-7 → TK-8 →
 TK-9, TK-10.

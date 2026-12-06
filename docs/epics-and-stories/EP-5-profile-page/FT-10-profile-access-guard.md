@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
 | Epic | EP-5 |
 | Status | Draft |
 | Requirements | REQ-APP-22 ([docs/requirements](../../requirements/README.md)) |

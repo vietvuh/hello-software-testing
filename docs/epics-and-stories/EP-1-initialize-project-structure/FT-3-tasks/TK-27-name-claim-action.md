@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#48](https://github.com/vietvuh/hello-software-testing/issues/48) |
 | Feature | [FT-3](../FT-3-auth0-application-setup.md) |
 | Status | Draft |
 | Requirements | REQ-APP-07 |
