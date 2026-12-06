@@ -23,3 +23,4 @@
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
 | OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Test users in the Auth0 user pool; API tests and k6 can use the Resource Owner Password grant (testing only, see the Auth0 reference §4.2); method decided in the Playwright feature. | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
+| OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |

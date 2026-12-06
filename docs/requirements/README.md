@@ -45,6 +45,7 @@ add it here first, then create or update the epics and features that cover it.
 | S5 | 2026-12-06 | Keep the backlog in repo docs for review; sync to GitHub Project later |
 | S6 | 2026-12-06 | Add the guest talk outline under `docs/` and link it from the README |
 | S7 | 2026-12-06 | Keep requirements in `docs/requirements/` before epics and features |
+| S8 | 2026-12-06 | Epic for environment and deployment: local Docker Compose only, and run tests locally |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |
 
@@ -56,7 +57,7 @@ add it here first, then create or update the epics and features that cover it.
 | Login, greeting, profile, logout | EP-1 (FT-3 Auth0 setup only) | REQ-APP-03 to 05, token validation in 06, 15 to 19, REQ-NFR-01 |
 | Health check and not-found handling | FT-1 (OpenAPI), FT-5 (`/hello` only) | REQ-APP-08, full REQ-APP-09 |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
-| Docker Compose local run | — | REQ-DEL-05 |
-| Test design, Playwright, k6 | — | REQ-TST-02 to 07, REQ-NFR-03 |
+| Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |
+| Test design, Playwright, k6 suites | EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |
 
 Full per-requirement coverage is in each file's **Covered by** column.
