@@ -46,6 +46,7 @@ add it here first, then create or update the epics and features that cover it.
 | S6 | 2026-12-06 | Add the guest talk outline under `docs/` and link it from the README |
 | S7 | 2026-12-06 | Keep requirements in `docs/requirements/` before epics and features |
 | S8 | 2026-12-06 | Epic for environment and deployment: local Docker Compose only, and run tests locally |
+| S9 | 2026-12-06 | Epic for authentication and authorization: frontend login via Auth0 Authorization Code flow, backend verifies JWT with Auth0 |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |
 
@@ -54,7 +55,8 @@ add it here first, then create or update the epics and features that cover it.
 | Requirement group | Covered by | Gaps (no epic yet) |
 | --- | --- | --- |
 | Public welcome API and landing page | EP-2 (FT-4, FT-5), EP-1 (FT-1 OpenAPI) | — |
-| Login, greeting, profile, logout | EP-1 (FT-3 Auth0 setup only) | REQ-APP-03 to 05, token validation in 06, 15 to 19, REQ-NFR-01 |
+| Login, logout, token verification | EP-4 (FT-8, FT-9), FT-3 (Auth0 setup) | — |
+| Personal greeting, signed-in view, profile | — | REQ-APP-03, 16, 17, 18 |
 | Health check and not-found handling | FT-1 (OpenAPI), FT-5 (`/hello` only) | REQ-APP-08, full REQ-APP-09 |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
 | Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |

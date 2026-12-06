@@ -46,6 +46,7 @@ Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
 | [EP-1](EP-1-initialize-project-structure/README.md) | Initialize project structure | Set up the backend (Go + Echo) and frontend (React + Material UI) projects, their API spec, CI checks and Docker image builds, and the Auth0 application, so every later feature starts from a working, tested, deployable skeleton. | FT-1, FT-2, FT-3 | Draft |
 | [EP-2](EP-2-landing-page/README.md) | Landing page | Give every visitor a landing page with a top bar and a Login button, showing the welcome message served by the backend Welcome API. | FT-4, FT-5 | Draft |
 | [EP-3](EP-3-environment-and-deployment/README.md) | Environment and deployment | Provide the environments the app runs in. For now local only: Docker Compose runs frontend and backend, and the Playwright and k6 tests run locally against it. | FT-6, FT-7 | Draft |
+| [EP-4](EP-4-authentication-and-authorization/README.md) | Authentication and authorization | Users sign in through Auth0 (Authorization Code flow with PKCE, tokens in memory) and the backend verifies every private API token with Auth0. | FT-8, FT-9 | Draft |
 
 ## Features
 
@@ -58,10 +59,12 @@ Statuses: `Draft` → `Ready` → `In progress` → `Done` (or `Dropped`).
 | [FT-5](EP-2-landing-page/FT-5-backend-welcome-api.md) | Backend Welcome API | EP-2 | Draft |
 | [FT-6](EP-3-environment-and-deployment/FT-6-local-environment-docker-compose.md) | Local environment with Docker Compose | EP-3 | Draft |
 | [FT-7](EP-3-environment-and-deployment/FT-7-run-tests-locally.md) | Run tests locally against the Compose stack | EP-3 | Draft |
+| [FT-8](EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | EP-4 | Draft |
+| [FT-9](EP-4-authentication-and-authorization/FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | EP-4 | Draft |
 
 ## Not yet defined
 
 Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
-as epics later: login with Auth0, personal greeting (`/greeting`), profile page and logout,
+as epics later: personal greeting (`/greeting` message, signed-in top bar), profile page,
 health check (`/health`) and not-found handling, Playwright functional and E2E suites,
 k6 performance tests, and non-local environments (later features of EP-3).
