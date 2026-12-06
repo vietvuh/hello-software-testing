@@ -13,7 +13,7 @@ small; the process around it is the point.
 So every change must keep the chain visible:
 
 ```text
-Epic -> Feature -> Story (with AC) -> Task -> Test case -> Automated test -> CI run
+Requirement -> Epic -> Feature -> Story (with AC) -> Task -> Test case -> Automated test -> CI run
 ```
 
 Read these before changing anything:
@@ -32,6 +32,7 @@ Read these before changing anything:
 | `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on context) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
+| `docs/requirements/` | Requirements (REQ-*), decisions and open questions |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test plans and test cases per feature |
@@ -48,6 +49,8 @@ Do not create new top-level folders without updating this file and the README.
 
 ### Traceability
 
+0. New or changed requirements go into `docs/requirements/` first, with a source and
+   status. Every epic and feature lists the requirements it covers.
 1. Every story in `docs/epics-and-stories/` has an ID and testable Acceptance Criteria
    written as Given/When/Then. No testable AC, no implementation.
 2. Every test case in `docs/test/` has an ID, links to its story and AC, and lists
@@ -62,6 +65,8 @@ Do not create new top-level folders without updating this file and the README.
 
 | Item | Pattern | Example |
 | --- | --- | --- |
+| Requirement | `REQ-<GROUP>-<nn>` (APP, DEL, TST, NFR, CON, PRC) | `REQ-APP-04` |
+| Decision / open question | `DEC-<nn>` / `OQ-<nn>` | `OQ-02` |
 | Epic | `EP-<n>` | `EP-1` |
 | Feature | `FT-<n>` | `FT-2` |
 | Story | `ST-<n>` | `ST-5` |

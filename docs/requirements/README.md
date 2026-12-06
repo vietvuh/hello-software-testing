@@ -1,0 +1,61 @@
+# Requirements
+
+Everything agreed (or still being discussed) about the example app, captured **before** it
+becomes epics and features. This is the top of the traceability chain:
+
+```text
+Requirement (REQ-*) -> Epic (EP-n) -> Feature (FT-n) -> Story (ST-n, AC) -> Task -> Test case -> Automated test
+```
+
+Requirements come from the product owner's discussions. When a new requirement is raised,
+add it here first, then create or update the epics and features that cover it.
+
+## Files
+
+| File | IDs | Contents |
+| --- | --- | --- |
+| [functional.md](functional.md) | `REQ-APP-nn` | What the backend and frontend do, and authentication |
+| [delivery.md](delivery.md) | `REQ-DEL-nn` | Containers, registry, local run, CI |
+| [testing.md](testing.md) | `REQ-TST-nn` | Test design and test automation the example must show |
+| [non-functional.md](non-functional.md) | `REQ-NFR-nn`, `REQ-CON-nn` | Quality attributes and technology constraints |
+| [process.md](process.md) | `REQ-PRC-nn` | How the repo, docs and backlog are organised |
+| [decisions.md](decisions.md) | `DEC-nn`, `OQ-nn` | Decision log and open questions |
+
+## Rules
+
+- IDs are permanent: never reused or renumbered. Add new ones at the end of their table.
+- A changed requirement keeps its ID; note the change and source. A replaced one is marked
+  `Superseded by <ID>`; a dropped one `Dropped`. Never delete rows.
+- Every requirement names its **source** (see below) and a **status**:
+  - `Agreed`: confirmed by the product owner.
+  - `Proposed`: our reading or suggestion, waiting for confirmation.
+  - `Open`: needs a decision, see [decisions.md](decisions.md).
+  - `Superseded` / `Dropped`.
+- **Covered by** lists the epics and features that deliver it. `Not yet` means no epic
+  exists yet; it is a gap to plan.
+
+## Sources
+
+| ID | Date | What |
+| --- | --- | --- |
+| S1 | 2026-12-06 | Original project spec from the product owner (app, APIs, pages, stack, repo layout, CI) |
+| S2 | 2026-12-06 | Decision: backend-issued JWT for GitHub login (later superseded by S3) |
+| S3 | 2026-12-06 | Switch the IdP from GitHub to Auth0 |
+| S4 | 2026-12-06 | Epics and features breakdown (project structure, OpenAPI, CI, GHCR `be`/`fe`, Auth0 app, landing page) |
+| S5 | 2026-12-06 | Keep the backlog in repo docs for review; sync to GitHub Project later |
+| S6 | 2026-12-06 | Add the guest talk outline under `docs/` and link it from the README |
+| S7 | 2026-12-06 | Keep requirements in `docs/requirements/` before epics and features |
+| T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |
+
+## Coverage summary
+
+| Requirement group | Covered by | Gaps (no epic yet) |
+| --- | --- | --- |
+| Public welcome API and landing page | EP-2 (FT-4, FT-5), EP-1 (FT-1 OpenAPI) | — |
+| Login, greeting, profile, logout | EP-1 (FT-3 Auth0 setup only) | REQ-APP-03 to 05, token validation in 06, 15 to 19, REQ-NFR-01 |
+| Health check and not-found handling | FT-1 (OpenAPI), FT-5 (`/hello` only) | REQ-APP-08, full REQ-APP-09 |
+| Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
+| Docker Compose local run | — | REQ-DEL-05 |
+| Test design, Playwright, k6 | — | REQ-TST-02 to 07, REQ-NFR-03 |
+
+Full per-requirement coverage is in each file's **Covered by** column.

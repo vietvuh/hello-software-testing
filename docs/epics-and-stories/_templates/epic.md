@@ -3,6 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Draft |
+| Requirements | REQ-... |
 | Owner | <PO> |
 
 ## Goal

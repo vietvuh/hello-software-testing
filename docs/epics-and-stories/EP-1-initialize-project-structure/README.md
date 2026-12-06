@@ -3,6 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Draft |
+| Requirements | REQ-APP-10, 12, 20; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 03, 06 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal

@@ -6,11 +6,17 @@ and tasks are added as the course example evolves, never rewritten in one go.
 ## Hierarchy
 
 ```text
+Requirement (REQ-*, docs/requirements/)
+   |
+   v
 Epic (EP-n)  ->  Feature (FT-n)  ->  Story (ST-n, with Acceptance Criteria)  ->  Task (TK-n)
                                          |
                                          '-> Test cases in docs/test/ (TC-<AREA>-nn)
 ```
 
+- **Requirement**: what the product owner asked for, captured first in
+  [docs/requirements/](../requirements/README.md). Every epic and feature lists the
+  requirements it covers.
 - **Epic**: a large business goal, delivered over several sprints.
 - **Feature**: a shippable capability inside an epic.
 - **Story**: one user-visible slice of a feature, small enough for one sprint, with testable

@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-2 |
 | Status | Draft |
+| Requirements | REQ-APP-11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend |
 
 ## Description

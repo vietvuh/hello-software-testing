@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-11, 12; REQ-DEL-01 to 04, 08, 09; REQ-NFR-02, 04; REQ-CON-02 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, CI |
 
 ## Description

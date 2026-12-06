@@ -3,6 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Status | Draft |
+| Requirements | REQ-APP-01, 09 (partly), 11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal

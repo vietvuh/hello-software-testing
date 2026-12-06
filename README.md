@@ -71,6 +71,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 .github/workflows/       CI: backend-pr, backend-build, frontend-pr, frontend-build
 docs/
   talk/                  the guest talk outline
+  requirements/          requirements, decisions and open questions (before epics)
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC

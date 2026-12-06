@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-2 |
 | Status | Draft |
+| Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`) ([docs/requirements](../../requirements/README.md)) |
 | Area | backend |
 
 ## Description

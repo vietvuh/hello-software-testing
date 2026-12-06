@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-10 (spec for REQ-APP-01, 02, 08, 09); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, CI |
 
 ## Description

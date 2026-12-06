@@ -4,6 +4,7 @@
 | --- | --- |
 | Epic | EP-1 |
 | Status | Draft |
+| Requirements | REQ-APP-06 (setup), 07, 20; REQ-NFR-02; REQ-CON-03 ([docs/requirements](../../requirements/README.md)) |
 | Area | platform, security |
 
 ## Description
