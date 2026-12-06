@@ -14,13 +14,16 @@
 | DEC-08 | 2026-12-06 | Silent login uses the Auth0 session (hint cookie `auth0.<clientId>.is.authenticated` + `prompt=none`); tokens stay in memory, refresh tokens are not stored in `localStorage`. | Agreed | REQ-APP-23, REQ-NFR-01 |
 | DEC-09 | 2026-12-06 | Backend uses Echo v5 (current stable major), not v4. | Agreed | REQ-CON-01, FT-1 |
 | DEC-10 | 2026-12-06 | FT-1's sample handler is the real `/health` endpoint and the 404 rule is built into the skeleton, so FT-1 delivers REQ-APP-08 and REQ-APP-09. | Agreed | REQ-APP-08, 09, FT-1 |
+| DEC-11 | 2026-12-06 | The welcome message is "Welcome to <APP_NAME>" ("Wellcome" was a typo). | Agreed | REQ-APP-01 |
+| DEC-12 | 2026-12-06 | The OpenAPI spec and its Markdown version live in `backend/api/` (`openapi.yaml`, `README.md`). | Agreed | REQ-APP-10, TK-2 |
+| DEC-13 | 2026-12-06 | Kubernetes manifests (`backend/deploy/k8s/`) stay in the backend design as future work; not built now. | Agreed | REQ-DEL-11 |
 
 ## Open questions
 
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
-| OQ-01 | Spelling in the original spec. | `heath` → `health`; "Wellcome" → "Welcome"; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. | REQ-APP-01, 08, REQ-DEL-09 |
-| OQ-02 | Is "OpenAPI on `/backend/api-spec`" a repo folder or an HTTP endpoint? | Folder `backend/api-spec/`. If also served over HTTP, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
+| OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
+| OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
 | OQ-03 | `config.json` `url` field. | It is the **backend** base URL (S1 example showed the frontend address). | REQ-APP-12 |
 | OQ-04 | Login page URL: `/login` or `/#login`? | `/#login`, matching `/#profile`. | REQ-APP-15 |
 | OQ-05 | Material UI implements Material Design 2; the linked guidance is Material Design 3. | MUI with an M3-inspired theme. | REQ-NFR-04 |
@@ -32,5 +35,3 @@
 | OQ-11 | After signing in from the Profile redirect, return to `/#profile` or always to `/`? | Return to `/#profile`. | REQ-APP-22 |
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
-| OQ-16 | The backend design reference puts the spec at `backend/api/openapi.yaml`; earlier you asked for `/backend/api-spec`. Which folder? | `backend/api-spec/`. | REQ-APP-10 |
-| OQ-17 | The backend design reference says "Wellcome to <APP_NAME>" again. Is that spelling intended? | "Welcome" until confirmed. | REQ-APP-01 |

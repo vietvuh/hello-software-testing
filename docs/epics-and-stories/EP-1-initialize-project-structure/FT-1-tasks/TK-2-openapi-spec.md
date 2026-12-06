@@ -10,7 +10,7 @@
 
 ## Description
 
-Create `backend/api-spec/openapi.yaml` (OpenAPI 3.1) describing every backend API from
+Create `backend/api/openapi.yaml` (OpenAPI 3.1) describing every backend API from
 [product.md](../../../../.kiro/steering/product.md):
 
 - `GET /backend/v0/hello`: 200 `{message}`.
@@ -23,18 +23,18 @@ Create `backend/api-spec/openapi.yaml` (OpenAPI 3.1) describing every backend AP
 
 Add a lint config (e.g. Redocly CLI or Spectral) and a `make api-lint` target.
 
-Also provide **`backend/api-spec/README.md`**: a readable Markdown version of the whole
+Also provide **`backend/api/README.md`**: a readable Markdown version of the whole
 spec (endpoints, auth, request and response schemas, status codes, examples) so readers can
 understand the API on GitHub without any extra tool. It is generated from `openapi.yaml`
 (`make api-docs`, generator chosen in this task) rather than written by hand, and CI checks
 it is up to date. Whether the
-backend also serves the spec over HTTP is OQ-02; this task only creates the file.
+backend also serves the spec over HTTP is OQ-02; this task only creates the files.
 
 ## Acceptance criteria
 
 ```gherkin
 Scenario: Spec is valid
-  When the OpenAPI linter runs on backend/api-spec/openapi.yaml
+  When the OpenAPI linter runs on backend/api/openapi.yaml
   Then it reports no errors
 
 Scenario: Spec matches the contract
@@ -47,7 +47,7 @@ Scenario: Examples are present
   Then every response in the spec has an example body
 
 Scenario: Readable Markdown version of the spec
-  Given backend/api-spec/README.md
+  Given backend/api/README.md
   When I open it on GitHub without any other tool
   Then for every endpoint I can read the method, path, description, authentication,
     parameters, each response status with its schema, and example bodies
@@ -56,6 +56,6 @@ Scenario: Readable Markdown version of the spec
 Scenario: Markdown stays in sync with the spec
   Given openapi.yaml was changed
   When "make api-docs" is run
-  Then backend/api-spec/README.md is regenerated
+  Then backend/api/README.md is regenerated
   And CI fails if the committed README.md differs from the regenerated one
 ```

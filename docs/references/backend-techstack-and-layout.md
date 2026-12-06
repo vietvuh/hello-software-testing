@@ -6,7 +6,7 @@
 
 | Endpoint | Access | Success | Errors |
 |---|---|---|---|
-| `GET /backend/v0/hello` | Public | `200 {"message": "Wellcome to <APP_NAME>"}` | – |
+| `GET /backend/v0/hello` | Public | `200 {"message": "Welcome to <APP_NAME>"}` | – |
 | `GET /backend/v0/health` | Public | `200` | – |
 | `GET /backend/v0/greeting` | Bearer JWT | `200 {"message": "Hello <name-from-JWT>"}` | `401 ERR_TOKEN_REQUIRED` (missing), `401 ERR_ILLEGAL_TOKEN` (invalid) |
 | Any other path / method under `/backend/*` | – | – | `404 ERR_NOT_FOUND` |
@@ -22,7 +22,7 @@ Error body format:
 | Area | Choice | Rationale |
 |---|---|---|
 | Language | Go (latest stable), pinned via `go` + `toolchain` in `go.mod` | Same version everywhere |
-| Web framework | Echo v4 | Required |
+| Web framework | Echo v5 | Current stable major |
 | Package management | Go modules + `tool` directive for dev tools | Built-in, no extra tooling |
 | Config | Environment variables (`caarlos0/env` or `os.Getenv`) | Fits Kubernetes ConfigMaps and Secrets |
 | Logging | `log/slog` (JSON handler) | Standard library, structured |
@@ -70,9 +70,10 @@ backend/
 │   └── apierror/
 │       └── apierror.go        # {error-code, error-message} + constants
 ├── api/
-│   └── openapi.yaml           # API contract (optional, recommended)
+│   ├── openapi.yaml           # API contract (OpenAPI 3.1)
+│   └── README.md              # readable Markdown version, generated from openapi.yaml
 ├── deploy/
-│   └── k8s/                   # Deployment, Service, probes (or Helm chart)
+│   └── k8s/                   # FUTURE, not in scope now: Deployment, Service, probes (or Helm chart)
 ├── Dockerfile
 ├── Makefile
 ├── .golangci.yml
@@ -81,6 +82,9 @@ backend/
 ├── go.mod
 └── go.sum
 ```
+
+> **Scope note:** `deploy/k8s/` is part of the target design for a future environment. It is
+> out of scope for now; the only environment is local Docker Compose (EP-3, REQ-DEL-11).
 
 ## 4. Design Rules
 

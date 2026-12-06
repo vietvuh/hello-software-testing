@@ -17,7 +17,7 @@ the design reference [backend-techstack-and-layout.md](../../../references/backe
 | Concern | Choice |
 | --- | --- |
 | Language | Go latest stable (1.27+), pinned with `go` and `toolchain` in `go.mod` |
-| Web framework | Echo v5 (DEC-09; the reference says v4) |
+| Web framework | Echo v5 (DEC-09) |
 | Dev tools | Go modules with the `tool` directive (govulncheck, mockgen) |
 | Config | Environment variables (`caarlos0/env` or `os.Getenv`) into a typed struct |
 | Logging | `log/slog`, JSON handler |
@@ -26,7 +26,7 @@ the design reference [backend-techstack-and-layout.md](../../../references/backe
 | Lint and format | golangci-lint v2, with gofumpt and goimports formatters |
 | Line endings and indentation | `.gitattributes` (LF) and `.editorconfig` (tabs shown as 2 columns) |
 | Vulnerability scan | govulncheck |
-| API spec | OpenAPI 3.1 in `backend/api-spec/` (TK-2) |
+| API spec | OpenAPI 3.1 in `backend/api/` (TK-2) |
 | Build | `CGO_ENABLED=0` static binary, multi-stage Docker, distroless `static:nonroot` |
 | Task runner | Makefile |
 
@@ -45,5 +45,4 @@ Scenario: Stack is documented
 Scenario: Steering is consistent
   Given backend/README.md and .kiro/steering/tech.md
   Then they name the same Go and Echo versions and tools
-  And any difference from the design reference is listed with the decision behind it
 ```

@@ -50,6 +50,7 @@ add it here first, then create or update the epics and features that cover it.
 | S10 | 2026-12-06 | Epic for the Profile page: redirect to Login when not signed in, show user information from the JWT when signed in |
 | S11 | 2026-12-06 | Silent login: reuse an existing Auth0 session on fresh page loads, added to EP-4 |
 | S12 | 2026-12-06 | Backend design reference for FT-1; readable Markdown version of the OpenAPI spec |
+| S13 | 2026-12-06 | Answers: "Welcome" spelling, Echo v5 in the design doc, spec in `backend/api/`, Kubernetes as future design |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | R2 | 2026-12-06 | [Backend tech stack and layout](../references/backend-techstack-and-layout.md) (design reference for FT-1) |
 | T1 | 2026-12-01 | Guest talk outline ([docs/talk/](../talk/software-testing-in-industry-guest-talk.md)) |

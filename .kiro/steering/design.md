@@ -151,6 +151,6 @@ Follows the test pyramid from the talk.
 ## Open decisions
 
 1. IdP: decided, Auth0 with its user pool issues tokens; the backend only verifies the JWT.
-2. Spelling in spec: `heath` read as `health`; `Wellcome` read as `Welcome`.
+2. Spelling in spec: `heath` read as `health`; "Welcome" is decided (DEC-11).
 3. Login URL: `/#login` (hash routing, matching `/#profile`) rather than `/login`.
 4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).

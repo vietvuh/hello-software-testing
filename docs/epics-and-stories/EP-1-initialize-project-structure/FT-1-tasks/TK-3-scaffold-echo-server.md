@@ -24,7 +24,7 @@ backend/
   internal/handler/           one file per endpoint + tests
   internal/auth/              placeholder for FT-9 (middleware, validator interface)
   internal/apierror/          shared error body and codes (TK-4)
-  api-spec/                   OpenAPI + Markdown (TK-2)
+  api/                        openapi.yaml + generated README.md (TK-2)
 ```
 
 Design rules from the reference: `internal/` not `pkg/`, flat packages by role, no globals,

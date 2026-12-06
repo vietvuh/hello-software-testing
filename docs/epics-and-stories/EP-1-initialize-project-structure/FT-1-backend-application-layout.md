@@ -18,23 +18,18 @@ Docker image published on merge.
 
 [docs/references/backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md)
 is the design for this feature: tech stack, project layout, design rules, route
-registration, Makefile, lint/editor config and testing approach. Where it differs from a
-later decision, the decision wins:
+registration, Makefile, lint/editor config and testing approach. It is aligned with the
+decisions (Echo v5, "Welcome", `backend/api/`). Two notes:
 
-| Topic | Reference says | Use | Why |
-| --- | --- | --- | --- |
-| Echo version | v4 | **v5** | DEC-09 |
-| Welcome text | "Wellcome to …" | "Welcome to …" until confirmed | OQ-01 |
-| OpenAPI location | `backend/api/openapi.yaml` | `backend/api-spec/openapi.yaml` | REQ-APP-10 asked for `/backend/api-spec` (OQ-16) |
-| `deploy/k8s/` | Kubernetes manifests | Not now | Local only (REQ-DEL-11) |
-| Health body | `200` (no body defined) | `200 {"status": "UP"}` | product.md |
+- `deploy/k8s/` in the reference is future design, not built in this feature (REQ-DEL-11).
+- Health body: `200 {"status": "UP"}` as in product.md.
 
 ## Scope
 
 1. **Backend tech stack definition, in detail**: Go version, Echo v5 (DEC-09), JWT/JWKS library,
    config loading, logging, test and lint tools (`go test`, `golangci-lint`), documented in
    `backend/README.md` and kept in line with `.kiro/steering/tech.md`.
-2. **OpenAPI spec** in `backend/api-spec/` (OpenAPI 3.x) covering all listed APIs:
+2. **OpenAPI spec** in `backend/api/` (OpenAPI 3.1, plus a generated Markdown version) covering all listed APIs:
    `GET /backend/v0/hello`, `GET /backend/v0/greeting` (bearer auth, both 401 cases),
    `GET /backend/v0/health`, and the shared `404 ERR_NOT_FOUND` error. Schemas use the
    exact field names from `product.md`.
@@ -60,7 +55,7 @@ Scenario: Backend skeleton runs
   Then it listens on port 8000 and serves routes under /backend/v0
 
 Scenario: OpenAPI spec covers all listed APIs
-  Given backend/api-spec/ contains the OpenAPI document
+  Given backend/api/ contains the OpenAPI document
   When it is validated with an OpenAPI linter
   Then it is valid and describes /hello, /greeting, /health and the 404 error with the exact
     status codes and JSON fields from product.md
@@ -115,6 +110,5 @@ TK-9, TK-10.
 
 ## Open questions
 
-- "OpenAPI doc on `/backend/api-spec`" is read as the folder `backend/api-spec/`. Should
-  the backend also serve it over HTTP (e.g. `GET /backend/api-spec`)? Note that a served
+- OQ-02: should the backend also serve the spec over HTTP? Note that a served
   path under `/backend/*` must be exempt from the 404 rule.

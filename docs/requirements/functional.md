@@ -8,7 +8,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 
 | ID | Requirement | Source | Status | Covered by |
 | --- | --- | --- | --- | --- |
-| REQ-APP-01 | `GET http://<backend>/backend/v0/hello` is public and returns `200` with `{"message": "Welcome to <name from environment>"}`. | S1, S4 | Agreed (spelling see OQ-01) | FT-5, FT-1 (spec) |
+| REQ-APP-01 | `GET http://<backend>/backend/v0/hello` is public and returns `200` with `{"message": "Welcome to <name from environment>"}`. | S1, S4 | Agreed ("Welcome", DEC-11) | FT-5, FT-1 (spec) |
 | REQ-APP-02 | `GET http://<backend>/backend/v0/greeting` is private and requires `Authorization: Bearer <token>`. | S1 | Agreed | FT-9, FT-1 (spec) |
 | REQ-APP-03 | With a valid token, `/greeting` returns `200` with `{"message": "Hello <name of user from the JWT>"}`. | S1 | Agreed | FT-12 |
 | REQ-APP-04 | With an invalid token, `/greeting` returns `401` with `{"error-code": "ERR_ILLEGAL_TOKEN", "error-message": "Token is illegal"}`. | S1 | Agreed | FT-9 |
@@ -17,7 +17,7 @@ host and port (default `localhost:3000`). Exact JSON contracts are in
 | REQ-APP-07 | The user's name for `/greeting` comes from the Auth0 access token claims. | S1, S3 | Proposed (custom claim via Auth0 Action, DEC-04) | FT-3 |
 | REQ-APP-08 | A public health check is provided at `/backend/v0/health`. | S1 | Agreed (path spelling see OQ-01) | FT-1 (TK-5) |
 | REQ-APP-09 | Any illegal endpoint or unsupported HTTP method under `http://<backend>/backend/*` returns `404` with `{"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`. Paths outside `/backend/*` are not in scope. | S1 | Agreed | FT-1 (TK-4), FT-5 |
-| REQ-APP-10 | An OpenAPI document describes all listed APIs, kept at `/backend/api-spec`, with a readable Markdown version so no extra tool is needed to read it. | S4, S12 | Agreed (location see OQ-02, OQ-16) | FT-1 (TK-2) |
+| REQ-APP-10 | An OpenAPI document describes all listed APIs, kept in `backend/api/`, with a readable Markdown version so no extra tool is needed to read it. | S4, S12, S13 | Agreed (DEC-12) | FT-1 (TK-2) |
 
 ## Frontend
 
