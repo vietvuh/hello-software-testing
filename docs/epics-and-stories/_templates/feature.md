@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | — (added when synced to the GitHub Project) |
 | Epic | EP-<n> |
 | Status | Draft |
 | Requirements | REQ-... |

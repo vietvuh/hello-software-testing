@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#15](https://github.com/vietvuh/hello-software-testing/issues/15) |
 | Epic | EP-3 |
 | Status | Draft |
 | Requirements | REQ-DEL-10; REQ-TST-06 ([docs/requirements](../../requirements/README.md)) |

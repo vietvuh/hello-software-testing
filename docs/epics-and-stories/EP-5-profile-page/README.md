@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#8](https://github.com/vietvuh/hello-software-testing/issues/8) |
 | Status | Draft |
 | Requirements | REQ-APP-18, 22 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
@@ -20,10 +21,10 @@ token. Visitors who try to open the Profile page are sent to the Login page.
 
 ## Features
 
-| ID | Feature | Status |
-| --- | --- | --- |
-| [FT-10](FT-10-profile-access-guard.md) | Profile access guard (redirect to Login when not signed in) | Draft |
-| [FT-11](FT-11-profile-user-information.md) | Show user information from the JWT | Draft |
+| ID | Feature | Status | Issue |
+| --- | --- | --- | --- |
+| [FT-10](FT-10-profile-access-guard.md) | Profile access guard (redirect to Login when not signed in) | Draft | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
+| [FT-11](FT-11-profile-user-information.md) | Show user information from the JWT | Draft | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
 
 ## Risks and non-functional needs
 

@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | — (added when synced to the GitHub Project) |
 | Feature | FT-<n> |
 | Status | Draft |
 | Estimate | <points> |

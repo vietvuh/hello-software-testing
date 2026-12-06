@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#29](https://github.com/vietvuh/hello-software-testing/issues/29) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
 | Status | Draft |
 | Requirements | REQ-DEL-04, REQ-DEL-06 |

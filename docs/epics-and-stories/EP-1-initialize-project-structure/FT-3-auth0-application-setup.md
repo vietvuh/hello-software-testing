@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
 | Epic | EP-1 |
 | Status | Draft |
 | Requirements | REQ-APP-06 (setup), 07, 20; REQ-NFR-02; REQ-CON-03 ([docs/requirements](../../requirements/README.md)) |
@@ -60,15 +61,15 @@ Scenario: Access token is a JWT for our API
 Configuration feature, so it breaks down directly into tasks. Tasks marked **Viet** need the
 Auth0 dashboard or GitHub settings, which only the tenant and repo owner can change.
 
-| ID | Task | Owner | Depends on | Estimate | Status |
-| --- | --- | --- | --- | --- | --- |
-| [TK-24](FT-3-tasks/TK-24-auth0-tenant-and-user-pool.md) | Create the Auth0 tenant and user pool | Viet | — | S | Draft |
-| [TK-25](FT-3-tasks/TK-25-auth0-api.md) | Register the backend API (audience) | Viet | TK-24 | S | Draft |
-| [TK-26](FT-3-tasks/TK-26-auth0-spa-application.md) | Create the Single Page Application | Viet | TK-24, TK-25 | S | Draft |
-| [TK-27](FT-3-tasks/TK-27-name-claim-action.md) | Post-login Action: name claim in the access token | Dev writes, Viet deploys | TK-25 | S | Draft |
-| [TK-28](FT-3-tasks/TK-28-test-users.md) | Create test users and store their credentials | Viet | TK-24 | S | Draft |
-| [TK-29](FT-3-tasks/TK-29-test-token-client.md) | Test-only client for automated tokens | Viet | TK-25, TK-27, TK-28 | S | Draft |
-| [TK-30](FT-3-tasks/TK-30-auth0-setup-doc.md) | Record the project's Auth0 settings | Dev | TK-24 to TK-29 | S | Draft |
+| ID | Task | Owner | Depends on | Estimate | Status | Issue |
+| --- | --- | --- | --- | --- | --- | --- |
+| [TK-24](FT-3-tasks/TK-24-auth0-tenant-and-user-pool.md) | Create the Auth0 tenant and user pool | Viet | — | S | Draft | [#45](https://github.com/vietvuh/hello-software-testing/issues/45) |
+| [TK-25](FT-3-tasks/TK-25-auth0-api.md) | Register the backend API (audience) | Viet | TK-24 | S | Draft | [#46](https://github.com/vietvuh/hello-software-testing/issues/46) |
+| [TK-26](FT-3-tasks/TK-26-auth0-spa-application.md) | Create the Single Page Application | Viet | TK-24, TK-25 | S | Draft | [#47](https://github.com/vietvuh/hello-software-testing/issues/47) |
+| [TK-27](FT-3-tasks/TK-27-name-claim-action.md) | Post-login Action: name claim in the access token | Dev writes, Viet deploys | TK-25 | S | Draft | [#48](https://github.com/vietvuh/hello-software-testing/issues/48) |
+| [TK-28](FT-3-tasks/TK-28-test-users.md) | Create test users and store their credentials | Viet | TK-24 | S | Draft | [#49](https://github.com/vietvuh/hello-software-testing/issues/49) |
+| [TK-29](FT-3-tasks/TK-29-test-token-client.md) | Test-only client for automated tokens | Viet | TK-25, TK-27, TK-28 | S | Draft | [#50](https://github.com/vietvuh/hello-software-testing/issues/50) |
+| [TK-30](FT-3-tasks/TK-30-auth0-setup-doc.md) | Record the project's Auth0 settings | Dev | TK-24 to TK-29 | S | Draft | [#51](https://github.com/vietvuh/hello-software-testing/issues/51) |
 
 Suggested order: TK-24 → TK-25 → TK-26, TK-27, TK-28 → TK-29 → TK-30.
 

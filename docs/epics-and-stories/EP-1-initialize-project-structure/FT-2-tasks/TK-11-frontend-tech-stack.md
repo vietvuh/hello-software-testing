@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#32](https://github.com/vietvuh/hello-software-testing/issues/32) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
 | Status | Draft |
 | Requirements | REQ-CON-02, REQ-NFR-04 |

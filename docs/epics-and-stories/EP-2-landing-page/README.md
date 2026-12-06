@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Issue | [#5](https://github.com/vietvuh/hello-software-testing/issues/5) |
 | Status | Draft |
 | Requirements | REQ-APP-01, 03, 09 (partly), 11, 13, 14, 16, 17 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
@@ -22,11 +23,11 @@ frontend, backend and their contract.
 
 ## Features
 
-| ID | Feature | Status |
-| --- | --- | --- |
-| [FT-4](FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | Draft |
-| [FT-5](FT-5-backend-welcome-api.md) | Backend Welcome API | Draft |
-| [FT-12](FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | Draft |
+| ID | Feature | Status | Issue |
+| --- | --- | --- | --- |
+| [FT-4](FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | Draft | [#12](https://github.com/vietvuh/hello-software-testing/issues/12) |
+| [FT-5](FT-5-backend-welcome-api.md) | Backend Welcome API | Draft | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
+| [FT-12](FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | Draft | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 
 ## Risks and non-functional needs
 
