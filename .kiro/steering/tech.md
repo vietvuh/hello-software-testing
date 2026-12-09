@@ -8,7 +8,7 @@ inclusion: always
 
 | Area | Choice | Notes |
 | --- | --- | --- |
-| Backend | Go (latest stable, 1.27+), Echo v5 | Module in `backend/` |
+| Backend | Go 1.27.5, Echo v5 (v5.4.7) | Module in `backend/`; exact versions in `backend/go.mod` and `backend/design/tech.md` |
 | Frontend | React 19, TypeScript, Material UI (MUI) v7+ with M3 theme, Node 26 LTS | App in `frontend/`, served as static files |
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
@@ -18,7 +18,7 @@ inclusion: always
 | CI | GitHub Actions | `.github/workflows/` |
 | Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
 | Performance tests | Grafana k6 (JavaScript) | `test/grafana-k6/` |
-| Static analysis | golangci-lint v2 + govulncheck (backend), ESLint (frontend) | Gate PRs |
+| Static analysis | golangci-lint v2.15.0 + govulncheck v1.10.0 (backend), ESLint (frontend) | Gate PRs; backend versions pinned in `backend/Makefile` and `backend/go.mod` |
 | Frontend design | [frontend/design/](../../frontend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the frontend; also loaded via `frontend.md` steering |
 | Backend design | [backend/design/](../../backend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the backend; also loaded via `backend.md` steering |
 
@@ -50,7 +50,7 @@ overridable at deploy time (e.g. a Compose volume mount). Public values only; sh
 
 ```bash
 # Backend
-cd backend && go test ./... && golangci-lint run && go run .
+cd backend && make ci && go run ./cmd/backend
 
 # Frontend
 cd frontend && npm ci && npm test && npm run lint && npm start

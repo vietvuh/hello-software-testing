@@ -7,15 +7,15 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 
 | Area | Choice | Why |
 | --- | --- | --- |
-| Language | Go, latest stable (1.27+), pinned with `go` and `toolchain` in `go.mod` | Same version locally and in CI |
-| Web framework | Echo v5 | Current stable major (DEC-09) |
-| Dev tools | Go modules with the `tool` directive (govulncheck, mockgen) | No extra installer |
+| Language | Go 1.27.5, pinned by the `go` line in `go.mod` | Same version locally and in CI; Go downloads it automatically when the local one is older |
+| Web framework | Echo v5, v5.4.7 | Current stable major (DEC-09); requires Go 1.25+ |
+| Dev tools | Go modules with the `tool` directive: govulncheck v1.10.0, mockgen (`go.uber.org/mock`) v0.6.0 | No extra installer |
 | Config | Environment variables into a typed struct (`caarlos0/env` or `os.Getenv`) | Twelve-factor; fits container platforms |
 | Logging | `log/slog` with the JSON handler | Standard library, structured |
 | JWT verification | One JWKS-aware JWT library behind `internal/auth` (chosen in FT-9, e.g. `lestrrat-go/jwx`) | Keeps the rest of the code IdP-agnostic |
-| Unit testing | `testing`, `net/http/httptest`, testify | Full router in-process |
-| Mocks | `go.uber.org/mock` via `go tool mockgen`, only for real interfaces | Avoid over-mocking |
-| Lint and static analysis | golangci-lint v2 | One tool, one config |
+| Unit testing | `testing`, `net/http/httptest`, testify v1.12.1 | Full router in-process |
+| Mocks | `go.uber.org/mock` v0.6.0 via `go tool mockgen`, only for real interfaces | Avoid over-mocking |
+| Lint and static analysis | golangci-lint v2.15.0, pinned in the Makefile (`GOLANGCI_LINT_VERSION`) and run with `go run`; no install needed | One tool, one config |
 | Formatting | gofumpt and goimports (through golangci-lint) | Stricter than plain gofmt |
 | Line endings and indentation | `.gitattributes` (LF), `.editorconfig` (tabs shown as 2 columns) | REQ-CON-07 |
 | Vulnerability scan | govulncheck | Official, low noise |
@@ -24,6 +24,20 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | Task runner | Makefile | Same commands locally and in CI |
 | CI | GitHub Actions: `backend-pr`, `backend-build` | REQ-DEL-04, 06, 07 |
 | Registry | `ghcr.io/vietvuh/hello-software-testing/be` | REQ-DEL-02 |
+
+## Version pinning
+
+| What | Where pinned | Status |
+| --- | --- | --- |
+| Go 1.27.5 | `go` line in `go.mod` | Pinned (TK-1) |
+| govulncheck v1.10.0, mockgen v0.6.0 | `tool` directive in `go.mod` | Pinned (TK-1) |
+| golangci-lint v2.15.0 | `GOLANGCI_LINT_VERSION` in `Makefile` | Pinned (TK-1) |
+| Echo v5.4.7, testify v1.12.1 | `require` in `go.mod` | Added by `go get` in TK-3 (`go mod tidy` drops unused modules, so they cannot be pinned before code imports them) |
+| JWT library | `require` in `go.mod` | Chosen in FT-9 (candidate: `lestrrat-go/jwx/v3` v3.5.1) |
+| Config library | `require` in `go.mod`, or none | Decided in TK-3 (`caarlos0/env/v11` v11.4.2 or `os.Getenv`) |
+
+Module path: `github.com/vietvuh/hello-software-testing/backend`. Versions checked on 2026-12-06
+against go.dev and the Go module proxy.
 
 ## Configuration
 
@@ -47,10 +61,11 @@ Placeholders only in `.env.example`; real values in an untracked `.env` or CI se
 | `make test` | `go test -race -coverprofile=coverage.out ./...` |
 | `make vuln` | govulncheck |
 | `make tidy` | `go mod tidy -diff` (fails if go.mod/go.sum are untidy) |
+| `make run` | `go run ./cmd/backend` |
 | `make build` | Static binary to `bin/backend` |
 | `make ci` | tidy, lint, test, vuln, build |
-| `make api-lint` / `make api-docs` | Lint the OpenAPI spec / regenerate `api/README.md` |
-| `make docker-build` | Build the image locally |
+| `make api-lint` / `make api-docs` | Lint the OpenAPI spec / regenerate `api/README.md` (added by TK-2) |
+| `make docker-build` | Build the image locally (added by TK-7) |
 
 ## CI pipeline
 

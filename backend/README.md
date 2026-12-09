@@ -3,8 +3,12 @@
 The backend service of the `hello-software-testing` example app: a small Go + Echo REST API
 under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-issued JWTs.
 
-> Status: design. The code is built by [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
-> (tasks TK-1 to TK-10). Until then, this folder holds the design only.
+> Status: design plus tooling. TK-1 added `go.mod`, `Makefile` and `.env.example`. The server code is built by
+> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
+> (TK-3 to TK-10), so `make run`, `make build`, the Docker steps and the curl examples
+> do not work yet. Only `make tidy` works now. `make lint`, `make test`, `make vuln` and
+> `make ci` need Go packages from TK-3. The pinned tools themselves were verified to run
+> (`go tool govulncheck -version`, `go tool mockgen -version`, golangci-lint v2.15.0 via `go run`).
 
 ## Start here
 
@@ -37,13 +41,14 @@ Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and t
 
 | Tool | Version | Needed for |
 | --- | --- | --- |
-| Go | the version in `go.mod` (1.27+) | Build, run, test |
+| Go | 1.25 or newer to start; `go.mod` pins 1.27.5 and Go downloads it automatically (`GOTOOLCHAIN=auto`, the default) | Build, run, test |
 | GNU Make | any recent | `make` targets (on Windows use WSL or Git Bash, or run the plain commands below) |
-| golangci-lint | v2 (version pinned in the Makefile) | `make lint`, `make fmt` |
 | Docker | recent Docker Desktop or Engine | Container build and run |
 | curl | any | Trying the API |
 
-govulncheck and mockgen need no install: they run through `go tool`.
+govulncheck and mockgen need no install: they run through `go tool`. golangci-lint v2.15.0
+needs no install either: the Makefile runs it with `go run` at the pinned version (the first
+run downloads it, which takes a minute).
 
 ### 1. Configure
 
@@ -76,8 +81,8 @@ Or step by step:
 | Make target | Plain command |
 | --- | --- |
 | `make tidy` | `go mod tidy -diff` |
-| `make fmt` | `golangci-lint fmt` |
-| `make lint` | `golangci-lint run` |
+| `make fmt` | `go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 fmt` |
+| `make lint` | `go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run` |
 | `make test` | `go test -race -coverprofile=coverage.out ./...` |
 | `make vuln` | `go tool govulncheck ./...` |
 | `make build` | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/backend ./cmd/backend` |
