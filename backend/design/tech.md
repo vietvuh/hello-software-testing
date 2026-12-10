@@ -20,6 +20,9 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | Line endings and indentation | `.gitattributes` (LF), `.editorconfig` (tabs shown as 2 columns) | REQ-CON-07 |
 | Vulnerability scan | govulncheck | Official, low noise |
 | API contract | OpenAPI 3.1 in `api/openapi.yaml`, Markdown in `api/README.md` (generated) | DEC-12 |
+| OpenAPI lint | Redocly CLI 2.90.0, pinned in the Makefile (`REDOCLY_VERSION`), run with `npx`; rules in `api/redocly.yaml` (includes "every response has an example") | Needs Node and npm; no repo-level Node project |
+| API Markdown generator | `cmd/apidocs`, a small Go program using `text/template` | Deterministic output (LF, no timestamps), pinned by living in the repo |
+| YAML parsing | `go.yaml.in/yaml/v3` v3.0.6 (`require` in `go.mod`) | Used only by `cmd/apidocs` and its contract test |
 | Build | `CGO_ENABLED=0` static binary, multi-stage Docker, `gcr.io/distroless/static:nonroot` | Small image, few CVEs |
 | Task runner | Makefile | Same commands locally and in CI |
 | CI | GitHub Actions: `backend-pr`, `backend-build` | REQ-DEL-04, 06, 07 |
@@ -32,6 +35,8 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | Go 1.27.5 | `go` line in `go.mod` | Pinned (TK-1) |
 | govulncheck v1.10.0, mockgen v0.6.0 | `tool` directive in `go.mod` | Pinned (TK-1) |
 | golangci-lint v2.15.0 | `GOLANGCI_LINT_VERSION` in `Makefile` | Pinned (TK-1) |
+| Redocly CLI 2.90.0 | `REDOCLY_VERSION` in `Makefile` | Pinned (TK-2) |
+| `go.yaml.in/yaml/v3` v3.0.6 | `require` in `go.mod` | Pinned (TK-2) |
 | Echo v5.4.7, testify v1.12.1 | `require` in `go.mod` | Added by `go get` in TK-3 (`go mod tidy` drops unused modules, so they cannot be pinned before code imports them) |
 | JWT library | `require` in `go.mod` | Chosen in FT-9 (candidate: `lestrrat-go/jwx/v3` v3.5.1) |
 | Config library | `require` in `go.mod`, or none | Decided in TK-3 (`caarlos0/env/v11` v11.4.2 or `os.Getenv`) |
@@ -63,8 +68,10 @@ Placeholders only in `.env.example`; real values in an untracked `.env` or CI se
 | `make tidy` | `go mod tidy -diff` (fails if go.mod/go.sum are untidy) |
 | `make run` | `go run ./cmd/backend` |
 | `make build` | Static binary to `bin/backend` |
-| `make ci` | tidy, lint, test, vuln, build |
-| `make api-lint` / `make api-docs` | Lint the OpenAPI spec / regenerate `api/README.md` (added by TK-2) |
+| `make ci` | tidy, lint, test, vuln, build, api-check |
+| `make api-lint` | Redocly lint of `api/openapi.yaml` (needs Node) |
+| `make api-docs` | Regenerate `api/README.md` from the spec with `cmd/apidocs` |
+| `make api-check` | `api-lint`, then fail if `api/README.md` differs from regenerated output (prints "run 'make api-docs'"); leaves the working tree unchanged |
 | `make docker-build` | Build the image locally (added by TK-7) |
 
 ## CI pipeline

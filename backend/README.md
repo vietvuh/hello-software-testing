@@ -17,7 +17,7 @@ under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-i
 | [design/product.md](design/product.md) | What the backend does as a service: responsibilities, consumers, dependencies, API overview |
 | [design/tech.md](design/tech.md) | Tech stack, tools, configuration, commands, CI pipeline |
 | [design/design.md](design/design.md) | Project layout, package roles, design rules, error handling, auth, testing |
-| [api/README.md](api/README.md) | Readable API spec, generated from [api/openapi.yaml](api/openapi.yaml) (created by TK-2) |
+| [api/README.md](api/README.md) | Readable API spec, generated from [api/openapi.yaml](api/openapi.yaml) (TK-2); `make api-check` fails when it is stale |
 
 `backend/design/` is the **source of truth** for the backend. When the backend changes, update
 these files in the same pull request.
@@ -45,6 +45,7 @@ Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and t
 | GNU Make | any recent | `make` targets (on Windows use WSL or Git Bash, or run the plain commands below) |
 | Docker | recent Docker Desktop or Engine | Container build and run |
 | curl | any | Trying the API |
+| Node.js with `npx` | any current LTS | `make api-lint` and `make api-check` (runs Redocly CLI 2.90.0 through `npx`; the first run downloads it) |
 
 govulncheck and mockgen need no install: they run through `go tool`. golangci-lint v2.15.0
 needs no install either: the Makefile runs it with `go run` at the pinned version (the first
@@ -86,7 +87,9 @@ Or step by step:
 | `make test` | `go test -race -coverprofile=coverage.out ./...` |
 | `make vuln` | `go tool govulncheck ./...` |
 | `make build` | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/backend ./cmd/backend` |
-| `make api-lint` / `make api-docs` | Lint `api/openapi.yaml` / regenerate `api/README.md` |
+| `make api-lint` | `npx --yes @redocly/cli@2.90.0 lint --config api/redocly.yaml api/openapi.yaml` |
+| `make api-docs` | `go run ./cmd/apidocs -in api/openapi.yaml -out api/README.md` |
+| `make api-check` | `api-lint`, then compare `api/README.md` with regenerated output |
 
 See test coverage: `go tool cover -html=coverage.out`.
 

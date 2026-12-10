@@ -9,7 +9,9 @@
 GOLANGCI_LINT_VERSION := v2.15.0
 GOLANGCI_LINT := GOTOOLCHAIN=$(shell go env GOVERSION) go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(GOLANGCI_LINT_VERSION)
 
-.PHONY: run tidy fmt lint test vuln build ci
+REDOCLY_VERSION := 2.90.0
+
+.PHONY: run tidy fmt lint test vuln build ci api-lint api-docs api-check
 
 run:
 	go run ./cmd/backend
@@ -32,4 +34,14 @@ vuln:
 build:
 	CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/backend ./cmd/backend
 
-ci: tidy lint test vuln build
+api-lint:
+	npx --yes @redocly/cli@$(REDOCLY_VERSION) lint --config api/redocly.yaml api/openapi.yaml
+
+api-docs:
+	go run ./cmd/apidocs -in api/openapi.yaml -out api/README.md
+
+api-check: api-lint
+	@go run ./cmd/apidocs -in api/openapi.yaml -out - | diff -u api/README.md - \
+		|| { echo "api/README.md is out of date: run 'make api-docs'" >&2; exit 1; }
+
+ci: tidy lint test vuln build api-check

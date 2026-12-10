@@ -1,0 +1,22 @@
+extends:
+  - recommended
+
+rules:
+  # Every MediaType must carry an example. The spec has no request bodies, so this covers
+  # exactly the response bodies.
+  rule/response-has-example:
+    message: Response media type needs an example or examples.
+    severity: error
+    subject:
+      type: MediaType
+    assertions:
+      requireAny:
+        - example
+        - examples
+  operation-operationId-unique: error
+  operation-4xx-response: error
+  no-unused-components: error
+  # Public operations deliberately declare no security (Req 6.5); the server is local by design.
+  security-defined: off
+  info-license: off
+  no-server-example.com: off
