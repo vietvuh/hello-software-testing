@@ -1,0 +1,73 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the config package": [
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828944480
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828951862
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796829838387
+      }
+    ],
+    "2. Add the server skeleton": [
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828945197
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828952251
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796829838860
+      }
+    ],
+    "3. Wire main.go with graceful shutdown": [
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828945535
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796829842392
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796830680740
+      }
+    ],
+    "4. Verify": [
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796828945859
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796830683806
+      },
+      {
+        "executionId": "9680b87f-f295-44ca-998e-793d78718300",
+        "chatSessionId": "sess_89c09751-71e4-4206-8d20-6db0a2b6c4d4",
+        "timestamp": 1796830872521
+      }
+    ]
+  }
+}

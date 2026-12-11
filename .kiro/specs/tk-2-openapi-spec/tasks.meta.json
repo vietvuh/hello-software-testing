@@ -1,0 +1,186 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `backend/api/openapi.yaml`": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918460158
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918468687
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918499817
+      }
+    ],
+    "1.2 Add `backend/api/redocly.yaml` and the `api-lint` make target": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918460955
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918503282
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919617247
+      }
+    ],
+    "2.1 Implement `backend/cmd/apidocs`": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918461237
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918503862
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919618354
+      }
+    ],
+    "2.2 Write generator unit tests": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918461632
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919624910
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919680053
+      }
+    ],
+    "2.3 Write the contract test for the real spec": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918462020
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919625539
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919680580
+      }
+    ],
+    "3.1 Add `api-docs` and `api-check` targets and update `ci`": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918462320
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919626109
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919681353
+      }
+    ],
+    "4. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918462564
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919684732
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796920978023
+      }
+    ],
+    "5.1 Update backend design docs, README and TK-2 status": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918462929
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796920978576
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796921025706
+      }
+    ],
+    "6. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796918463240
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796921026426
+      },
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796921072746
+      }
+    ],
+    "1. Write the OpenAPI spec and lint config": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919617846
+      }
+    ],
+    "2. Build the Markdown generator": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919680950
+      }
+    ],
+    "3. Generate docs and wire the sync check": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796919681749
+      }
+    ],
+    "5. Update documentation": [
+      {
+        "executionId": "c3b9a860-6b48-425f-b5d0-fdd633accd5c",
+        "chatSessionId": "sess_48824ad8-9904-49dc-868f-eea27a37603f",
+        "timestamp": 1796921026014
+      }
+    ]
+  }
+}

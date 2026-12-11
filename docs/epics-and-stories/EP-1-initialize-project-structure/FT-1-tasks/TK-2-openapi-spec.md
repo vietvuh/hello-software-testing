@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#23](https://github.com/vietvuh/hello-software-testing/issues/23) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-10 (describes REQ-APP-01 to 05, 08, 09) |
 | Depends on | TK-1 |
 | Estimate | M |
@@ -30,6 +30,13 @@ understand the API on GitHub without any extra tool. It is generated from `opena
 (`make api-docs`, generator chosen in this task) rather than written by hand, and CI checks
 it is up to date. Whether the
 backend also serves the spec over HTTP is OQ-02; this task only creates the files.
+
+## Implementation notes
+
+- Added `make api-lint`, `make api-docs` and `make api-check`; `make ci` now runs
+  `api-check`.
+- Wiring `make ci` (and so `api-check`) into the `backend-pr` workflow belongs to
+  [TK-8](TK-8-backend-pr-workflow.md). This task does not change `.github/workflows/`.
 
 ## Acceptance criteria
 
