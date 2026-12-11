@@ -26,9 +26,9 @@ inclusion: always
 
 | Service | URL |
 | --- | --- |
-| Frontend | `http://localhost:3000` |
+| Frontend | `http://localhost:5173` |
 | Backend | `http://localhost:8000/backend/v0` |
-| Frontend config | `http://localhost:3000/config.json` |
+| Frontend config | `http://localhost:5173/config.json` |
 
 ## Configuration
 
@@ -40,7 +40,7 @@ Backend (environment variables, placeholders in `backend/.env.example`):
 | `PORT` | Listen port, default `8000` |
 | `AUTH0_DOMAIN` | Auth0 tenant domain, e.g. `your-tenant.eu.auth0.com`; issuer and JWKS URL derive from it |
 | `AUTH0_AUDIENCE` | Identifier of the Auth0 API the access token must be issued for |
-| `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:3000` |
+| `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:5173` |
 
 Frontend: `frontend/public/config.json` (defaults), served as `/config.json` and
 overridable at deploy time (e.g. a Compose volume mount). Public values only; shape in

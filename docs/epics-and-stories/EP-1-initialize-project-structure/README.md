@@ -3,7 +3,7 @@
 | Field | Value |
 | --- | --- |
 | Issue | [#4](https://github.com/vietvuh/hello-software-testing/issues/4) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-10, 12, 20; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 03, 06 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
@@ -25,9 +25,9 @@ an Auth0 application.
 
 | ID | Feature | Status | Issue |
 | --- | --- | --- | --- |
-| [FT-1](FT-1-backend-application-layout.md) | Backend application layout | Draft | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
+| [FT-1](FT-1-backend-application-layout.md) | Backend application layout | In progress | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
 | [FT-2](FT-2-frontend-application-layout.md) | Frontend application layout | Draft | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
-| [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | Draft | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
+| [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | In progress | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
 
 ## Risks and non-functional needs
 

@@ -27,8 +27,7 @@ differs from other requirements or decisions, these win:
 | --- | --- | --- | --- |
 | IdP settings in `config.json` | `github { clientId, owner, repo, apiUrl }`, `api/github.ts` | `idp.auth0 { domain, clientId, audience, redirectUri, scope }`, `src/auth/` | Auth0 is the IdP (DEC-02) |
 | Backend URL default | `http://localhost:8080` | `http://localhost:8000` | Backend port 8000 (REQ-DEL-05) |
-| Container port | nginx-unprivileged on 8080 | nginx listens on **3000** | Frontend port 3000 (REQ-DEL-05) |
-| Dev server port | Vite 5173 | Vite on **3000** | Same origin as Auth0 callback and CORS settings |
+| Container port | nginx-unprivileged on 8080 | nginx listens on **5173** | Frontend port 5173 (REQ-DEL-05, DEC-20), same as the Vite dev server, so Auth0 callback and CORS settings use one origin |
 | Workflow files | `frontend-ci.yml`, `frontend-release.yml` | `frontend-pr.yml`, `frontend-build.yml` | REQ-DEL-08, 09 |
 | Image tags | `latest`, `sha-<short>`, semver | full commit SHA and `latest` | REQ-DEL-03, same as backend |
 | Routing | React Router (paths) | React Router **hash** routes (`/#/login`, `/#/profile`) | DEC-03 |
@@ -53,7 +52,7 @@ differs from other requirements or decisions, these win:
    shows an error screen. The file can be replaced at deploy time (volume mount) without
    rebuilding the image.
 4. **Dockerfile**: multi-stage, Node build stage, nginx-unprivileged runtime listening on
-   3000, SPA fallback, `no-store` for `index.html` and `config.json`.
+   5173, SPA fallback, `no-store` for `index.html` and `config.json`.
 5. **CI on pull requests** (`.github/workflows/frontend-pr.yml`): always runs, detects
    `frontend/**` changes, then install (frozen lockfile) → format check → lint
    (`--max-warnings=0`) → typecheck → tests with coverage thresholds → build; the PR cannot
@@ -93,7 +92,7 @@ Scenario: Failing PR cannot merge
 Scenario: Local guide works
   Given a fresh clone with the prerequisites in frontend/README.md
   When I follow its "Build and run locally" steps
-  Then each command succeeds and the app opens on http://localhost:3000
+  Then each command succeeds and the app opens on http://localhost:5173
 
 Scenario: Image is published on merge
   Given a change under frontend/ is merged to main

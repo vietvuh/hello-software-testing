@@ -53,6 +53,7 @@ add it here first, then create or update the epics and features that cover it.
 | S13 | 2026-12-06 | Answers: "Welcome" spelling, Echo v5 in the design doc, spec in `backend/api/`, Kubernetes as future design |
 | S14 | 2026-12-06 | Frontend design reference and `frontend/design/`; keep backend and frontend tasks inside their own folders |
 | S15 | 2026-12-06 | Answers: `backendUrl`, `config.json` in `frontend/public/` injected at runtime, Node 26 LTS |
+| S16 | 2026-12-11 | Frontend port changes from 3000 to 5173 |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | R2 | 2026-12-06 | [Backend tech stack and layout](../references/backend-techstack-and-layout.md) (design reference for FT-1) |
 | R3 | 2026-12-06 | [Frontend tech stack and layout](../references/frontend-techstack-and-layout.md) (design reference for FT-2) |

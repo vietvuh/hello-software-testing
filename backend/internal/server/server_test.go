@@ -12,7 +12,7 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
-const allowedOrigin = "http://localhost:3000"
+const allowedOrigin = "http://localhost:5173"
 
 func newTestServer(t *testing.T) *echo.Echo {
 	t.Helper()

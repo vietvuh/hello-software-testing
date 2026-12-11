@@ -25,7 +25,7 @@
 
 ```gherkin
 Scenario Outline: Routes
-  When I open http://localhost:3000/<url>
+  When I open http://localhost:5173/<url>
   Then I see the "<heading>" heading inside the app layout
 
   Examples:

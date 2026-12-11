@@ -16,7 +16,7 @@ performance tests on their machine against the local Compose stack, with one com
 ## Scope
 
 1. Test configuration points at the local stack by default: frontend base URL
-   `http://localhost:3000`, backend base URL `http://localhost:8000`, overridable by
+   `http://localhost:5173`, backend base URL `http://localhost:8000`, overridable by
    environment variables.
 2. Playwright: one command for `@api` tests and one for `@e2e` tests, either from the host
    (`npx playwright test`) or in a container (official Playwright image) through a Compose
@@ -41,7 +41,7 @@ Scenario: Run API tests locally
 Scenario: Run E2E tests locally
   Given the Compose stack is running
   When I run the documented Playwright E2E command
-  Then the @e2e tests run against http://localhost:3000 and a report with traces is produced
+  Then the @e2e tests run against http://localhost:5173 and a report with traces is produced
 
 Scenario: Run k6 locally
   Given the Compose stack is running

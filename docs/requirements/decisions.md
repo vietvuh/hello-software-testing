@@ -21,6 +21,7 @@
 | DEC-17 | 2026-12-06 | `config.json` defaults live in `frontend/public/config.json` (React/Vite convention); Docker Compose or a Kubernetes ConfigMap injects the real file at runtime. Replaces the original "config folder". | Agreed | REQ-APP-12 |
 | DEC-18 | 2026-12-06 | Frontend uses Node.js 26 LTS (local, CI, Docker build stage). | Agreed | REQ-CON-02, FT-2 |
 | DEC-19 | 2026-12-06 | Follow React Router's hash URL format: `/#/login` and `/#/profile` (not `/#/login`). No extra redirect from the old form. | Agreed | REQ-APP-15, 17, 22 |
+| DEC-20 | 2026-12-11 | The frontend runs on port 5173 (Vite's default) instead of 3000, for both the dev server and the container. | Agreed | REQ-DEL-05, FT-2, FT-3, FT-6, FT-7 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |

@@ -64,7 +64,7 @@ Edit `.env`:
 | --- | --- | --- |
 | `PORT` | `8000` | Optional, default 8000 |
 | `APP_NAME` | `Hello Testing` | Shown in the `/hello` message |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | The frontend origin |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin |
 | `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
 | `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |
 | `LOG_LEVEL` | `info` | Optional |

@@ -8,13 +8,13 @@ frontend/
 ├── design/                      product.md, tech.md, design.md (this folder)
 ├── .husky/pre-commit            runs lint-staged
 ├── .editorconfig  .nvmrc  .npmrc  .prettierrc.json  .prettierignore  .dockerignore
-├── Dockerfile                   node build → nginx-unprivileged runtime on :3000
+├── Dockerfile                   node build → nginx-unprivileged runtime on :5173
 ├── docker/
-│   ├── nginx.conf               listen 3000, SPA fallback, gzip, cache headers, no-store for config.json
+│   ├── nginx.conf               listen 5173, SPA fallback, gzip, cache headers, no-store for config.json
 │   └── docker-entrypoint.sh     optional: render config.json from env vars
 ├── eslint.config.js  index.html  package.json  pnpm-lock.yaml
 ├── tsconfig.json  tsconfig.app.json  tsconfig.node.json
-├── vite.config.ts               React plugin, alias @ → src, dev server port 3000
+├── vite.config.ts               React plugin, alias @ → src, dev server port 5173
 ├── vitest.config.ts             jsdom, setup file, coverage thresholds
 ├── public/
 │   ├── config.json              local defaults, served at /config.json; replaced at runtime (Compose / ConfigMap)

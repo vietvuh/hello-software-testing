@@ -39,7 +39,7 @@ Scenario: Unsupported method
   And the body is {"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}
 
 Scenario: Browser call from the frontend origin
-  Given a request with Origin http://localhost:3000
+  Given a request with Origin http://localhost:5173
   When it calls GET /backend/v0/hello
   Then the response allows that origin (CORS)
 ```

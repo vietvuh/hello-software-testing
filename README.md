@@ -57,7 +57,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 | Frontend | ReactJS, Material UI |
 | Identity provider | Auth0 (OIDC, Authorization Code flow with PKCE) |
 | Packaging | Docker images, published to GitHub Packages (ghcr.io) |
-| Local run | Docker Compose: frontend on port 3000, backend on port 8000 |
+| Local run | Docker Compose: frontend on port 5173, backend on port 8000 |
 | CI | GitHub Actions |
 | Functional and E2E tests | Playwright |
 | Performance tests | Grafana k6 |
@@ -82,7 +82,7 @@ test/
   playwright/            functional (API) and E2E tests
   grafana-k6/            performance tests
   README.md              purpose of the test folder
-docker-compose.yml       runs frontend (3000) and backend (8000) locally
+docker-compose.yml       runs frontend (5173) and backend (8000) locally
 AGENTS.md                layout, rules and purpose for AI coding agents
 ```
 

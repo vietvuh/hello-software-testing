@@ -10,7 +10,7 @@ import (
 
 const (
 	defaultPort = 8000
-	defaultCORS = "http://localhost:3000"
+	defaultCORS = "http://localhost:5173"
 	maxPort     = 65535
 )
 

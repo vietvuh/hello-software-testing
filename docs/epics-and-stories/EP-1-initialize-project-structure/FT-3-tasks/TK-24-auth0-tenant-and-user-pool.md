@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#45](https://github.com/vietvuh/hello-software-testing/issues/45) |
 | Feature | [FT-3](../FT-3-auth0-application-setup.md) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-06, REQ-CON-03 |
 | Depends on | — |
 | Owner | **Viet** (Auth0 dashboard) |

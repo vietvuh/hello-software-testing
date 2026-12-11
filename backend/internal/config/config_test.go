@@ -28,7 +28,7 @@ func TestFromEnv(t *testing.T) {
 			env:  map[string]string{},
 			want: config.Config{
 				Port:               8000,
-				CORSAllowedOrigins: []string{"http://localhost:3000"},
+				CORSAllowedOrigins: []string{"http://localhost:5173"},
 			},
 		},
 		{
@@ -53,18 +53,18 @@ func TestFromEnv(t *testing.T) {
 			env:  map[string]string{"PORT": "", "CORS_ALLOWED_ORIGINS": "  "},
 			want: config.Config{
 				Port:               8000,
-				CORSAllowedOrigins: []string{"http://localhost:3000"},
+				CORSAllowedOrigins: []string{"http://localhost:5173"},
 			},
 		},
 		{
 			name: "lowest valid port",
 			env:  map[string]string{"PORT": "1"},
-			want: config.Config{Port: 1, CORSAllowedOrigins: []string{"http://localhost:3000"}},
+			want: config.Config{Port: 1, CORSAllowedOrigins: []string{"http://localhost:5173"}},
 		},
 		{
 			name: "highest valid port",
 			env:  map[string]string{"PORT": "65535"},
-			want: config.Config{Port: 65535, CORSAllowedOrigins: []string{"http://localhost:3000"}},
+			want: config.Config{Port: 65535, CORSAllowedOrigins: []string{"http://localhost:5173"}},
 		},
 		{name: "non numeric port", env: map[string]string{"PORT": "abc"}, wantErr: `invalid PORT "abc"`},
 		{name: "port zero", env: map[string]string{"PORT": "0"}, wantErr: `invalid PORT "0"`},

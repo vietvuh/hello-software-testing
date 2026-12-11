@@ -1,7 +1,7 @@
 # Functional requirements
 
 `<backend>` = backend host and port (default `localhost:8000`); `<frontend>` = frontend
-host and port (default `localhost:3000`). Exact JSON contracts are in
+host and port (default `localhost:5173`). Exact JSON contracts are in
 [product.md](../../.kiro/steering/product.md).
 
 ## Backend API

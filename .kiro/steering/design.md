@@ -9,7 +9,7 @@ inclusion: always
 ```text
  Browser (React SPA, tokens in memory)
    |  GET /config.json, static files            +-----------------+
-   |-------------------------------------------> | frontend :3000  |  nginx serving the build
+   |-------------------------------------------> | frontend :5173  |  nginx serving the build
    |                                             +-----------------+
    |  /backend/v0/*  (Bearer Auth0 access token on private APIs)
    |-------------------------------------------> +-----------------+
@@ -53,13 +53,13 @@ Auth0 JWT access token and has no login or token endpoints.
 
 Setup and protocol reference: [docs/references/Auth0-Getting-Started.md](../../docs/references/Auth0-Getting-Started.md).
 Note: its Go example is a server-side web app on port 8080 with a client secret; this
-project's frontend is a SPA (public client, no secret, port 3000). Its API example
+project's frontend is a SPA (public client, no secret, port 5173). Its API example
 (§6.3) matches how the backend verifies tokens.
 
 Auth0 setup (one tenant, documented in `docs/design/`):
 
 - A **Single Page Application** (public client, no secret). Allowed callback, logout and
-  web origin: `http://localhost:3000`. Refresh token rotation enabled.
+  web origin: `http://localhost:5173`. Refresh token rotation enabled.
 - An **API** whose identifier is `AUTH0_AUDIENCE`. Requesting this audience makes Auth0
   return a JWT access token (without it the access token is opaque).
 - A **post-login Action** that adds the user's name to the access token as a namespaced
@@ -71,7 +71,7 @@ Flow:
 1. User clicks **Login** on `/#/login`. The SPA (`@auth0/auth0-react`, `loginWithRedirect`)
    creates `state`, `nonce` and a PKCE verifier and redirects to Auth0 Universal Login with
    `audience`, `scope=openid profile email offline_access`.
-2. Auth0 redirects back to `http://localhost:3000/` with `code` and `state`. The SDK checks
+2. Auth0 redirects back to `http://localhost:5173/` with `code` and `state`. The SDK checks
    `state` and exchanges the code plus verifier at Auth0's `/oauth/token`.
 3. The SDK holds the ID token, access token and refresh token **in memory**
    (`cacheLocation: "memory"`, `useRefreshTokens: true`). The SPA shows `/`.
@@ -113,7 +113,7 @@ Full frontend design: [frontend/design/design.md](../../frontend/design/design.m
       "domain": "<tenant>.auth0.com",
       "clientId": "<auth0 spa client id>",
       "audience": "<auth0 api identifier>",
-      "redirectUri": "http://localhost:3000/",
+      "redirectUri": "http://localhost:5173/",
       "scope": "openid profile email offline_access"
     }
   }
@@ -128,8 +128,8 @@ no secret.
 - `backend/Dockerfile`: multi-stage, `golang` build stage, distroless or `alpine` runtime,
   non-root, exposes 8000.
 - `frontend/Dockerfile`: multi-stage, Node build stage, `nginx` runtime serving the build
-  and `/config.json`, exposes 3000.
-- `docker-compose.yml`: `frontend` (3000) and `backend` (8000), env from `.env`, config
+  and `/config.json`, exposes 5173.
+- `docker-compose.yml`: `frontend` (5173) and `backend` (8000), env from `.env`, config
   mounted over `/config.json`.
 
 ## Testing strategy

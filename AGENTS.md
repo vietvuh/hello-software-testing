@@ -48,7 +48,7 @@ Read these before changing anything:
 | `test/playwright/` | Playwright functional (API) and E2E tests |
 | `test/grafana-k6/` | k6 performance tests |
 | `test/README.md` | What lives in `test/` and how to run it |
-| `docker-compose.yml` | Frontend on 3000, backend on 8000 |
+| `docker-compose.yml` | Frontend on 5173, backend on 8000 |
 
 Do not create new top-level folders without updating this file and the README.
 
