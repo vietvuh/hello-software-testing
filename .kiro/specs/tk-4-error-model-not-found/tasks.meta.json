@@ -1,0 +1,239 @@
+{
+  "pbtResults": {
+    "1.3 Write property test for error body shape and round trip": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999389967
+    },
+    "2.5 Write property test for non-leaking internal errors": {
+      "status": "passed",
+      "lastRunTimestamp": 1796999538076
+    }
+  },
+  "executionHistory": {
+    "1.1 Create `backend/internal/apierror/apierror.go` and delete `doc.go`": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999308499
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999318766
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999351490
+      }
+    ],
+    "1.2 Write table-driven unit tests in `apierror_test.go`": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999309200
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999355064
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999405603
+      }
+    ],
+    "1.3 Write property test for error body shape and round trip": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999309539
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999355892
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999406348
+      }
+    ],
+    "2.1 Create `backend/internal/server/errorhandler.go` and install it": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999309916
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999356424
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999407621
+      }
+    ],
+    "2.2 Write table-driven handler tests in `errorhandler_test.go`": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999310270
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999412966
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999478674
+      }
+    ],
+    "2.3 Write property test for unmatched Backend_Path requests": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999310640
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999482086
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999546779
+      }
+    ],
+    "2.4 Write property test for Api_Error rendering": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999310939
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999482881
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999547416
+      }
+    ],
+    "2.5 Write property test for non-leaking internal errors": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999311342
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999483502
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999548135
+      }
+    ],
+    "2.6 Write property test for paths outside /backend": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999311732
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999484286
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999548634
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999312048
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999552320
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999578106
+      }
+    ],
+    "4.1 Update backend design and the TK-4 story document": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999312389
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999578600
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999624623
+      }
+    ],
+    "5. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999312769
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999625420
+      },
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999659169
+      }
+    ],
+    "1. Implement the shared error type": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999406786
+      }
+    ],
+    "2. Implement the HTTP error handler": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999549005
+      }
+    ],
+    "4. Update documentation": [
+      {
+        "executionId": "e4d456b8-1fc8-4e43-8e13-2542f17bf2b0",
+        "chatSessionId": "sess_e684d4c3-4458-4662-97c5-1aff8d28a006",
+        "timestamp": 1796999625020
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#27](https://github.com/vietvuh/hello-software-testing/issues/27) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | In review |
 | Requirements | REQ-DEL-06 |
 | Depends on | TK-3 |
 | Estimate | S |
@@ -21,7 +21,8 @@ Per the design reference [backend-techstack-and-layout.md](../../../references/b
   Markdown use 2 spaces.
 - `backend/Makefile` targets: `fmt`, `lint`, `test` (race + coverage), `vuln`
   (govulncheck), `tidy` (`go mod tidy -diff`), `build`, `ci` (tidy, lint, test, vuln,
-  build), plus `api-lint` and `api-docs` (TK-2) and `docker-build`.
+  build, api-check), plus `api-lint` and `api-docs` (TK-2). The `docker-build` target is
+  delivered by TK-7, not by this task.
 
 ## Acceptance criteria
 
@@ -43,3 +44,20 @@ Scenario: Line endings
   Given a file is committed from Windows with CRLF
   Then git stores it with LF
 ```
+
+## Verification
+
+Test cases are in [TC-LINT-lint-and-make-targets.md](../../../test/TC-LINT-lint-and-make-targets.md).
+
+| Scenario | Test case | Verified by |
+| --- | --- | --- |
+| Clean code passes lint | TC-LINT-01 | `make lint` exits 0; `make fmt` changes no file |
+| Lint catches a problem | TC-LINT-02 | Deliberate unchecked error and bad formatting make `make lint` fail; after revert it exits 0 |
+| Developer commands | TC-LINT-03 | `make ci` exits 0, running tidy, lint, test, vuln, build, api-check in order |
+| Line endings | TC-LINT-04 | `git ls-files --eol` shows `i/lf` for a CRLF file added in a scratch repository |
+
+Notes:
+
+- The format check is part of `make lint` (gofumpt and goimports are enabled as
+  formatters), so `make ci` has no separate format step.
+- `docker-build` is delivered by TK-7.

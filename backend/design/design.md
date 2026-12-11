@@ -17,15 +17,16 @@ backend/
 ├── internal/
 │   ├── config/config.go       env → struct (PORT, APP_NAME, CORS, Auth0 settings)
 │   ├── server/
-│   │   ├── server.go          echo.New(), middleware, HTTPErrorHandler
+│   │   ├── server.go          echo.New(), middleware, installs the HTTPErrorHandler
+│   │   ├── errorhandler.go    custom HTTPErrorHandler (404/405 mapping, ERR_INTERNAL fallback)
 │   │   ├── routes.go          all /backend/v0 routes in one place
 │   │   └── server_test.go     full-router tests: 200 / 401 / 404 cases
-│   ├── handler/               hello.go, greeting.go, health.go + *_test.go
+│   ├── handler/               health.go + health_test.go (TK-5); hello.go, greeting.go follow
 │   ├── auth/
 │   │   ├── middleware.go      Bearer → validate → put User in context
 │   │   ├── validator.go       Validator interface + Auth0 JWT implementation
 │   │   └── middleware_test.go fake JWKS + test-signed tokens
-│   └── apierror/apierror.go   {error-code, error-message} + constants
+│   └── apierror/apierror.go   Error type, four code constants, one constructor per code
 ├── api/
 │   ├── openapi.yaml           API contract (OpenAPI 3.1), hand-written
 │   ├── redocly.yaml           lint rules for make api-lint (Redocly CLI)
@@ -68,6 +69,8 @@ backend/
 
 ## Route registration
 
+Target shape once all endpoints exist:
+
 ```go
 func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.MiddlewareFunc) {
 	v0 := e.Group("/backend/v0")
@@ -76,6 +79,67 @@ func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.Middlewar
 	v0.GET("/greeting", h.Greeting, requireJWT)
 }
 ```
+
+Current state (TK-5): only the health route is registered, with the plain function
+`handler.Health` and no middleware:
+
+```go
+func registerRoutes(e *echo.Echo) {
+	v0 := e.Group("/backend/v0")
+	v0.GET("/health", handler.Health)
+}
+```
+
+The `Handlers` struct is introduced with the first handler that needs configuration
+(`/hello` needs `APP_NAME`).
+
+## Handler pattern (health)
+
+`internal/handler/health.go` is the sample for later handlers:
+
+- A handler is a function `func(c *echo.Context) error`. `Health` has no dependencies, so it
+  is a plain function. It returns `c.JSON(http.StatusOK, healthResponse{Status: "UP"})`.
+- The response body is a small named struct with JSON tags, so field names are fixed in one place.
+- The handler has no authentication and no dependency checks; "up" means the process serves requests.
+- Wrong methods and near-miss paths are not handled here. Echo answers 405 or 404 and the
+  `HTTPErrorHandler` turns both into `ERR_NOT_FOUND`.
+
+## Error model
+
+`internal/apierror` defines one type that is both a Go `error` and the JSON body:
+
+```go
+type Error struct {
+	Status  int    `json:"-"`             // HTTP status, not serialised
+	Code    string `json:"error-code"`
+	Message string `json:"error-message"`
+}
+```
+
+`Error` has a `StatusCode()` method, so Echo's request logger reports the right status. The
+package does not import Echo. Handlers and middleware return an `*apierror.Error`; they never
+build error bodies by hand.
+
+| Constructor | Status | `error-code` | `error-message` | In public contract |
+| --- | --- | --- | --- | --- |
+| `NotFound()` | 404 | `ERR_NOT_FOUND` | `Page not Found` | yes |
+| `IllegalToken()` | 401 | `ERR_ILLEGAL_TOKEN` | `Token is illegal` | yes |
+| `TokenRequired()` | 401 | `ERR_TOKEN_REQUIRED` | `Token is missing` | yes |
+| `Internal()` | 500 | `ERR_INTERNAL` | `Internal server error` | no |
+
+`ERR_INTERNAL` is a fallback so a 500 still has the shared body. `product.md` and
+`api/openapi.yaml` define only the first three codes and stay unchanged.
+
+The `HTTPErrorHandler` in `internal/server/errorhandler.go` applies these rules in order:
+
+1. Response already committed: leave it unchanged.
+2. Error is, or wraps, an `*apierror.Error`: write its status and body.
+3. Path is not `/backend` or under `/backend/`: use Echo's default handler (plain 404;
+   `/backendx` is outside the scope of REQ-APP-09).
+4. Echo status is 404 or 405: write `NotFound()` and drop the `Allow` header.
+5. Anything else, including panics recovered by middleware: log the error (method, path,
+   request ID, error text; never headers) and write `Internal()`. The response never
+   contains the error text or a stack trace.
 
 ## Authentication flow (private routes)
 
@@ -91,6 +155,13 @@ func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.Middlewar
 - Table-driven tests for every status code and error body.
 - `httptest.NewRecorder()` with `e.ServeHTTP(rec, req)`, so routing, middleware and the
   error handler all run.
+- Handler unit tests (`internal/handler/*_test.go`, sample: `health_test.go`) are table-driven.
+  Each row builds `req := httptest.NewRequestWithContext(t.Context(), ...)`, `rec := httptest.NewRecorder()` and
+  `c := echo.NewContext(req, rec, echo.New())`, calls the handler directly, then asserts
+  `NoError`, status, `Content-Type` and the exact body (`assert.JSONEq`, plus the exact bytes
+  once). In Echo v5.4.7 `echo.NewContext` takes three arguments (request, recorder and an
+  `*echo.Echo`). Without the `Echo` instance `c.JSON` panics.
+- Test titles carry the test case ID, e.g. `TC-HEALTH-01 health handler returns 200 UP`.
 - JWT tests generate an RSA key, serve a fake JWKS from an `httptest.Server`, and sign tokens
   for valid, expired, wrong-signature, wrong-issuer, wrong-audience and missing cases. The
   real Auth0 is never called in unit tests.
@@ -102,3 +173,15 @@ func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.Middlewar
 bodyclose, noctx, contextcheck, gosec, revive, misspell; formatters: gofumpt, goimports) and
 `.editorconfig` follow the original design input, which has the full file contents:
 [docs/references/backend-techstack-and-layout.md](../../docs/references/backend-techstack-and-layout.md) §7.
+
+- The goimports `local-prefixes` setting is `github.com/vietvuh/hello-software-testing/backend`,
+  so project imports form their own last group.
+- The format check is part of `make lint`: there is no separate format-check target.
+  `make fmt` rewrites files; `make lint` fails on unformatted code.
+- The config has no `disable` entries and no path or rule exclusions. A false positive is
+  suppressed on its own line with `//nolint:<linter> // reason`; a real finding is fixed.
+  Example: the two public error-code constants in `apierror` carry `//nolint:gosec` (G101).
+- Tests create requests with `httptest.NewRequestWithContext` (noctx): `t.Context()` in
+  tests, `context.Background()` in helpers that have no `*testing.T`.
+- `.editorconfig` sets LF, final newline, UTF-8, Go tabs shown as 2 columns, and two-space
+  indent for yml, yaml, json and md. It is not enforced in CI.

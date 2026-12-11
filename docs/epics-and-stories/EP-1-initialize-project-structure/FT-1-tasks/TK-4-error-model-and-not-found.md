@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#25](https://github.com/vietvuh/hello-software-testing/issues/25) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | In review |
 | Requirements | REQ-APP-09 |
 | Depends on | TK-3 |
 | Estimate | S |
@@ -45,3 +45,36 @@ Scenario: Internal error does not leak details
 ```
 
 Covered by table-driven unit tests with `httptest`.
+
+## Automated tests
+
+Run with `make test` in `backend/`. Example tests are in
+`backend/internal/server/errorhandler_test.go` unless noted.
+
+| Scenario | Automated test |
+| --- | --- |
+| Not found: `GET /backend/v0/nope` | `TestNotFoundUnderBackend` / `TC-ERR-01 not found under /backend` |
+| Not found: `GET /backend/v1/health` | `TC-ERR-02 unknown version` |
+| Not found: `POST /backend/v0/health` | `TC-ERR-03 POST on health` |
+| Not found: `DELETE /backend/v0/health` | `TC-ERR-04 DELETE on health` |
+| `/backend` and `/backend/` | `TC-ERR-05 bare /backend`, `TC-ERR-06 /backend/` |
+| 405 maps to 404 without `Allow` header | `TestNotFoundDropsAllowHeaderOn405` |
+| Registered route unaffected | `TestHandlerResponses` / `TC-ERR-07 successful route is unaffected` |
+| Committed response left unchanged | `TC-ERR-08 committed response is left unchanged` |
+| 401 `ERR_TOKEN_REQUIRED` rendered | `TC-ERR-09 token required` |
+| 401 `ERR_ILLEGAL_TOKEN` rendered | `TC-ERR-10 illegal token` |
+| Wrapped error rendered as carried | `TC-ERR-11 wrapped api error is rendered as carried` |
+| Internal error does not leak details (panic) | `TestInternalError` / `TC-ERR-12 panic returns ERR_INTERNAL without details` |
+| Internal error logged, `Authorization` value not logged | `TC-ERR-13 internal error is logged with its text but not the Authorization value` |
+| Outside `/backend/*` keeps plain 404 | `TestOutsideBackendKeepsEchoDefault` / `TC-ERR-14 /backendx is not a backend path`, `TC-ERR-15 unrelated path` |
+| Constructors: status, code, message, JSON | `TestConstructors` (`backend/internal/apierror/apierror_test.go`) |
+
+Property tests (`testing/quick`, 100 cases each):
+
+| Property | Test | File |
+| --- | --- | --- |
+| 1 Error body shape and round trip | `TestProperty_ErrorBodyShapeAndRoundTrip` | `backend/internal/apierror/apierror_property_test.go` |
+| 2 Unmatched requests under `/backend` return `ERR_NOT_FOUND` | `TestPropertyUnmatchedBackendIsNotFound` | `backend/internal/server/errorhandler_property_test.go` |
+| 3 `apierror.Error` values rendered as carried | `TestPropertyAPIErrorRendered` | `backend/internal/server/errorhandler_apierror_property_test.go` |
+| 4 Internal errors do not leak details | `TestPropertyInternalErrorDoesNotLeak` | `backend/internal/server/errorhandler_internal_property_test.go` |
+| 5 Paths outside `/backend` keep the default 404 | `TestPropertyOutsideBackendDefault404` | `backend/internal/server/errorhandler_outside_property_test.go` |

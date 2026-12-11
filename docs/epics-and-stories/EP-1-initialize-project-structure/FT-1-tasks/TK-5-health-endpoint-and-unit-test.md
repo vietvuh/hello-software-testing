@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#26](https://github.com/vietvuh/hello-software-testing/issues/26) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-08 |
 | Depends on | TK-3, TK-4 |
 | Estimate | S |
@@ -34,3 +34,13 @@ Scenario: Full-router tests
   Then the health handler tests and the not-found tests (TK-4) pass
   And a coverage report is produced
 ```
+
+## Automated tests
+
+Test cases are in [TC-HEALTH-health-endpoint.md](../../../test/TC-HEALTH-health-endpoint.md).
+
+| Scenario | Test case | Automated test | File |
+| --- | --- | --- | --- |
+| Health check | TC-HEALTH-01 | `TestHealth`: "TC-HEALTH-01 health handler returns 200 UP" | `backend/internal/handler/health_test.go` |
+| Full-router tests (success) | TC-HEALTH-02 | `TestHealthEndpoint`: "TC-HEALTH-02 GET /backend/v0/health through the router" | `backend/internal/server/server_test.go` |
+| Full-router tests (not-found cases) | TC-HEALTH-03 | `TestHealthNotFoundCases`: "TC-HEALTH-03 other methods and paths on health return 404" | `backend/internal/server/server_test.go` |

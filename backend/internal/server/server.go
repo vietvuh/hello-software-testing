@@ -23,8 +23,7 @@ func New(allowedOrigins []string, logger *slog.Logger) *echo.Echo {
 		AllowHeaders: []string{echo.HeaderAuthorization, echo.HeaderContentType},
 	}))
 
-	// TK-4 replaces this with the custom HTTPErrorHandler (404 ERR_NOT_FOUND).
-	// e.HTTPErrorHandler stays Echo's default until then.
+	e.HTTPErrorHandler = newErrorHandler(logger)
 
 	registerRoutes(e)
 

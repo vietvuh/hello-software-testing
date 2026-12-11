@@ -25,12 +25,12 @@ func TestRequestIDHeader(t *testing.T) {
 
 	t.Run("generated when absent", func(t *testing.T) {
 		rec := httptest.NewRecorder()
-		e.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/backend/v0/none", nil))
+		e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/backend/v0/none", nil))
 		assert.NotEmpty(t, rec.Header().Get(echo.HeaderXRequestID))
 	})
 
 	t.Run("passed through when present", func(t *testing.T) {
-		req := httptest.NewRequest(http.MethodGet, "/backend/v0/none", nil)
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/backend/v0/none", nil)
 		req.Header.Set(echo.HeaderXRequestID, "abc-123")
 		rec := httptest.NewRecorder()
 		e.ServeHTTP(rec, req)
@@ -52,7 +52,7 @@ func TestCORS(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			req := httptest.NewRequest(http.MethodGet, "/backend/v0/none", nil)
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/backend/v0/none", nil)
 			if tt.origin != "" {
 				req.Header.Set(echo.HeaderOrigin, tt.origin)
 			}
@@ -65,7 +65,7 @@ func TestCORS(t *testing.T) {
 
 func TestCORSPreflight(t *testing.T) {
 	e := newTestServer(t)
-	req := httptest.NewRequest(http.MethodOptions, "/backend/v0/none", nil)
+	req := httptest.NewRequestWithContext(t.Context(), http.MethodOptions, "/backend/v0/none", nil)
 	req.Header.Set(echo.HeaderOrigin, allowedOrigin)
 	req.Header.Set(echo.HeaderAccessControlRequestMethod, http.MethodGet)
 	rec := httptest.NewRecorder()
@@ -80,6 +80,61 @@ func TestRecoverFromPanic(t *testing.T) {
 	e.GET("/panic", func(*echo.Context) error { panic("boom") })
 
 	rec := httptest.NewRecorder()
-	e.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/panic", nil))
+	e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/panic", nil))
 	assert.Equal(t, http.StatusInternalServerError, rec.Code)
+}
+
+func TestHealthEndpoint(t *testing.T) {
+	e := newTestServer(t)
+
+	tests := []struct {
+		name string
+		auth string
+	}{
+		{"no authorization", ""},
+		{"with authorization", "Bearer anything"},
+	}
+	for _, tt := range tests {
+		t.Run("TC-HEALTH-02 GET /backend/v0/health through the router "+tt.name, func(t *testing.T) {
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/backend/v0/health", nil)
+			if tt.auth != "" {
+				req.Header.Set(echo.HeaderAuthorization, tt.auth)
+			}
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, req)
+
+			assert.Equal(t, http.StatusOK, rec.Code)
+			assert.Contains(t, rec.Header().Get(echo.HeaderContentType), "application/json")
+			assert.Equal(t, "{\"status\":\"UP\"}\n", rec.Body.String())
+			assert.NotEmpty(t, rec.Header().Get(echo.HeaderXRequestID))
+		})
+	}
+}
+
+func TestHealthNotFoundCases(t *testing.T) {
+	e := newTestServer(t)
+
+	tests := []struct {
+		method string
+		path   string
+	}{
+		{http.MethodPost, "/backend/v0/health"},
+		{http.MethodPut, "/backend/v0/health"},
+		{http.MethodPatch, "/backend/v0/health"},
+		{http.MethodDelete, "/backend/v0/health"},
+		{http.MethodGet, "/backend/v1/health"},
+		{http.MethodGet, "/backend/v0/health/"},
+		{http.MethodGet, "/backend/v0/healthz"},
+	}
+	for _, tt := range tests {
+		t.Run("TC-HEALTH-03 other methods and paths on health return 404 "+tt.method+" "+tt.path, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), tt.method, tt.path, nil))
+
+			assert.Equal(t, http.StatusNotFound, rec.Code)
+			assert.Contains(t, rec.Header().Get(echo.HeaderContentType), "application/json")
+			assert.Empty(t, rec.Header().Get("Allow"))
+			assert.JSONEq(t, `{"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`, rec.Body.String())
+		})
+	}
 }

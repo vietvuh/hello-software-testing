@@ -76,7 +76,8 @@ Placeholders only in `.env.example`; real values in an untracked `.env` or CI se
 
 ## CI pipeline
 
-`backend-pr` (pull requests to `main`, required check, always reports): tidy → format check →
-lint → test (race, coverage) → govulncheck → build → OpenAPI lint and Markdown-in-sync check.
+`backend-pr` (pull requests to `main`, required check, always reports): tidy → lint (includes the
+format check: gofumpt and goimports are enabled in `.golangci.yml`, so unformatted code is a
+lint finding) → test (race, coverage) → govulncheck → build → OpenAPI lint and Markdown-in-sync check.
 `backend-build` (push to `main`, `backend/**`): build and push the image with SHA and
 `latest` tags. Details: TK-8, TK-10.

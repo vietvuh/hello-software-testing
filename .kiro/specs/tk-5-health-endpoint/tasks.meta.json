@@ -1,0 +1,169 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `backend/internal/handler/health.go` and delete `doc.go`": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000100793
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000110025
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000142753
+      }
+    ],
+    "1.2 Register the route in `backend/internal/server/routes.go`": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000101265
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000146819
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000204521
+      }
+    ],
+    "1.3 Write the table-driven handler test in `backend/internal/handler/health_test.go`": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000101694
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000147360
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000205364
+      }
+    ],
+    "2.1 Add health tests to `backend/internal/server/server_test.go`": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000102145
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000209715
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000242139
+      }
+    ],
+    "3. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000102518
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000245823
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000272381
+      }
+    ],
+    "4.1 Produce the coverage report and verify the handler is fully covered": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000103121
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000275744
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000304259
+      }
+    ],
+    "5.1 Update design docs, story document and test cases": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000103595
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000308141
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000367244
+      }
+    ],
+    "6. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000103974
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000371220
+      },
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000407679
+      }
+    ],
+    "1. Implement and register the health handler": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000205732
+      }
+    ],
+    "2. Add full-router tests": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000242629
+      }
+    ],
+    "4. Check coverage": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000304892
+      }
+    ],
+    "5. Update documentation and traceability": [
+      {
+        "executionId": "3a7f425b-5e56-4eee-ad16-1ba430520f04",
+        "chatSessionId": "sess_5002b491-4a49-45f8-9c24-b93e9d3c88e0",
+        "timestamp": 1797000367717
+      }
+    ]
+  }
+}
