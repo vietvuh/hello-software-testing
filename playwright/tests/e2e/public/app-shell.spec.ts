@@ -1,12 +1,13 @@
-import { expect, test, validConfig } from '../../../src/fixtures/ui.fixture';
+import { expect, test, validConfig, welcomeMessage } from '../../../src/fixtures/ui.fixture';
 
-test.beforeEach(async ({ configStub }) => {
+test.beforeEach(async ({ configStub, helloStub }) => {
   await configStub.set({ status: 200, body: validConfig });
+  await helloStub.set({ status: 200, body: { message: welcomeMessage } });
 });
 
 test.describe('TC-SHELL-01 each known route shows its page inside the app layout', () => {
   const rows = [
-    { route: '/', heading: 'Welcome' },
+    { route: '/', heading: welcomeMessage },
     { route: '/#/login', heading: 'Login' },
     { route: '/#/profile', heading: 'Profile' },
   ];
@@ -82,7 +83,7 @@ test('TC-SHELL-05 back, forward and reload keep the right page @e2e', async ({
 
   await page.goBack();
   await expect(page).toHaveURL('/');
-  await expect(appShellPage.heading('Welcome')).toBeVisible();
+  await expect(appShellPage.heading(welcomeMessage)).toBeVisible();
 
   await page.goForward();
   await expect(page).toHaveURL(/\/#\/login$/);

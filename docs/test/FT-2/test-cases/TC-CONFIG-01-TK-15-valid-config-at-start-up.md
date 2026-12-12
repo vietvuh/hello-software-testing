@@ -17,8 +17,8 @@
 
 1. Start recording requests whose path is `/config.json`.
 2. Open `/`.
-3. Wait for the "Welcome" heading.
+3. Wait for the welcome message of the stubbed `/hello` as the page heading.
 
-**Expected result:** exactly one `GET /config.json` was made; the "Welcome" heading and the top bar **Login** are visible; "Configuration error" is not shown.
+**Expected result:** exactly one `GET /config.json` was made; the welcome message and the top bar **Login** are visible; "Configuration error" is not shown.
 
 Design: [test-design.md](../test-design.md).

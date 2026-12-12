@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | — (added when synced to the GitHub Project) |
 | Feature | [FT-4](../FT-4-landing-page-top-bar-and-welcome.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-11, REQ-APP-13, REQ-APP-14 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-17, TK-18, TK-52 (only for running against the real backend) |
 | Estimate | M |

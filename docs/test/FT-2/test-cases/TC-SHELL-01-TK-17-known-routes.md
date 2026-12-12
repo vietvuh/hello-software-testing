@@ -11,7 +11,7 @@
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json` is stubbed with the valid config of the [test design](../test-design.md#test-environment).
 
-**Test data:** rows: `/` → "Welcome"; `/#/login` → "Login"; `/#/profile` → "Profile".
+**Test data:** rows: `/` → the message of the stubbed `GET /backend/v0/hello`, "Welcome to Hello Testing"; `/#/login` → "Login"; `/#/profile` → "Profile".
 
 **Steps:**
 

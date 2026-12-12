@@ -81,18 +81,35 @@ imported from `react-router/dom`.
 
 | Hash URL     | Route      | Page         | Heading     |
 | ------------ | ---------- | ------------ | ----------- |
-| `/`          | `/`        | LandingPage  | `Welcome`   |
+| `/`          | `/`        | LandingPage  | the welcome message (see below) |
 | `/#/login`   | `/login`   | LoginPage    | `Login`     |
 | `/#/profile` | `/profile` | ProfilePage  | `Profile`   |
 | any other    | `*`        | NotFoundPage | `Not found` |
 
-The pages are placeholders with a heading only. They call no API (FT-4 adds `/hello`) and no
-identity provider (FT-8, FT-10). `AppLayout` renders the top bar (title, color scheme toggle,
+The landing page shows the message of `GET /backend/v0/hello` (FT-4). The other pages are
+placeholders with a heading only; no page calls the identity provider yet (FT-8, FT-10). `AppLayout` renders the top bar (title, color scheme toggle,
 **Login** link to `/#/login`) above a `main` landmark. The page sits in an `ErrorBoundary`
 keyed by the pathname, so the top bar stays visible on a render error and the next
 navigation recovers. A `Suspense` fallback shows `LoadingState` (`role="status"`, name
 "Loading content") while a lazy page loads. Tests build `createMemoryRouter(routes, …)` from
 the same `routes`.
+
+## Welcome message
+
+`features/welcome` holds the query and the component; `LandingPage` renders only the component.
+
+| State | Shown |
+| --- | --- |
+| Pending, retries included | `LoadingState` |
+| Success | The `message` as the `h1`, as plain text |
+| Error | A Material UI `Alert`: "The welcome message is not available right now. Please try again later." |
+
+- `useWelcomeMessage` sends no token. A `200` body without a non-blank string `message` is
+  rejected with `ERR_INVALID_RESPONSE`.
+- The default retry rules apply, so a network error, a `5xx` or an unusable body shows the
+  alert after about 3 seconds.
+- The alert never shows the status, the error code or the response text.
+- A request that never answers keeps the indicator: the client has no timeout.
 
 ## Data and auth flow
 

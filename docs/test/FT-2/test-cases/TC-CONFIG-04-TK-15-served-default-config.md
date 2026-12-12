@@ -18,6 +18,6 @@
 1. Open `/` and capture the response of `GET /config.json`.
 2. Read its body.
 
-**Expected result:** status `200`; the body is JSON with `backendUrl` (an `http` or `https` URL) and non-empty `idp.auth0.domain`, `clientId`, `audience`, `redirectUri` and `scope`; the "Welcome" heading is visible.
+**Expected result:** status `200`; the body is JSON with `backendUrl` (an `http` or `https` URL) and non-empty `idp.auth0.domain`, `clientId`, `audience`, `redirectUri` and `scope`; the welcome message of the stubbed `/hello` is visible.
 
 Design: [test-design.md](../test-design.md).

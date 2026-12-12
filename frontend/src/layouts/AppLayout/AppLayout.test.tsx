@@ -9,10 +9,10 @@ import { AppLayout } from './AppLayout';
 import { ConfigProvider } from '@/config/ConfigContext';
 import { AppThemeProvider } from '@/theme/AppThemeProvider';
 import { renderWithProviders } from '@/test/utils';
-import { validConfig } from '@/test/mocks/handlers';
+import { validConfig, welcomeMessage } from '@/test/mocks/handlers';
 
 const fullAppRows: [string, string][] = [
-  ['/', 'Welcome'],
+  ['/', welcomeMessage],
   ['/login', 'Login'],
   ['/profile', 'Profile'],
   ['/nope', 'Not found'],
@@ -44,7 +44,7 @@ describe('AppLayout', () => {
 
   it('navigates to /login when the Login button is clicked', async () => {
     renderWithProviders(<></>, { fullApp: true });
-    await screen.findByRole('heading', { level: 1, name: 'Welcome' });
+    await screen.findByRole('heading', { level: 1, name: welcomeMessage });
     await userEvent.click(screen.getByRole('link', { name: 'Login' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Login' })).toBeVisible();
   });

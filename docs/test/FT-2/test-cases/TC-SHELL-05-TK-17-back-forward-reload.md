@@ -21,6 +21,6 @@
 4. Go forward.
 5. Reload.
 
-**Expected result:** after step 3: URL `/`, "Welcome". After step 4: `/#/login`, "Login". After step 5: still `/#/login`, "Login".
+**Expected result:** after step 3: URL `/`, the welcome message of the stubbed `/hello`. After step 4: `/#/login`, "Login". After step 5: still `/#/login`, "Login".
 
 Design: [test-design.md](../test-design.md).

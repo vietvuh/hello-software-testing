@@ -14,7 +14,8 @@ the CORS specs. Built in TK-53: `HelloClient`, the `helloClient` fixture,
 `tests/api/public/hello.spec.ts` and the `startBackend` fixture. Built in TK-41 to TK-45: `ui.fixture.ts` with the
 `configStub` fixture, the `TopBar`, `AppShellPage` and `ConfigErrorPage` objects, the
 `expectConfigError` assertion, `test-data/config/valid.json`, `relativeLuminance`
-(`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Still missing: `token.store.ts`, the other Page Objects, the `setup` spec, the secured
+(`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Built in TK-55: the
+`helloStub` fixture, the `LandingPage` object and `tests/e2e/public/landing.spec.ts`. Still missing: `token.store.ts`, the other Page Objects, the `setup` spec, the secured
 tests and the secured fixtures. The code for those is the pattern
 to follow when they are built; adjust selectors to what the app and the Auth0 pages really
 render.
@@ -62,7 +63,6 @@ playwright/
 │   │   │   ├── base.client.ts
 │   │   │   ├── health.client.ts
 │   │   │   ├── hello.client.ts
-│   │   │   ├── hello.client.ts
 │   │   │   ├── greeting.client.ts
 │   │   │   ├── cors.client.ts      # preflight(path, origin)
 │   │   │   └── path.client.ts      # any method, the path is the test data
@@ -86,7 +86,7 @@ playwright/
 │   │       └── config-error.ts     # expectConfigError: the error screen, nothing of the app
 │   └── fixtures/
 │       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients, pathClient
-│       ├── ui.fixture.ts           # page objects, configStub, validConfig
+│       ├── ui.fixture.ts           # page objects, configStub, helloStub, validConfig
 │       └── second-backend.fixture.ts  # startBackend: a backend with its own settings
 │
 ├── tests/
@@ -466,31 +466,29 @@ skipped; with `CI` set the fixture fails, so CI cannot lose the cases silently.
 
 ### `src/fixtures/ui.fixture.ts`
 
-Built now: the `configStub`, `topBar`, `appShellPage` and `configErrorPage` fixtures, and the
-typed `validConfig`. `configStub` answers `GET /config.json` for one test:
+Built now: the `configStub`, `helloStub`, `topBar`, `appShellPage`, `configErrorPage` and
+`landingPage` fixtures, the typed `validConfig` and `welcomeMessage`. Both stubs are one route
+stub: `configStub` answers `GET /config.json`, and `helloStub` answers `/backend/v0/hello` on
+any host, with the CORS header for `APP_BASE_URL`. Each offers, for one test:
 
-| Call                    | Effect                                         |
-| ----------------------- | ---------------------------------------------- |
-| `set({ status, body })` | An object is sent as JSON, a string as it is   |
-| `hold()`, `release()`   | Keep requests unanswered, then answer them     |
-| `abort()`               | Fail requests like a lost connection           |
-| `requestCount`          | Requests seen since the fixture was first used |
+| Call                       | Effect                                       |
+| -------------------------- | -------------------------------------------- |
+| `set({ status, body })`    | An object is sent as JSON, a string as it is |
+| `hold()`, `release()`      | Keep requests unanswered, then answer them   |
+| `abort()`                  | Fail requests like a lost connection         |
+| `requests`, `requestCount` | Method, URL and headers of the requests seen |
 
-A test that does not request `configStub` gets the file the frontend really serves. Page
+A test that does not request a stub reaches the real file or backend. Page
 fixtures for later features are added the same way:
 
 ```ts
 import { test as base, expect } from '@playwright/test';
-import { LandingPage } from '../ui/pages/landing.page';
 import { LoginPage } from '../ui/pages/login.page';
 import { ProfilePage } from '../ui/pages/profile.page';
 
-type Pages = { landingPage: LandingPage; loginPage: LoginPage; profilePage: ProfilePage };
+type Pages = { loginPage: LoginPage; profilePage: ProfilePage };
 
 export const test = base.extend<Pages>({
-  landingPage: async ({ page }, use) => {
-    await use(new LandingPage(page));
-  },
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
@@ -505,7 +503,7 @@ export { expect };
 ## Writing tests
 
 Every test title starts with its test case ID and ends with its suite tag. The examples with
-a `TC-GREET` or `TC-LAND` ID use placeholders: those test cases are not written yet.
+a `TC-GREET` or `TC-PROF` ID use placeholders: those test cases are not written yet.
 
 ### Functional, public
 
@@ -587,10 +585,10 @@ test('TC-GREET-01 valid token returns a greeting @api', async ({ greetingClient 
 ### E2E, public
 
 ```ts
-// tests/e2e/public/landing.spec.ts
+// tests/e2e/public/profile.spec.ts
 import { test, expect } from '../../../src/fixtures/ui.fixture';
 
-test('TC-LAND-01 visitor opening the profile page is sent to login @e2e', async ({ page }) => {
+test('TC-PROF-01 visitor opening the profile page is sent to login @e2e', async ({ page }) => {
   await page.goto('/#/profile');
 
   await expect(page).toHaveURL(/\/#\/login$/);
@@ -603,7 +601,7 @@ test('TC-LAND-01 visitor opening the profile page is sent to login @e2e', async 
 // tests/e2e/secured/profile.spec.ts
 import { test, expect } from '../../../src/fixtures/ui.fixture';
 
-test('TC-LAND-02 signed-in user can open the profile page @e2e', async ({ page }) => {
+test('TC-PROF-02 signed-in user can open the profile page @e2e', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible(); // silent login done
 

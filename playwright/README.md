@@ -167,10 +167,11 @@ the frontend: no backend, no credentials, no `.env`. With it running on port 517
 npm run test:e2e:public
 ```
 
-### E2E tests for the app shell and theme
+### E2E tests for the landing page, app shell and theme
 
-`tests/e2e/public/app-shell.spec.ts` (TC-SHELL-01 to 05) and `theme.spec.ts` (TC-THEME-01)
-also need only the frontend and run with the same command. TC-THEME-02 is `Blocked`.
+`tests/e2e/public/landing.spec.ts` (TC-LAND-01 to 07), `app-shell.spec.ts` (TC-SHELL-01 to 05)
+and `theme.spec.ts` (TC-THEME-01) stub `GET /backend/v0/hello`, so they also need only the
+frontend and run with the same command. TC-THEME-02 is `Blocked`.
 
 ## Adding a test
 

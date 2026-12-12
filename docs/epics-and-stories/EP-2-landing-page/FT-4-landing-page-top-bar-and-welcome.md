@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#12](https://github.com/vietvuh/hello-software-testing/issues/12) |
 | Epic | EP-2 |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend |
 
@@ -50,8 +50,8 @@ A small feature, so it breaks down directly into tasks.
 
 | Task | Title | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-54](FT-4-tasks/TK-54-landing-page.md) | Landing page: welcome message with loading and error states | TK-17, TK-18, TK-52 | M | Draft | — |
-| [TK-55](FT-4-tasks/TK-55-e2e-landing-page.md) | E2E tests: landing page | TK-41, TK-54 | M | Draft | — |
+| [TK-54](FT-4-tasks/TK-54-landing-page.md) | Landing page: welcome message with loading and error states | TK-17, TK-18, TK-52 | M | Done | — |
+| [TK-55](FT-4-tasks/TK-55-e2e-landing-page.md) | E2E tests: landing page | TK-41, TK-54 | M | Done | — |
 
 ## Test focus
 

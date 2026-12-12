@@ -7,7 +7,8 @@ export async function expectConfigError(errorPage: ConfigErrorPage, topBar: TopB
   // Positive check first: the absence checks mean something only once the screen is up.
   await expect(errorPage.heading).toBeVisible();
   await expect(topBar.login()).toHaveCount(0);
-  for (const name of ['Welcome', 'Login', 'Profile']) {
+  // The landing heading is the backend's message (DEC-28), so match how it starts.
+  for (const name of [/^Welcome/, 'Login', 'Profile']) {
     await expect(errorPage.appHeading(name)).toHaveCount(0);
   }
 }

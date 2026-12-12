@@ -7,9 +7,9 @@
 | Related tasks | [TK-42](../../../epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-42-e2e-config-loading.md) (automation) |
 | Type | Positive |
 | Priority | Medium |
-| Automated test | Blocked: no page calls the backend until FT-4 ([open questions](../test-design.md#open-questions)) |
+| Automated test | `playwright/tests/e2e/public/config.spec.ts` (`@e2e`) |
 
-**Preconditions:** the frontend is running on `http://localhost:5173`; FT-4 is delivered.
+**Preconditions:** the frontend is running on `http://localhost:5173`.
 
 **Test data:** `backendUrl` `http://a.test:8000`, then `http://b.test:8000`; `GET /backend/v0/hello` stubbed on both hosts, with CORS header, answering `{"message": "from A"}` and `{"message": "from B"}`.
 

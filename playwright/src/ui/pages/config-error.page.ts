@@ -11,7 +11,7 @@ export class ConfigErrorPage {
 
   // Searches the whole page: the error screen has no `main` role, so a lookup inside `main`
   // would match nothing and an "is absent" check would always pass.
-  appHeading(name: string): Locator {
+  appHeading(name: string | RegExp): Locator {
     return this.page.getByRole('heading', { name, exact: true });
   }
 }

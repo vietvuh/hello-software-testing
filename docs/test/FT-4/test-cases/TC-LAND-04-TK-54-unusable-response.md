@@ -7,7 +7,7 @@
 | Related tasks | [TK-55](../../../epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) (automation) |
 | Type | Boundary |
 | Priority | Medium |
-| Automated test | Not yet (Playwright `@e2e`) |
+| Automated test | `playwright/tests/e2e/public/landing.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json` is stubbed with the valid config of the [test design](../test-design.md#test-environment); `GET /backend/v0/hello` is stubbed as below.
 
@@ -17,6 +17,6 @@
 
 1. Open `/` with the row.
 
-**Expected result:** an alert with exactly "The welcome message is not available right now. Please try again later."; no page heading and no loading indicator; the top bar and **Login** are visible.
+**Expected result:** an alert with exactly "The welcome message is not available right now. Please try again later."; no page heading and no loading indicator; the top bar and **Login** are visible. The call is retried first, so allow up to 10 s.
 
 Design: [test-design.md](../test-design.md).
