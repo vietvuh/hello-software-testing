@@ -36,6 +36,10 @@ testing story.
 - On first load the app downloads `http://<frontend:port>/config.json` and reads the
   backend URL and Auth0 settings from it (see `design.md`).
 
+Landing page states (DEC-28): the `message` is the page heading; a loading indicator is shown
+while waiting; if the call fails, an alert says "The welcome message is not available right now. Please try again later."
+The top bar stays in every state.
+
 ## Backend API
 
 Base URL: `http://<backend:port>/backend/v0`. Default port 8000. All bodies are JSON.
@@ -50,7 +54,8 @@ assert.
 { "message": "Welcome to <APP_NAME>" }
 ```
 
-`<APP_NAME>` comes from an environment variable on the backend.
+`<APP_NAME>` comes from an environment variable on the backend. When it is not set, or is
+blank, the name is `Hello Software Testing` (DEC-27).
 
 ### `GET /backend/v0/greeting` (private)
 

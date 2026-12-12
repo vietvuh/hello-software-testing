@@ -31,13 +31,26 @@ Add a section per feature as its test design appears in `docs/test/`.
 | [TC-THEME-01](../../../docs/test/FT-2/test-cases/TC-THEME-01-TK-16-follows-system-preference.md)     | The color scheme follows the system preference                      | Low      | `tests/e2e/public/theme.spec.ts`         | [TK-45](../../../docs/epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-45-e2e-theme.md)            | Automated |
 | [TC-THEME-02](../../../docs/test/FT-2/test-cases/TC-THEME-02-TK-16-toggle-switches-scheme.md)        | The toggle switches between light and dark                          | Low      | `tests/e2e/public/theme.spec.ts`         | [TK-45](../../../docs/epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-45-e2e-theme.md)            | Blocked   |
 
+### FT-4 Landing page with top bar and welcome message
+
+[Test design](../../../docs/test/FT-4/test-design.md).
+
+| Test case                                                                                     | Behaviour                                                 | Priority | Spec file                          | Task                                                                                            | Status  |
+| --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | -------- | ---------------------------------- | ----------------------------------------------------------------------------------------------- | ------- |
+| [TC-LAND-01](../../../docs/test/FT-4/test-cases/TC-LAND-01-TK-54-visitor-sees-welcome.md)     | A visitor sees the top bar and the welcome message        | High     | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-02](../../../docs/test/FT-4/test-cases/TC-LAND-02-TK-54-loading-state.md)            | A loading indicator is shown while the message is loading | High     | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-03](../../../docs/test/FT-4/test-cases/TC-LAND-03-TK-54-backend-error.md)            | A backend error shows a friendly message                  | High     | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-04](../../../docs/test/FT-4/test-cases/TC-LAND-04-TK-54-unusable-response.md)        | A 200 answer without a usable message is an error         | Medium   | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-05](../../../docs/test/FT-4/test-cases/TC-LAND-05-TK-54-reload-recovers.md)          | Reloading after a failure shows the message               | Medium   | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-06](../../../docs/test/FT-4/test-cases/TC-LAND-06-TK-54-calls-configured-backend.md) | The page calls the configured backend without credentials | Medium   | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+| [TC-LAND-07](../../../docs/test/FT-4/test-cases/TC-LAND-07-TK-54-markup-shown-as-text.md)     | Markup in the message is shown as text                    | Low      | `tests/e2e/public/landing.spec.ts` | [TK-55](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-tasks/TK-55-e2e-landing-page.md) | Not yet |
+
 ## Features that will need end-to-end cases
 
-| Feature                                                                                                         | Behaviour                                    | Suite           |
-| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------- |
-| [FT-4](../../../docs/epics-and-stories/EP-2-landing-page/FT-4-landing-page-top-bar-and-welcome.md)              | Visitor sees the top bar and welcome message | public          |
-| [FT-8](../../../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Login and logout through Auth0               | public, secured |
-| [FT-10](../../../docs/epics-and-stories/EP-5-profile-page/FT-10-profile-access-guard.md)                        | Visitor cannot open the profile page         | public          |
-| [FT-11](../../../docs/epics-and-stories/EP-5-profile-page/FT-11-profile-user-information.md)                    | Profile page shows the user's information    | secured         |
-| [FT-12](../../../docs/epics-and-stories/EP-2-landing-page/FT-12-signed-in-landing-page.md)                      | Signed-in landing page shows the greeting    | secured         |
-| [FT-13](../../../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-13-silent-login.md)            | Silent login after a reload                  | secured         |
+| Feature                                                                                                         | Behaviour                                 | Suite           |
+| --------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | --------------- |
+| [FT-8](../../../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Login and logout through Auth0            | public, secured |
+| [FT-10](../../../docs/epics-and-stories/EP-5-profile-page/FT-10-profile-access-guard.md)                        | Visitor cannot open the profile page      | public          |
+| [FT-11](../../../docs/epics-and-stories/EP-5-profile-page/FT-11-profile-user-information.md)                    | Profile page shows the user's information | secured         |
+| [FT-12](../../../docs/epics-and-stories/EP-2-landing-page/FT-12-signed-in-landing-page.md)                      | Signed-in landing page shows the greeting | secured         |
+| [FT-13](../../../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-13-silent-login.md)            | Silent login after a reload               | secured         |

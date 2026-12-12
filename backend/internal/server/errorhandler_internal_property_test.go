@@ -24,7 +24,7 @@ func TestPropertyInternalErrorDoesNotLeak(t *testing.T) {
 	prop := func(suffix string) bool {
 		text := marker + suffix // never empty
 
-		e := New([]string{allowedOrigin}, slog.New(slog.NewJSONHandler(io.Discard, nil)))
+		e := New(testHandlers(), []string{allowedOrigin}, slog.New(slog.NewJSONHandler(io.Discard, nil)))
 		e.GET("/backend/v0/test/prop-internal", func(*echo.Context) error {
 			return errors.New(text)
 		})

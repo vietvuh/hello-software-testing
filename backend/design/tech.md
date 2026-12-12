@@ -50,7 +50,7 @@ against go.dev and the Go module proxy.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `8000` | Listen port |
-| `APP_NAME` | to decide (OQ-06) | Name in the `/hello` message |
+| `APP_NAME` | `Hello Software Testing` (DEC-27) | Name in the `/hello` message |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Frontend origin(s), comma separated, each `scheme://host[:port]`; wildcards rejected (DEC-26) |
 | `AUTH0_DOMAIN` | — | Auth0 tenant; issuer and JWKS URL derive from it |
 | `AUTH0_AUDIENCE` | — | API identifier the access token must target |

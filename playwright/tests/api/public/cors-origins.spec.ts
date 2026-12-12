@@ -3,11 +3,16 @@ import { expect, test } from '../../../src/fixtures/second-backend.fixture';
 
 // TC-CORS-05: docs/test/FT-1/test-cases/TC-CORS-05-TK-31-several-origins.md
 // Runs against a second backend started with CORS_ALLOWED_ORIGINS="http://a.test, http://b.test".
-test('TC-CORS-05 every listed origin is allowed @api', async ({ playwright, secondBackendUrl }) => {
+test('TC-CORS-05 every listed origin is allowed @api', async ({
+  playwright,
+  backendBinary,
+  startBackend,
+}) => {
   // Allowed here: the skip depends on the machine (no Go) and the fixture fails instead in CI.
   // eslint-disable-next-line playwright/no-skipped-test
-  test.skip(secondBackendUrl === null, 'Go is not installed: cannot start the second backend');
-  const context = await playwright.request.newContext({ baseURL: secondBackendUrl ?? '' });
+  test.skip(backendBinary === null, 'Go is not installed: cannot start the second backend');
+  const baseURL = await startBackend({ CORS_ALLOWED_ORIGINS: 'http://a.test, http://b.test' });
+  const context = await playwright.request.newContext({ baseURL });
   const client = new CorsClient(context);
   const rows = [
     { origin: 'http://a.test', allowed: 'http://a.test' },

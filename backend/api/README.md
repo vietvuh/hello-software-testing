@@ -134,7 +134,7 @@ Example for 404:
 
 Return the welcome message.
 
-Public endpoint. Returns a welcome message containing the application name.
+Public endpoint. Returns a welcome message containing the application name (setting APP_NAME, default "Hello Software Testing").
 
 Authentication: None (public)
 

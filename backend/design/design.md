@@ -21,7 +21,7 @@ backend/
 │   │   ├── errorhandler.go    custom HTTPErrorHandler (404/405 mapping, ERR_INTERNAL fallback)
 │   │   ├── routes.go          all /backend/v0 routes in one place
 │   │   └── server_test.go     full-router tests: 200 / 401 / 404 cases
-│   ├── handler/               health.go + health_test.go (TK-5); hello.go, greeting.go follow
+│   ├── handler/               handlers.go, hello.go, health.go and tests; greeting.go follows
 │   ├── auth/
 │   │   ├── middleware.go      Bearer → validate → put User in context
 │   │   ├── validator.go       Validator interface + Auth0 JWT implementation
@@ -79,23 +79,23 @@ Target shape once all endpoints exist:
 func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.MiddlewareFunc) {
 	v0 := e.Group("/backend/v0")
 	v0.GET("/hello", h.Hello)
-	v0.GET("/health", h.Health)
+	v0.GET("/health", handler.Health)
 	v0.GET("/greeting", h.Greeting, requireJWT)
 }
 ```
 
-Current state (TK-5): only the health route is registered, with the plain function
-`handler.Health` and no middleware:
+Current state (TK-52): the public routes are registered, with no route middleware:
 
 ```go
-func registerRoutes(e *echo.Echo) {
+func registerRoutes(e *echo.Echo, h *handler.Handlers) {
 	v0 := e.Group("/backend/v0")
+	v0.GET("/hello", h.Hello)
 	v0.GET("/health", handler.Health)
 }
 ```
 
-The `Handlers` struct is introduced with the first handler that needs configuration
-(`/hello` needs `APP_NAME`).
+`handler.New(appName)` returns the `Handlers` struct for handlers that need a setting.
+`Health` needs none and stays a plain function.
 
 ## Handler pattern (health)
 

@@ -9,8 +9,9 @@ Built in TK-35: `BaseClient`, `HealthClient`, the `publicApi` and `healthClient`
 `tests/api/public/health.spec.ts`. Built in TK-37: `PathClient` (`path.client.ts`), the
 `pathClient` fixture, the shared assertion `expectNotFound` (`assertions/not-found.ts`) and
 `tests/api/public/not-found.spec.ts`. Built in TK-38 to TK-40: `PathClient.send`, `CorsClient`
-and the `corsClient` fixture, `expectNoCorsAllowHeaders`, the `secondBackendUrl` fixture and
-the CORS specs. Built in TK-41 to TK-45: `ui.fixture.ts` with the
+and the `corsClient` fixture, `expectNoCorsAllowHeaders`, the second-backend fixture and
+the CORS specs. Built in TK-53: `HelloClient`, the `helloClient` fixture,
+`tests/api/public/hello.spec.ts` and the `startBackend` fixture. Built in TK-41 to TK-45: `ui.fixture.ts` with the
 `configStub` fixture, the `TopBar`, `AppShellPage` and `ConfigErrorPage` objects, the
 `expectConfigError` assertion, `test-data/config/valid.json`, `relativeLuminance`
 (`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Still missing: `token.store.ts`, the other Page Objects, the `setup` spec, the secured
@@ -61,6 +62,7 @@ playwright/
 │   │   │   ├── base.client.ts
 │   │   │   ├── health.client.ts
 │   │   │   ├── hello.client.ts
+│   │   │   ├── hello.client.ts
 │   │   │   ├── greeting.client.ts
 │   │   │   ├── cors.client.ts      # preflight(path, origin)
 │   │   │   └── path.client.ts      # any method, the path is the test data
@@ -85,7 +87,7 @@ playwright/
 │   └── fixtures/
 │       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients, pathClient
 │       ├── ui.fixture.ts           # page objects, configStub, validConfig
-│       └── second-backend.fixture.ts  # secondBackendUrl: a backend with two origins
+│       └── second-backend.fixture.ts  # startBackend: a backend with its own settings
 │
 ├── tests/
 │   ├── setup/
@@ -443,14 +445,21 @@ Fixtures load lazily: a test that uses only `publicApi` never reads `tokens.json
 
 ### `src/fixtures/second-backend.fixture.ts`
 
-`TC-CORS-05` needs a backend with two allowed origins. The worker fixture `secondBackendUrl`
-builds `./cmd/backend`, starts it on a free port with
-`CORS_ALLOWED_ORIGINS="http://a.test, http://b.test"` in a temporary working directory (so
-`backend/.env` is not read), and stops it afterwards. The test still checks it only over HTTP.
+Some cases need a backend with other settings: two allowed origins (`TC-CORS-05`) or another
+`APP_NAME` (`TC-HELLO-02` to `04`).
+
+| Fixture                  | Scope  | Does                                                                            |
+| ------------------------ | ------ | ------------------------------------------------------------------------------- |
+| `backendBinary`          | worker | Builds `./cmd/backend` once into a temporary folder; `null` without Go          |
+| `startBackend(settings)` | test   | Starts the binary on a free port, returns its base URL, stops it after the test |
+
+`APP_NAME` and `CORS_ALLOWED_ORIGINS` are removed from the inherited environment before the
+settings are added, so "not set" is really not set. The working directory is the temporary
+folder, so `backend/.env` is not read. The tests still check the backend only over HTTP.
 
 It is a fixture and not Playwright's `webServer`: `webServer` starts for every run, E2E
-included, and a failure there stops all tests. Without Go the value is `null` and the test is
-skipped; with `CI` set the fixture fails, so CI cannot lose the case silently.
+included, and a failure there stops all tests. Without Go `backendBinary` is `null` and the tests are
+skipped; with `CI` set the fixture fails, so CI cannot lose the cases silently.
 
 `PathClient.send(method, path, options)` sends any method; `CorsClient.preflight` sends the
 `OPTIONS` request a browser sends before a cross-origin call.

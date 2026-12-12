@@ -17,15 +17,18 @@ import (
 const (
 	defaultPort = 8000
 	defaultCORS = "http://localhost:5173"
-	maxPort     = 65535
-	dotEnvFile  = ".env"
+	// defaultAppName is used when APP_NAME is unset, empty or blank (DEC-27).
+	defaultAppName = "Hello Software Testing"
+	maxPort        = 65535
+	dotEnvFile     = ".env"
 )
 
 // Config holds the backend settings.
 type Config struct {
 	// Port is the TCP port the server listens on.
 	Port int
-	// AppName is the name used in the /hello welcome message.
+	// AppName is the name used in the /hello welcome message. It is never empty: an unset,
+	// empty or blank APP_NAME gives "Hello Software Testing".
 	AppName string
 	// CORSAllowedOrigins lists the origins allowed to call the API.
 	CORSAllowedOrigins []string
@@ -80,9 +83,14 @@ func FromEnv(lookup LookupFunc) (Config, error) {
 		return Config{}, err
 	}
 
+	appName := get(lookup, "APP_NAME")
+	if appName == "" {
+		appName = defaultAppName
+	}
+
 	return Config{
 		Port:               port,
-		AppName:            get(lookup, "APP_NAME"),
+		AppName:            appName,
 		CORSAllowedOrigins: origins,
 		Auth0Domain:        get(lookup, "AUTH0_DOMAIN"),
 		Auth0Audience:      get(lookup, "AUTH0_AUDIENCE"),
