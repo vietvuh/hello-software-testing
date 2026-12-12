@@ -9,7 +9,7 @@ inclusion: always
 | Area | Choice | Notes |
 | --- | --- | --- |
 | Backend | Go 1.27.5, Echo v5 (v5.4.7) | Module in `backend/`; exact versions in `backend/go.mod` and `backend/design/tech.md` |
-| Frontend | React 19, TypeScript, Material UI (MUI) v7+ with M3 theme, Node 26 LTS | App in `frontend/`, served as static files |
+| Frontend | React 19 (19.3.1), TypeScript 6.0.3, Material UI (MUI) 9.6.0 with M3 theme, Node 26 LTS (26.15.0), pnpm 12.29.0 | App in `frontend/`, served as static files; exact versions in `frontend/design/tech.md` ("Pinned versions") |
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
 | Containers | Docker, multi-stage builds | One `Dockerfile` in `backend/`, one in `frontend/` |
@@ -53,7 +53,7 @@ overridable at deploy time (e.g. a Compose volume mount). Public values only; sh
 cd backend && make ci && go run ./cmd/backend
 
 # Frontend
-cd frontend && npm ci && npm test && npm run lint && npm start
+cd frontend && pnpm install --frozen-lockfile && pnpm test:ci && pnpm lint && pnpm dev
 
 # Whole app
 docker compose up --build
@@ -71,7 +71,7 @@ cd .. && k6 run test/grafana-k6/hello-load.js                           # perfor
 | --- | --- | --- | --- |
 | `backend-pr.yml` | `pull_request` to `main`, paths `backend/**` | `go test ./...`, `golangci-lint` | Required check: merge blocked on failure |
 | `backend-build.yml` | `push` to `main`, paths `backend/**` | Build `backend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing/be:<sha>` and `:latest` | — |
-| `frontend-pr.yml` | `pull_request` to `main`, paths `frontend/**` | `npm test`, `npm run lint` | Required check: merge blocked on failure |
+| `frontend-pr.yml` | `pull_request` to `main`, paths `frontend/**` | `pnpm test:ci`, `pnpm lint` | Required check: merge blocked on failure |
 | `frontend-build.yml` | `push` to `main`, paths `frontend/**` | Build `frontend/Dockerfile`, push `ghcr.io/vietvuh/hello-software-testing/fe:<sha>` and `:latest` | — |
 
 - Image pushes use `GITHUB_TOKEN` with `packages: write`.

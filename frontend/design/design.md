@@ -7,7 +7,9 @@ frontend/
 ├── README.md                    introduction, links, local build and run guide
 ├── design/                      product.md, tech.md, design.md (this folder)
 ├── .husky/pre-commit            runs lint-staged
-├── .editorconfig  .nvmrc  .npmrc  .prettierrc.json  .prettierignore  .dockerignore
+├── .editorconfig  .nvmrc  .prettierrc.json  .prettierignore  .dockerignore
+├── .npmrc                       engine-strict, save-exact (npm and older pnpm; pnpm 12 ignores them)
+├── pnpm-workspace.yaml          engineStrict: true, saveExact: true (the settings pnpm 12 reads)
 ├── Dockerfile                   node build → nginx-unprivileged runtime on :5173
 ├── docker/
 │   ├── nginx.conf               listen 5173, SPA fallback, gzip, cache headers, no-store for config.json

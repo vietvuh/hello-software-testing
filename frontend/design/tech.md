@@ -29,6 +29,67 @@ Source of truth for the frontend's technology choices. Decisions are in
 | CI | GitHub Actions: `frontend-pr`, `frontend-build` | REQ-DEL-08, 09 |
 | Registry | `ghcr.io/vietvuh/hello-software-testing/fe` | REQ-DEL-02 |
 
+## Pinned versions
+
+Looked up with `npm view <pkg> version` (Node from the
+[nodejs.org release index](https://nodejs.org/dist/index.json)) on 2026-12-12. Each
+installing task adds the package with `pnpm add --save-exact` and uses the version below.
+When a version here changes, update `.kiro/steering/tech.md` in the same change.
+
+| Tool | Package | Exact version | Installed by |
+| --- | --- | --- | --- |
+| Node.js 26 LTS (Lithium) | `.nvmrc` = `26`, `engines.node` = `>=26` | 26.15.0 | TK-12 |
+| pnpm | `packageManager` (Corepack) | 12.29.0 | TK-12 |
+| React | `react` | 19.3.1 | TK-12 |
+| React DOM | `react-dom` | 19.3.1 | TK-12 |
+| TypeScript | `typescript` | 6.0.3 (see note 1) | TK-12 |
+| Types for React | `@types/react` | 19.3.3 | TK-12 |
+| Types for React DOM | `@types/react-dom` | 19.3.0 | TK-12 |
+| Types for Node | `@types/node` | 26.6.12 | TK-12 |
+| Vite | `vite` | 8.4.2 | TK-12 |
+| Vite React plugin | `@vitejs/plugin-react` | 6.3.1 | TK-12 |
+| ESLint | `eslint` | 9.39.5 (see note 2) | TK-13 |
+| typescript-eslint | `typescript-eslint` | 8.75.0 | TK-13 |
+| ESLint plugin react-hooks | `eslint-plugin-react-hooks` | 7.1.1 | TK-13 |
+| ESLint plugin react-refresh | `eslint-plugin-react-refresh` | 0.5.8 | TK-13 |
+| ESLint plugin jsx-a11y | `eslint-plugin-jsx-a11y` | 6.10.2 | TK-13 |
+| ESLint plugin import | `eslint-plugin-import` | 2.32.0 | TK-13 |
+| ESLint config prettier | `eslint-config-prettier` | 10.2.0 | TK-13 |
+| Prettier | `prettier` | 3.10.2 | TK-13 |
+| Husky | `husky` | 9.1.7 | TK-13 |
+| lint-staged | `lint-staged` | 17.7.0 | TK-13 |
+| Vitest | `vitest` | 5.1.2 | TK-14 |
+| Coverage | `@vitest/coverage-v8` | 5.1.2 | TK-14 |
+| React Testing Library | `@testing-library/react` | 16.3.3 | TK-14 |
+| user-event | `@testing-library/user-event` | 14.6.15 | TK-14 |
+| jest-dom matchers | `@testing-library/jest-dom` | 8.0.0 | TK-14 |
+| jsdom | `jsdom` | 31.2.0 | TK-14 |
+| MSW | `msw` | 3.0.10 | TK-14 |
+| Zod | `zod` | 4.6.7 | TK-15 |
+| MUI | `@mui/material` | 9.6.0 | TK-16 |
+| MUI icons | `@mui/icons-material` | 9.6.0 | TK-16 |
+| Emotion | `@emotion/react` | 11.14.0 | TK-16 |
+| Emotion | `@emotion/styled` | 11.14.1 | TK-16 |
+| React Router (hash routes) | `react-router` | 8.5.4 (see note 3) | TK-17 |
+| Auth0 SDK | `@auth0/auth0-react` | 2.31.0 | TK-17 |
+| TanStack Query | `@tanstack/react-query` | 5.108.7 | TK-18 |
+
+Tools without an npm package: Git hooks, format rules and `.editorconfig` use the packages
+above. Dependabot, `pnpm audit` (part of pnpm) and the GitHub Actions workflows have no
+separate version. The Docker image tags (`node:26-alpine`,
+`nginxinc/nginx-unprivileged:stable-alpine`) are set in TK-19.
+
+Notes:
+
+1. `typescript` 7.0.2 is the latest release, but `typescript-eslint` 8.75.0 supports only
+   TypeScript `>=4.8.4 <6.1.0`, so the pin is the latest 6.x. Move to 7 when
+   typescript-eslint supports it.
+2. `eslint` 10.17.0 is the latest release, but `eslint-plugin-import` 2.32.0 and
+   `eslint-plugin-jsx-a11y` 6.10.2 declare peer support only up to ESLint 9. The pin is the
+   latest 9.x (9.39.5), matching "ESLint 9" in the Stack table.
+3. React Router 8 ships `createHashRouter` in the `react-router` package; `react-router-dom`
+   is not used.
+
 ## Runtime configuration (`/config.json`)
 
 ```json
@@ -62,6 +123,11 @@ ConfigMap mounts, an environment-specific file over
 | `pnpm typecheck` | `tsc -b --noEmit` |
 | `pnpm format` / `pnpm format:check` | Prettier |
 | `pnpm test` / `pnpm test:ci` | Vitest watch / single run with coverage |
+
+Verified in TK-12: `tsc -b --noEmit` works unchanged with TypeScript 6.0.3 (the projects use
+`noEmit`, not `composite`), so the `typecheck` command above is final. pnpm 12 ignores
+`engine-strict` and `save-exact` in `.npmrc`, so `frontend/pnpm-workspace.yaml` sets
+`engineStrict: true` and `saveExact: true`; without it `pnpm install` on Node 22 only warns.
 
 ## CI pipeline
 

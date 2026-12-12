@@ -1,0 +1,230 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Look up exact versions and write the pinned version table": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070054893
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070064736
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070169111
+      }
+    ],
+    "1.2 Align `.kiro/steering/tech.md` with the version table": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070055203
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070172534
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070206251
+      }
+    ],
+    "2.1 Create the project configuration files": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070055448
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070172918
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070205404
+      }
+    ],
+    "2.2 Add the TypeScript and Vite configuration": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070055740
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070210177
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070245850
+      }
+    ],
+    "2.3 Add the app entry files and folder skeleton": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070055965
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070210668
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070246733
+      }
+    ],
+    "2.4 Install dependencies with exact versions and commit the lockfile": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070056299
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070250089
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070694069
+      }
+    ],
+    "2.5 Verify install, type check, build, dev server and stubs": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070056556
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070698345
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070976289
+      }
+    ],
+    "3. Checkpoint: scaffold works": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070056887
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070980050
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070983426
+      }
+    ],
+    "4.1 Walk the \"Build and run locally\" guide and update `frontend/README.md`": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070057128
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070987063
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071082991
+      }
+    ],
+    "4.2 Add a script check for pins and document consistency": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070057433
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070987594
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071083687
+      }
+    ],
+    "4.3 Update backlog status": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070057728
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071087210
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071130728
+      }
+    ],
+    "5. Final checkpoint": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070057986
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071135192
+      },
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071195081
+      }
+    ],
+    "1. TK-11: Confirm and pin the frontend tech stack": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070206571
+      }
+    ],
+    "2. TK-12: Scaffold the Vite + React + TypeScript app": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797070976652
+      }
+    ],
+    "4. TK-11: Verify and correct the README guide": [
+      {
+        "executionId": "7ec561c7-ceaf-44c9-a465-38ca64818176",
+        "chatSessionId": "sess_35c39c5a-d328-485b-9ca7-59c621f9e1f8",
+        "timestamp": 1797071131216
+      }
+    ]
+  }
+}

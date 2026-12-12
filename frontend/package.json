@@ -1,0 +1,34 @@
+{
+  "name": "hello-software-testing-frontend",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "check:pins": "node scripts/check-pins.mjs",
+    "lint": "node -e \"console.error('ESLint is added by TK-13'); process.exit(1)\"",
+    "lint:fix": "node -e \"console.error('ESLint is added by TK-13'); process.exit(1)\"",
+    "format": "node -e \"console.error('Prettier is added by TK-13'); process.exit(1)\"",
+    "format:check": "node -e \"console.error('Prettier is added by TK-13'); process.exit(1)\"",
+    "test": "node -e \"console.error('Vitest is added by TK-14'); process.exit(1)\"",
+    "test:ci": "node -e \"console.error('Vitest is added by TK-14'); process.exit(1)\""
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  }
+}

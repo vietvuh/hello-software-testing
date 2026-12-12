@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
 | Epic | EP-1 |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-11, 12; REQ-DEL-01 to 04, 08, 09; REQ-NFR-02, 04; REQ-CON-02 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, CI |
 | Design reference | [frontend/design/](../../../frontend/design/) (maintained); original input [frontend-techstack-and-layout.md](../../references/frontend-techstack-and-layout.md) |
@@ -106,8 +106,8 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 
 | ID | Task | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-11](FT-2-tasks/TK-11-frontend-tech-stack.md) | Confirm and pin the frontend tech stack; verify the README guide | — | S | Draft | [#32](https://github.com/vietvuh/hello-software-testing/issues/32) |
-| [TK-12](FT-2-tasks/TK-12-scaffold-vite-react.md) | Scaffold the Vite + React + TypeScript app | TK-11 | M | Draft | [#33](https://github.com/vietvuh/hello-software-testing/issues/33) |
+| [TK-11](FT-2-tasks/TK-11-frontend-tech-stack.md) | Confirm and pin the frontend tech stack; verify the README guide | — | S | Done | [#32](https://github.com/vietvuh/hello-software-testing/issues/32) |
+| [TK-12](FT-2-tasks/TK-12-scaffold-vite-react.md) | Scaffold the Vite + React + TypeScript app | TK-11 | M | Done | [#33](https://github.com/vietvuh/hello-software-testing/issues/33) |
 | [TK-13](FT-2-tasks/TK-13-format-lint-hooks.md) | Formatting, lint and Git hooks | TK-12 | M | Draft | [#34](https://github.com/vietvuh/hello-software-testing/issues/34) |
 | [TK-14](FT-2-tasks/TK-14-unit-test-setup.md) | Unit and component test setup | TK-12 | M | Draft | [#35](https://github.com/vietvuh/hello-software-testing/issues/35) |
 | [TK-15](FT-2-tasks/TK-15-runtime-config.md) | Load runtime configuration from /config.json | TK-12, TK-14 | M | Draft | [#36](https://github.com/vietvuh/hello-software-testing/issues/36) |

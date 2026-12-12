@@ -1,0 +1,12 @@
+{
+  "backendUrl": "http://localhost:8000",
+  "idp": {
+    "auth0": {
+      "domain": "your-tenant.us.auth0.com",
+      "clientId": "your-spa-client-id",
+      "audience": "https://hello-software-testing-api",
+      "redirectUri": "http://localhost:5173/",
+      "scope": "openid profile email offline_access"
+    }
+  }
+}

@@ -71,7 +71,7 @@ issue in this repo and an item in the
 | ID | Feature | Epic | Status | Issue |
 | --- | --- | --- | --- | --- |
 | [FT-1](EP-1-initialize-project-structure/FT-1-backend-application-layout.md) | Backend application layout | EP-1 | In progress | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
-| [FT-2](EP-1-initialize-project-structure/FT-2-frontend-application-layout.md) | Frontend application layout | EP-1 | Draft | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
+| [FT-2](EP-1-initialize-project-structure/FT-2-frontend-application-layout.md) | Frontend application layout | EP-1 | In progress | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
 | [FT-3](EP-1-initialize-project-structure/FT-3-auth0-application-setup.md) | Auth0 application setup | EP-1 | In progress | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
 | [FT-4](EP-2-landing-page/FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | EP-2 | Draft | [#12](https://github.com/vietvuh/hello-software-testing/issues/12) |
 | [FT-5](EP-2-landing-page/FT-5-backend-welcome-api.md) | Backend Welcome API | EP-2 | Draft | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
