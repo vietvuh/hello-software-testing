@@ -8,8 +8,11 @@ The project is scaffolded (TK-33): configuration, `src/config/env.ts`,
 Built in TK-35: `BaseClient`, `HealthClient`, the `publicApi` and `healthClient` fixtures and
 `tests/api/public/health.spec.ts`. Built in TK-37: `PathClient` (`path.client.ts`), the
 `pathClient` fixture, the shared assertion `expectNotFound` (`assertions/not-found.ts`) and
-`tests/api/public/not-found.spec.ts`. Still missing: `token.store.ts`, the Page Objects, the
-`setup` spec, the secured tests and the secured fixtures. The code for those is the pattern
+`tests/api/public/not-found.spec.ts`. Built in TK-41 to TK-45: `ui.fixture.ts` with the
+`configStub` fixture, the `TopBar`, `AppShellPage` and `ConfigErrorPage` objects, the
+`expectConfigError` assertion, `test-data/config/valid.json`, `relativeLuminance`
+(`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Still missing: `token.store.ts`, the other Page Objects, the `setup` spec, the secured
+tests and the secured fixtures. The code for those is the pattern
 to follow when they are built; adjust selectors to what the app and the Auth0 pages really
 render.
 
@@ -63,16 +66,21 @@ playwright/
 │   │   ├── schemas/                # response contracts (zod), optional
 │   │   └── builders/               # request and test data builders, when a request has a body
 │   ├── ui/
+│   │   ├── color.ts                # relativeLuminance: is a background light or dark
 │   │   ├── pages/                  # Page Objects
+│   │   │   ├── app-shell.page.ts   # headings of the app layout
+│   │   │   ├── config-error.page.ts
 │   │   │   ├── auth0-login.page.ts # Auth0 Universal Login
 │   │   │   ├── landing.page.ts
 │   │   │   ├── login.page.ts       # the app's /#/login
 │   │   │   └── profile.page.ts
-│   │   └── components/             # reusable widgets
-│   │       └── top-bar.ts
+│   │   ├── components/             # reusable widgets
+│   │   │   └── top-bar.ts
+│   │   └── assertions/             # checks shared by specs
+│   │       └── config-error.ts     # expectConfigError: the error screen, nothing of the app
 │   └── fixtures/
 │       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients, pathClient
-│       └── ui.fixture.ts           # page objects
+│       └── ui.fixture.ts           # page objects, configStub, validConfig
 │
 ├── tests/
 │   ├── setup/
@@ -85,11 +93,16 @@ playwright/
 │   │       └── greeting.spec.ts
 │   └── e2e/                        # END-TO-END tests (tag @e2e)
 │       ├── public/                 # anonymous visitor
+│       │   ├── app-shell.spec.ts
+│       │   ├── config.spec.ts
+│       │   ├── config-errors.spec.ts
+│       │   ├── theme.spec.ts
 │       │   └── landing.spec.ts
 │       └── secured/                # signed-in user
 │           └── profile.spec.ts
 │
 ├── test-data/                      # static JSON payloads and files
+│   └── config/valid.json           # the valid config.json of the FT-2 test design
 └── .auth/                          # generated at runtime, never committed
     ├── user.json                   # browser storageState
     └── tokens.json                 # access_token, expires_at
@@ -422,6 +435,19 @@ export { expect };
 Fixtures load lazily: a test that uses only `publicApi` never reads `tokens.json`.
 
 ### `src/fixtures/ui.fixture.ts`
+
+Built now: the `configStub`, `topBar`, `appShellPage` and `configErrorPage` fixtures, and the
+typed `validConfig`. `configStub` answers `GET /config.json` for one test:
+
+| Call                    | Effect                                         |
+| ----------------------- | ---------------------------------------------- |
+| `set({ status, body })` | An object is sent as JSON, a string as it is   |
+| `hold()`, `release()`   | Keep requests unanswered, then answer them     |
+| `abort()`               | Fail requests like a lost connection           |
+| `requestCount`          | Requests seen since the fixture was first used |
+
+A test that does not request `configStub` gets the file the frontend really serves. Page
+fixtures for later features are added the same way:
 
 ```ts
 import { test as base, expect } from '@playwright/test';

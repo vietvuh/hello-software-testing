@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | — (added when synced to the GitHub Project) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-TST-04 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-33, TK-17 |
 | Estimate | S |

@@ -7,7 +7,7 @@
 | Related tasks | [TK-45](../../../epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-45-e2e-theme.md) (automation) |
 | Type | Positive |
 | Priority | Low |
-| Automated test | Not yet (Playwright `@e2e`) |
+| Automated test | `playwright/tests/e2e/public/theme.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json` is stubbed with the valid config of the [test design](../test-design.md#test-environment).
 

@@ -88,6 +88,8 @@ AUTH0_TEST_PASSWORD=
 | `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
 | `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
 
+The FT-2 `config.json` specs in `e2e-public` need only the frontend.
+
 ```ts
 import 'dotenv/config';
 import { defineConfig, devices } from '@playwright/test';
@@ -227,11 +229,14 @@ export default tseslint.config(
   { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
   // `files` comes after the spread, so the config's own `files` cannot override this scope.
   { ...playwright.configs['flat/recommended'], files: ['tests/**/*.ts'] },
-  // expectNotFound wraps the expect calls, so expect-expect must count it as an assertion.
+  // These wrap the expect calls, so expect-expect must count them as assertions.
   {
     files: ['tests/**/*.ts'],
     rules: {
-      'playwright/expect-expect': ['warn', { assertFunctionNames: ['expectNotFound'] }],
+      'playwright/expect-expect': [
+        'warn',
+        { assertFunctionNames: ['expectNotFound', 'expectConfigError'] },
+      ],
     },
   },
   prettier, // last: turns off rules that conflict with Prettier
@@ -240,7 +245,7 @@ export default tseslint.config(
 
 A shared assertion function that wraps `expect` is invisible to `playwright/expect-expect`,
 so a spec that only calls it would be reported as having no assertion. Add each such
-function to `assertFunctionNames` (now `expectNotFound`) instead of turning the rule off.
+function to `assertFunctionNames` (now `expectNotFound`, `expectConfigError`) instead of turning the rule off.
 
 `.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
 `.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment

@@ -7,7 +7,7 @@
 | Related tasks | [TK-44](../../../epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-44-e2e-app-shell-routes.md) (automation) |
 | Type | State transition |
 | Priority | Medium |
-| Automated test | Not yet (Playwright `@e2e`) |
+| Automated test | `playwright/tests/e2e/public/app-shell.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json` is stubbed with the valid config of the [test design](../test-design.md#test-environment).
 

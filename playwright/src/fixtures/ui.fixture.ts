@@ -5,10 +5,24 @@ import { TopBar } from '../ui/components/top-bar';
 import { AppShellPage } from '../ui/pages/app-shell.page';
 import { ConfigErrorPage } from '../ui/pages/config-error.page';
 
+/** The shape of `/config.json`. Declared here, not imported from `frontend/`: black-box tests. */
+export interface FrontendConfig {
+  backendUrl: string;
+  idp: {
+    auth0: {
+      domain: string;
+      clientId: string;
+      audience: string;
+      redirectUri: string;
+      scope: string;
+    };
+  };
+}
+
 // Read with fs so tsconfig needs no `resolveJsonModule`.
-export const validConfig: unknown = JSON.parse(
+export const validConfig = JSON.parse(
   readFileSync(path.join(import.meta.dirname, '../../test-data/config/valid.json'), 'utf-8'),
-);
+) as FrontendConfig;
 
 export interface StubAnswer {
   status: number;

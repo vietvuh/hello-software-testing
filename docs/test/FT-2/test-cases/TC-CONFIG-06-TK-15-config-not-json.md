@@ -7,7 +7,7 @@
 | Related tasks | [TK-43](../../../epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-43-e2e-config-errors.md) (automation) |
 | Type | Negative |
 | Priority | High |
-| Automated test | Not yet (Playwright `@e2e`) |
+| Automated test | `playwright/tests/e2e/public/config-errors.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`.
 

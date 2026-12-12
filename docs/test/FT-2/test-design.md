@@ -176,6 +176,7 @@ The scheme is judged by the computed background color of the page: relative lumi
 | --- | --- |
 | How can E2E prove the app **uses** `backendUrl` and the Auth0 settings? No page in FT-2 calls the backend or Auth0. | TC-CONFIG-10 is `Blocked` until FT-4 calls `/hello`. The Auth0 settings are checked by FT-8. |
 | What is the toggle's accessible name (TK-16)? | TC-THEME-02 is `Blocked`. |
+| Defect found in TK-45: the toggle changes its label but no color, so TK-16 "the toggle switches between light and dark" is not met. When is it fixed? | TC-THEME-02 would fail until then. |
 | What does the error screen say besides "Configuration error"? | Cases assert that text only, not the explanation. |
 | Which config fields besides `backendUrl` and `idp.auth0.clientId` are required? Is an empty `clientId` invalid? | Only the TK-15 examples and an empty `backendUrl` are tested. |
 | What is the app title in the top bar? | TC-SHELL-03 does not assert its wording. |

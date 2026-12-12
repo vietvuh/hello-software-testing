@@ -7,7 +7,7 @@
 | Related tasks | [TK-42](../../../epics-and-stories/EP-1-initialize-project-structure/FT-2-tasks/TK-42-e2e-config-loading.md) (automation) |
 | Type | Positive |
 | Priority | High |
-| Automated test | Not yet (Playwright `@e2e`) |
+| Automated test | `playwright/tests/e2e/public/config.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json` is stubbed with the valid config of the [test design](../test-design.md#test-environment).
 
