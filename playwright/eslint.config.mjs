@@ -31,7 +31,9 @@ export default tseslint.config(
     rules: {
       'playwright/expect-expect': [
         'warn',
-        { assertFunctionNames: ['expectNotFound', 'expectConfigError'] },
+        {
+          assertFunctionNames: ['expectNotFound', 'expectConfigError', 'expectNoCorsAllowHeaders'],
+        },
       ],
     },
   },

@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#62](https://github.com/vietvuh/hello-software-testing/issues/62) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-24, REQ-TST-03 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-35, TK-31 |
 | Estimate | M |

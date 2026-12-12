@@ -6,7 +6,7 @@
 | Task / AC | [TK-31](../../../epics-and-stories/EP-1-initialize-project-structure/FT-1-tasks/TK-31-cors-configuration.md), "Error responses are readable by the frontend" |
 | Type | Positive |
 | Priority | High |
-| Automated test | Not yet (Playwright `@api`) |
+| Automated test | `playwright/tests/api/public/cors.spec.ts` (`@api`) |
 
 - **Preconditions:** the backend is running with `CORS_ALLOWED_ORIGINS=http://localhost:5173`; base URL `http://localhost:8000`.
 - **Test data:** `GET /backend/v0/health`, `GET /backend/v0/nope` and `POST /backend/v0/health`, each with

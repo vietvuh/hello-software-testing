@@ -4,7 +4,7 @@ Functional (API) tests for the backend and end-to-end (UI) tests for the whole a
 with [Playwright](https://playwright.dev) and TypeScript.
 
 > **Status:** scaffold with lint and format (TK-33, TK-34), the public API tests for health
-> (TK-35, TK-36) and not-found paths (TK-37), and the public FT-2 E2E tests (TK-41 to TK-45).
+> (TK-35, TK-36), not-found paths and methods (TK-37, TK-38) and CORS (TK-39, TK-40), and the public FT-2 E2E tests (TK-41 to TK-45).
 > Still to come: the setup spec, the secured tests and the other E2E tests. Commands that need
 > those will not work until then.
 
@@ -51,6 +51,12 @@ npm run typecheck
 Without spec files, plain `npx playwright test --list` exits 1 with "No tests found". The
 `--pass-with-no-tests` flag makes the empty suite exit 0. A broken configuration still fails
 with its own error message.
+
+`TC-CORS-05` (`tests/api/public/cors-origins.spec.ts`) builds and starts a second backend, so
+it needs Go (the version in `backend/go.mod`, or a newer Go that may download it). Without Go
+the test is skipped; when `CI` is set it fails instead.
+
+The other CORS tests expect the backend's default `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
 
 A `.env` file is optional. Public tests use the defaults (frontend `http://localhost:5173`,
 backend `http://localhost:8000`). To change them or to run the secured tests:

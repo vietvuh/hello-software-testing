@@ -107,9 +107,9 @@ has its own description and acceptance criteria.
 | [TK-31](FT-1-tasks/TK-31-cors-configuration.md) | CORS with allowed origins from the environment and `.env` | TK-3, TK-4 | S | Done | [#54](https://github.com/vietvuh/hello-software-testing/issues/54) |
 | [TK-36](FT-1-tasks/TK-36-api-tests-health.md) | Functional tests for the health check | TK-35, TK-5 | S | Done | [#59](https://github.com/vietvuh/hello-software-testing/issues/59) |
 | [TK-37](FT-1-tasks/TK-37-api-tests-not-found-paths.md) | Functional tests for not-found paths | TK-35, TK-4 | M | Done | [#60](https://github.com/vietvuh/hello-software-testing/issues/60) |
-| [TK-38](FT-1-tasks/TK-38-api-tests-not-found-methods.md) | Functional tests for unsupported methods and OPTIONS | TK-37 | S | Draft | [#61](https://github.com/vietvuh/hello-software-testing/issues/61) |
-| [TK-39](FT-1-tasks/TK-39-api-tests-cors.md) | Functional tests for CORS | TK-35, TK-31 | M | Draft | [#62](https://github.com/vietvuh/hello-software-testing/issues/62) |
-| [TK-40](FT-1-tasks/TK-40-api-tests-cors-several-origins.md) | Functional test for several allowed origins | TK-39 | M | Draft | [#63](https://github.com/vietvuh/hello-software-testing/issues/63) |
+| [TK-38](FT-1-tasks/TK-38-api-tests-not-found-methods.md) | Functional tests for unsupported methods and OPTIONS | TK-37 | S | Done | [#61](https://github.com/vietvuh/hello-software-testing/issues/61) |
+| [TK-39](FT-1-tasks/TK-39-api-tests-cors.md) | Functional tests for CORS | TK-35, TK-31 | M | Done | [#62](https://github.com/vietvuh/hello-software-testing/issues/62) |
+| [TK-40](FT-1-tasks/TK-40-api-tests-cors-several-origins.md) | Functional test for several allowed origins | TK-39 | M | Done | [#63](https://github.com/vietvuh/hello-software-testing/issues/63) |
 
 Suggested order: TK-1 → TK-2 and TK-3 in parallel → TK-4, TK-6 → TK-5 → TK-7 → TK-8 →
 TK-9, TK-10.
