@@ -25,7 +25,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 | Format                    | Prettier (LF, 2 spaces, single quotes, width 100) + `.editorconfig` + root `.gitattributes`                               | REQ-CON-07                                                                                    |
 | Git hooks                 | Husky (`frontend/.husky`) + lint-staged                                                                                   | Lint and format staged files                                                                  |
 | Dependency hygiene        | Dependabot for `frontend/`, Docker and Actions; `pnpm audit --prod` in CI                                                 | Keep current                                                                                  |
-| Container                 | Multi-stage Docker: `node:26-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **5173**     | Small, non-root                                                                               |
+| Container                 | Multi-stage Docker: `node:26-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **5173**; runs as user 101 (non-root), works with a read-only root filesystem and a writable `/tmp`; CSP without `connect-src` | Small, non-root, no root-writable paths |
 | CI                        | GitHub Actions: `frontend-pr`, `frontend-build`                                                                           | REQ-DEL-08, 09                                                                                |
 | Registry                  | `ghcr.io/vietvuh/hello-software-testing/fe`                                                                               | REQ-DEL-02                                                                                    |
 
@@ -79,8 +79,8 @@ When a version here changes, update `.kiro/steering/tech.md` in the same change.
 
 Tools without an npm package: Git hooks, format rules and `.editorconfig` use the packages
 above. Dependabot, `pnpm audit` (part of pnpm) and the GitHub Actions workflows have no
-separate version. The Docker image tags (`node:26-alpine`,
-`nginxinc/nginx-unprivileged:stable-alpine`) are set in TK-19.
+separate version. The Docker image tags are `node:26-alpine` (build stage) and
+`nginxinc/nginx-unprivileged:stable-alpine` (runtime stage); Dependabot tracks them.
 
 Notes:
 
@@ -118,7 +118,7 @@ Template `frontend/public/config.json.tmp` (committed, placeholders only). Local
 with `Cache-Control: no-store`. At runtime Docker Compose bind-mounts, or a Kubernetes
 ConfigMap mounts, an environment-specific file over
 `/usr/share/nginx/html/config.json`; the image is never rebuilt for config. Public values only; the SPA is a public client with no secret.
-`public/config.json` must also be excluded from the Docker build context (`.dockerignore`, TK-19) so a local file never ends up in the image. The file is validated with Zod at start-up; on failure the app shows a "Configuration error" screen. The Vite dev server answers a missing `/config.json` with `index.html` (200), which the loader reports as invalid JSON; the 404 hint appears only where the server returns a real 404.
+`public/config.json` is excluded from the Docker build context (`.dockerignore`), and the build stage also deletes `config.json` and `config.json.tmp` from `dist/`. The image therefore has no `config.json`. When no file is mounted, the container still starts and `/config.json` returns a real `404`, so the app shows the "Configuration error" screen with the 404 hint. A bind mount of a missing host path makes Docker create a directory at the mount point; nginx also answers `404` for that (`if (-d $request_filename)`). For a read-only root filesystem, run with a writable `/tmp` (`--read-only --tmpfs /tmp`). Routing and header details are in `design.md`, "Container image". The file is validated with Zod at start-up; on failure the app shows a "Configuration error" screen. The Vite dev server answers a missing `/config.json` with `index.html` (200), which the loader reports as invalid JSON; the 404 hint appears only where the server returns a real 404.
 
 ## Scripts
 

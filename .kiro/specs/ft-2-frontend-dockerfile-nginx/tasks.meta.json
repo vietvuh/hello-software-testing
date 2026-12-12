@@ -1,0 +1,254 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `frontend/.dockerignore`": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077479660
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077490359
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077516138
+      }
+    ],
+    "1.2 Create `frontend/docker/security-headers.conf`": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077480065
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077490883
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077515588
+      }
+    ],
+    "1.3 Create `frontend/docker/nginx.conf`": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077480444
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077519759
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077550357
+      }
+    ],
+    "2.1 Create `frontend/Dockerfile`": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077481019
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077553763
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077693888
+      }
+    ],
+    "3. Checkpoint - Review the configuration files": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077481324
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077697440
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077722486
+      }
+    ],
+    "4.1 Verify the image contents and metadata (checks V1, V2, V3, V4, V16)": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077481593
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077723054
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077851888
+      }
+    ],
+    "4.2 Verify serving, caching, compression and headers with a mounted config (checks V5 to V9, V11, V14)": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077481953
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077855477
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077905654
+      }
+    ],
+    "4.3 Verify missing config, non-root and read-only root (checks V10, V12, V13)": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077482264
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077909036
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078064689
+      }
+    ],
+    "5.1 Update the frontend design documents": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077482715
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078069263
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078118098
+      }
+    ],
+    "5.2 Update `frontend/README.md`": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077483022
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078069759
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078118938
+      }
+    ],
+    "5.3 Update the TK-19 task file": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077483425
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078070456
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078119768
+      }
+    ],
+    "5.4 Update the FT-2 feature backlog table": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077483722
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078071010
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078120253
+      }
+    ],
+    "6. Final checkpoint - Confirm everything is consistent": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077484060
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078124249
+      },
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078222498
+      }
+    ],
+    "1. Add the nginx configuration and build context filter": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077550672
+      }
+    ],
+    "2. Create the multi-stage Dockerfile": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797077694202
+      }
+    ],
+    "4. Verify the image behaviour": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078065000
+      }
+    ],
+    "5. Update documentation and backlog": [
+      {
+        "executionId": "0673db67-b3c9-478d-b262-64414db79b51",
+        "chatSessionId": "sess_def2092e-fbed-4936-8277-2689f7ec57f1",
+        "timestamp": 1797078120587
+      }
+    ]
+  }
+}

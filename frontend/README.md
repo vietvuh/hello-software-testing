@@ -144,13 +144,33 @@ unhandled requests set to error, so a test never reaches the network. Handlers f
 `/config.json`, `/backend/v0/hello` and `/backend/v0/greeting` are in
 `src/test/mocks/handlers.ts`. Render with `renderWithProviders()` from `src/test/utils.tsx` (option `route`, and `fullApp: true` for the real route tree).
 
-### 5. Run the production build in Docker (works after TK-19)
+### 5. Run the production build in Docker
+
+Run both commands in `frontend/`. Build the image and tag it `hello-fe:latest`:
 
 ```bash
-docker build -t hello-fe .
-docker run --rm -p 5173:5173 \
-  -v "$PWD/public/config.json:/usr/share/nginx/html/config.json:ro" hello-fe
+docker build -t hello-fe:latest .
 ```
+
+Run that tag, then open http://localhost:5173 (stop it with `Ctrl+C`):
+
+```bash
+docker run --rm -p 5173:5173 \
+  -v "$PWD/public/config.json:/usr/share/nginx/html/config.json:ro" hello-fe:latest
+```
+
+The image has no `config.json`; you mount one at run time. The container runs as a non-root
+user and also works with a read-only root file system, where nginx writes only to `/tmp`:
+
+```bash
+docker run --rm -p 5173:5173 --read-only --tmpfs /tmp \
+  -v "$PWD/public/config.json:/usr/share/nginx/html/config.json:ro" hello-fe:latest
+```
+
+Pitfall: if the host path of the mount does not exist, Docker creates a directory at the
+mount point instead of failing. nginx then answers `/config.json` with `404` and the app
+shows the "Configuration error" screen with the 404 hint. Check that `public/config.json`
+exists (see step 2) and that the path is correct.
 
 Or the published image: `ghcr.io/vietvuh/hello-software-testing/fe:latest` with the same
 `docker run` options. To run frontend and backend together, use Docker Compose from the repo
@@ -181,6 +201,7 @@ rest works after the features named below.
 | `pnpm add` writes `^` ranges                                                    | `saveExact` is missing from `pnpm-workspace.yaml`; pnpm 12 ignores `save-exact` in `.npmrc`. Pins must stay exact                                                                                                             |
 | `pnpm dev` exits with "Port 5173 is already in use"                             | `strictPort` is on. Stop the other process; Auth0 and CORS settings expect 5173                                                                                                                                               |
 | "Configuration error" screen                                                    | `public/config.json` missing or invalid: the screen names the problem. Missing file under `pnpm dev` shows "is not valid JSON" (the dev server answers with `index.html`); run `cp public/config.json.tmp public/config.json` |
+| "Configuration error" screen with a 404 hint in Docker                          | The host path of the `config.json` mount does not exist, so Docker created a directory there and nginx returns `404`. Create the file (`cp public/config.json.tmp public/config.json`), remove the stray directory, and rerun |
 | Welcome message does not load (works after FT-4)                                | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:5173`                                                                                                                                         |
 | Auth0 says "Callback URL mismatch" (works after FT-8)                           | Add `http://localhost:5173` to the Auth0 application's allowed URLs                                                                                                                                                           |
 | Silent login never works (works after FT-13)                                    | Browser blocks third-party cookies; see FT-13 mitigations                                                                                                                                                                     |

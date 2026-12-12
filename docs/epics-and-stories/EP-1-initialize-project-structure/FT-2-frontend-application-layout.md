@@ -114,7 +114,7 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 | [TK-16](FT-2-tasks/TK-16-material3-theme.md) | Material 3 theme with MUI | TK-12 | M | Done | [#37](https://github.com/vietvuh/hello-software-testing/issues/37) |
 | [TK-17](FT-2-tasks/TK-17-app-shell-and-routes.md) | App shell, providers and hash routes | TK-15, TK-16 | M | Done | [#38](https://github.com/vietvuh/hello-software-testing/issues/38) |
 | [TK-18](FT-2-tasks/TK-18-api-client.md) | API client and query client | TK-15 | S | Done | [#39](https://github.com/vietvuh/hello-software-testing/issues/39) |
-| [TK-19](FT-2-tasks/TK-19-dockerfile-nginx.md) | Frontend Dockerfile and nginx config | TK-15, TK-17 | M | Draft | [#40](https://github.com/vietvuh/hello-software-testing/issues/40) |
+| [TK-19](FT-2-tasks/TK-19-dockerfile-nginx.md) | Frontend Dockerfile and nginx config | TK-15, TK-17 | M | Done | [#40](https://github.com/vietvuh/hello-software-testing/issues/40) |
 | [TK-20](FT-2-tasks/TK-20-frontend-pr-workflow.md) | frontend-pr workflow (checks on PRs) | TK-13, TK-14 | M | Draft | [#41](https://github.com/vietvuh/hello-software-testing/issues/41) |
 | [TK-21](FT-2-tasks/TK-21-frontend-required-check.md) | Make frontend-pr a required check on main (repo admin) | TK-20, TK-9 | S | Draft | [#42](https://github.com/vietvuh/hello-software-testing/issues/42) |
 | [TK-22](FT-2-tasks/TK-22-frontend-build-workflow.md) | frontend-build workflow (publish image on merge) | TK-19 | M | Draft | [#43](https://github.com/vietvuh/hello-software-testing/issues/43) |

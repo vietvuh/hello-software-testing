@@ -13,7 +13,8 @@ frontend/
 ├── Dockerfile                   node build → nginx-unprivileged runtime on :5173
 ├── docker/
 │   ├── nginx.conf               listen 5173, SPA fallback, gzip, cache headers, no-store for config.json
-│   └── docker-entrypoint.sh     optional: render config.json from env vars
+│   ├── security-headers.conf    X-Content-Type-Options, X-Frame-Options, Referrer-Policy; included by nginx.conf
+│   └── docker-entrypoint.sh     NOT CREATED: the image has no entrypoint script (a missing config mount returns 404)
 ├── eslint.config.js  index.html  package.json  pnpm-lock.yaml
 ├── tsconfig.json  tsconfig.app.json  tsconfig.node.json
 ├── vite.config.ts               React plugin, alias @ → src, dev server port 5173
@@ -130,6 +131,57 @@ accessible name is "Switch to dark theme" or "Switch to light theme"). The choic
 memory only (`storageManager={null}`): nothing goes to `localStorage`, `sessionStorage` or a
 cookie, so a reload returns to the system preference. A contrast test checks that text on
 the primary, surface and error roles is at least 4.5:1 in both schemes.
+
+## Container image
+
+Built by `frontend/Dockerfile` (TK-19): a `node:26-alpine` stage runs `pnpm build` and
+deletes `config.json` and `config.json.tmp` from `dist/`; the `nginxinc/nginx-unprivileged:stable-alpine`
+stage copies `dist/` to `/usr/share/nginx/html`, `docker/nginx.conf` to
+`/etc/nginx/conf.d/default.conf` and `docker/security-headers.conf` to
+`/etc/nginx/snippets/security-headers.conf`, and runs as user 101 on port 5173.
+`.dockerignore` keeps `public/config.json` out of the build context.
+
+The image contains no `config.json`. The file is mounted at
+`/usr/share/nginx/html/config.json` when the container starts. There is no entrypoint script.
+
+### Routing
+
+| Location           | Behaviour                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------- |
+| `= /config.json`   | Method other than GET, HEAD, OPTIONS: `405`. Path is a directory: `404`. Otherwise nginx serves the file; if it is missing, `404`. `Cache-Control: no-store`. |
+| `/assets/`         | `try_files $uri =404`. `Cache-Control: public, max-age=31536000, immutable` (no `always`, so a `404` is not marked immutable). |
+| `= /index.html`    | `no-store` and the Content-Security-Policy.                                                                 |
+| `/`                | `try_files $uri /index.html`: a real file (such as `favicon.svg`) or the SPA fallback.                      |
+
+As built, `location = /config.json` does not use `try_files`. It has
+`if (-d $request_filename) { return 404; }`, which covers a directory at the mount point
+(Docker creates one when a bind mount's host path is missing). For a missing file nginx's
+static handler opens the path itself, so it logs
+`open() "/usr/share/nginx/html/config.json" failed (2: No such file or directory)` at `error`
+level, then answers `404`. The first `if` (`$request_method !~ ^(GET|HEAD|OPTIONS)$`) only
+returns `405`. Each location that sets `Cache-Control` includes the security headers snippet
+again, because `add_header` in a location replaces inherited `add_header` directives.
+The server also sets `server_tokens off` and gzip for CSS, JavaScript, JSON and SVG above 256 bytes.
+
+### Response contract
+
+| Request                                              | Status                    | Cache-Control                         | Other headers          |
+| ---------------------------------------------------- | ------------------------- | ------------------------------------- | ---------------------- |
+| `GET /`                                              | 200                       | `no-store`                            | security headers, CSP  |
+| `GET /some/path` (no such file)                      | 200, body of `index.html` | `no-store`                            | security headers, CSP  |
+| `GET /assets/<hashed file>`                          | 200                       | `public, max-age=31536000, immutable` | security headers       |
+| `GET /assets/missing.js`                             | 404                       | none                                  | security headers       |
+| `GET /config.json` with mount                        | 200, `application/json`   | `no-store`                            | security headers       |
+| `GET /config.json` without mount, or a directory     | 404                       | `no-store`                            | security headers       |
+| `POST /config.json`                                  | 405                       | `no-store`                            | security headers       |
+| Compressible type above 256 bytes, `Accept-Encoding: gzip` | as above            | as above                              | `Content-Encoding: gzip` |
+
+Security headers: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`,
+`Referrer-Policy: strict-origin-when-cross-origin`, all with `always`. CSP (on `index.html`
+responses): `script-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`.
+It has no `connect-src` (the Auth0 domain and backend URL are runtime values), no `style-src`
+(MUI injects inline styles) and no `img-src` (the profile picture comes from an external
+host). `worker-src blob:` is needed by the Auth0 SDK's token worker.
 
 ## Testing approach
 
