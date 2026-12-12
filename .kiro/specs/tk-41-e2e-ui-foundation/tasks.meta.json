@@ -1,0 +1,209 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Add the valid config test data": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085602081
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085615693
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085662301
+      }
+    ],
+    "2.1 Create `playwright/src/ui/components/top-bar.ts`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085602409
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085616188
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085663170
+      }
+    ],
+    "2.2 Create `playwright/src/ui/pages/app-shell.page.ts`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085602728
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085617000
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085663660
+      }
+    ],
+    "2.3 Create `playwright/src/ui/pages/config-error.page.ts`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085603041
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085617762
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085664254
+      }
+    ],
+    "3.1 Implement the `configStub` route handler": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085603370
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085667635
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085715565
+      }
+    ],
+    "3.2 Wire the `configStub` and Page Object fixtures into `test`/`expect`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085603645
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085718643
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085756294
+      }
+    ],
+    "3.3 Write a temporary verification spec for the fixture": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085604009
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085759588
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085935604
+      }
+    ],
+    "4. Add the `e2e-public` npm script and confirm it needs no backend": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085604224
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085760133
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085936337
+      }
+    ],
+    "5. Checkpoint — fixtures compile and the temporary spec passes": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085604529
+      },
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085939623
+      }
+    ],
+    "6. Remove the temporary verification spec": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085604822
+      }
+    ],
+    "7. Update `playwright/README.md`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085605125
+      }
+    ],
+    "8. Update `playwright/design/design.md`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085605477
+      }
+    ],
+    "9. Update `playwright/design/tech.md`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085605819
+      }
+    ],
+    "10. Update traceability docs": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085606273
+      }
+    ],
+    "11. Final checkpoint — full quality gate": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085606701
+      }
+    ],
+    "2. Implement the Page Objects": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085664671
+      }
+    ],
+    "3. Implement the `configStub` fixture and `ui.fixture.ts`": [
+      {
+        "executionId": "68e5f808-8920-4907-9ba8-84f3e0f649fc",
+        "chatSessionId": "sess_9c9314eb-1656-430c-971b-6ef1abf8979f",
+        "timestamp": 1797085935953
+      }
+    ]
+  }
+}

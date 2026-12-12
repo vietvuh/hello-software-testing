@@ -50,14 +50,6 @@ Without spec files, plain `npx playwright test --list` exits 1 with "No tests fo
 `--pass-with-no-tests` flag makes the empty suite exit 0. A broken configuration still fails
 with its own error message.
 
-Before the first E2E run, download the browser:
-
-```bash
-npx playwright install chromium
-```
-
-Add `--with-deps` on a Linux machine that lacks the browser system libraries.
-
 A `.env` file is optional. Public tests use the defaults (frontend `http://localhost:5173`,
 backend `http://localhost:8000`). To change them or to run the secured tests:
 
@@ -66,6 +58,39 @@ cp .env.example .env
 ```
 
 Fill in the Auth0 values only for the secured tests; never commit `.env`.
+
+## Prerequisites for E2E tests
+
+E2E tests drive a real Chromium browser, so each machine needs this once. API tests need no
+browser. In `playwright/`, after `npm ci`:
+
+1. Download the browser:
+
+   ```bash
+   npx playwright install chromium
+   ```
+
+2. On Linux, including WSL, also install the system libraries the browser needs. This uses
+   `apt` and asks for your `sudo` password; it supports Debian and Ubuntu.
+
+   ```bash
+   npx playwright install-deps chromium
+   ```
+
+Run both again after upgrading `@playwright/test`, because a new version can need a new
+browser build.
+
+### Browser does not start
+
+Every E2E test fails within milliseconds with:
+
+```text
+browserType.launch: Target page, context or browser has been closed
+... error while loading shared libraries: libnspr4.so: cannot open shared object file
+```
+
+The system libraries are missing (the library named can differ, for example `libnss3.so` or
+`libasound.so.2`). Run step 2.
 
 ## Lint and format
 
