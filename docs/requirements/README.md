@@ -54,6 +54,7 @@ add it here first, then create or update the epics and features that cover it.
 | S14 | 2026-12-06 | Frontend design reference and `frontend/design/`; keep backend and frontend tasks inside their own folders |
 | S15 | 2026-12-06 | Answers: `backendUrl`, `config.json` in `frontend/public/` injected at runtime, Node 26 LTS |
 | S16 | 2026-12-11 | Frontend port changes from 3000 to 5173 |
+| S17 | 2026-12-12 | The frontend is on a different host, so the backend must support CORS and preflight, configurable by environment variables and `.env` file |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | R2 | 2026-12-06 | [Backend tech stack and layout](../references/backend-techstack-and-layout.md) (design reference for FT-1) |
 | R3 | 2026-12-06 | [Frontend tech stack and layout](../references/frontend-techstack-and-layout.md) (design reference for FT-2) |
@@ -68,6 +69,7 @@ add it here first, then create or update the epics and features that cover it.
 | Personal greeting and signed-in top bar | EP-2 (FT-12) | — |
 | Profile page | EP-5 (FT-10, FT-11) | — |
 | Health check and not-found handling | FT-1 (TK-4, TK-5) | — |
+| CORS for a frontend on another origin | FT-1 (TK-31), FT-5 | — |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
 | Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |
 | Test design, Playwright, k6 suites | EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |

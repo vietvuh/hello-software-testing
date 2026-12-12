@@ -37,10 +37,12 @@ Scenario: Full-router tests
 
 ## Automated tests
 
-Test cases are in [TC-HEALTH-health-endpoint.md](../../../test/TC-HEALTH-health-endpoint.md).
+Unit test cases are in [unit-tests/](../../../test/FT-1/unit-tests/), one file per case, linked below.
+Functional API test design and cases:
+[docs/test/FT-1/test-design.md](../../../test/FT-1/test-design.md).
 
 | Scenario | Test case | Automated test | File |
 | --- | --- | --- | --- |
-| Health check | TC-HEALTH-01 | `TestHealth`: "TC-HEALTH-01 health handler returns 200 UP" | `backend/internal/handler/health_test.go` |
-| Full-router tests (success) | TC-HEALTH-02 | `TestHealthEndpoint`: "TC-HEALTH-02 GET /backend/v0/health through the router" | `backend/internal/server/server_test.go` |
-| Full-router tests (not-found cases) | TC-HEALTH-03 | `TestHealthNotFoundCases`: "TC-HEALTH-03 other methods and paths on health return 404" | `backend/internal/server/server_test.go` |
+| Health check | [TC-HEALTH-01](../../../test/FT-1/unit-tests/TC-HEALTH-01-TK-5-handler-returns-up.md) | `TestHealth`: "TC-HEALTH-01 health handler returns 200 UP" | `backend/internal/handler/health_test.go` |
+| Full-router tests (success) | [TC-HEALTH-02](../../../test/FT-1/unit-tests/TC-HEALTH-02-TK-5-route-returns-up.md) | `TestHealthEndpoint`: "TC-HEALTH-02 GET /backend/v0/health through the router" | `backend/internal/server/server_test.go` |
+| Full-router tests (not-found cases) | [TC-HEALTH-03](../../../test/FT-1/unit-tests/TC-HEALTH-03-TK-5-other-methods-and-paths.md) | `TestHealthNotFoundCases`: "TC-HEALTH-03 other methods and paths on health return 404" | `backend/internal/server/server_test.go` |

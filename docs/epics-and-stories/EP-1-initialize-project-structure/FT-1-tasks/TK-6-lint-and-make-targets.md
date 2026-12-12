@@ -47,14 +47,14 @@ Scenario: Line endings
 
 ## Verification
 
-Test cases are in [TC-LINT-lint-and-make-targets.md](../../../test/TC-LINT-lint-and-make-targets.md).
+Test cases are in [unit-tests/](../../../test/FT-1/unit-tests/), one file per case, linked below.
 
 | Scenario | Test case | Verified by |
 | --- | --- | --- |
-| Clean code passes lint | TC-LINT-01 | `make lint` exits 0; `make fmt` changes no file |
-| Lint catches a problem | TC-LINT-02 | Deliberate unchecked error and bad formatting make `make lint` fail; after revert it exits 0 |
-| Developer commands | TC-LINT-03 | `make ci` exits 0, running tidy, lint, test, vuln, build, api-check in order |
-| Line endings | TC-LINT-04 | `git ls-files --eol` shows `i/lf` for a CRLF file added in a scratch repository |
+| Clean code passes lint | [TC-LINT-01](../../../test/FT-1/unit-tests/TC-LINT-01-TK-6-clean-code.md) | `make lint` exits 0; `make fmt` changes no file |
+| Lint catches a problem | [TC-LINT-02](../../../test/FT-1/unit-tests/TC-LINT-02-TK-6-lint-catches-problem.md) | Deliberate unchecked error and bad formatting make `make lint` fail; after revert it exits 0 |
+| Developer commands | [TC-LINT-03](../../../test/FT-1/unit-tests/TC-LINT-03-TK-6-developer-commands.md) | `make ci` exits 0, running tidy, lint, test, vuln, build, api-check in order |
+| Line endings | [TC-LINT-04](../../../test/FT-1/unit-tests/TC-LINT-04-TK-6-line-endings.md) | `git ls-files --eol` shows `i/lf` for a CRLF file added in a scratch repository |
 
 Notes:
 

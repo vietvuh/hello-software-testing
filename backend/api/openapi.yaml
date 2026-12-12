@@ -9,6 +9,12 @@ info:
     Any unknown path or unsupported HTTP method under `/backend/*` returns
     `404 Not Found` with the shared `NotFound` response
     (`ERR_NOT_FOUND`, "Page not Found").
+
+    Exception: `OPTIONS` on a known path returns `204 No Content` with no body, for the
+    CORS preflight.
+
+    CORS: a preflight gets `204` on any path. Only origins listed in
+    `CORS_ALLOWED_ORIGINS` get the `Access-Control-Allow-*` headers.
 servers:
   - url: http://localhost:8000
 tags:

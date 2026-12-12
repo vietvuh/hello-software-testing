@@ -41,7 +41,7 @@ Full backend design: [backend/design/design.md](../../backend/design/design.md).
 - **404 handling**: a custom `HTTPErrorHandler` maps Echo's 404 **and 405** under
   `/backend/*` to `404 {"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`.
   Echo answers 405 for a known path with the wrong method by default, so this mapping is
-  required by the spec.
+  required by the spec. `OPTIONS` on a known path is the exception and returns `204`.
 - One shared error type `{ "error-code", "error-message" }` for all error responses.
 - Handlers small and pure enough for table-driven unit tests with `httptest`.
 

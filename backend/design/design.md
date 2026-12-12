@@ -63,7 +63,9 @@ backend/
   claims, so changing the IdP only touches `internal/auth`.
 - **One place for errors**: every error body comes from `apierror`. The custom
   `HTTPErrorHandler` maps Echo's 404 **and 405** under `/backend/*` to
-  `404 ERR_NOT_FOUND` (Echo returns 405 for a wrong method by default).
+  `404 ERR_NOT_FOUND` (Echo returns 405 for a wrong method by default). `OPTIONS` on a known
+  path is the exception: it returns `204` for the CORS preflight. The CORS middleware answers
+  a preflight with `204` on any path (REQ-APP-24).
 - **No globals**: `main.go` wires everything explicitly.
 - **Graceful shutdown**: `signal.NotifyContext` and `e.Shutdown(ctx)`.
 

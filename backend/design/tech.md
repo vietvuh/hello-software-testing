@@ -57,6 +57,9 @@ against go.dev and the Go module proxy.
 
 Placeholders only in `.env.example`; real values in an untracked `.env` or CI secrets.
 
+Planned (TK-31, REQ-APP-24): the backend reads `.env` itself at start-up, and real environment
+variables win over it. Today `.env` has to be loaded into the shell first.
+
 ## Commands
 
 | Command | Does |

@@ -5,7 +5,7 @@
 | Issue | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
 | Epic | EP-2 |
 | Status | Draft |
-| Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`) ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`), 24 (CORS) ([docs/requirements](../../requirements/README.md)) |
 | Area | backend |
 
 ## Description

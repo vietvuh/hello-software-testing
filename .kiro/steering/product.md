@@ -77,7 +77,27 @@ Any unknown path **or unsupported HTTP method** under `/backend/*` (for example
 { "error-code": "ERR_NOT_FOUND", "error-message": "Page not Found" }
 ```
 
+Exception: `OPTIONS` on a known path returns `204 No Content` with no body, so the browser's
+CORS preflight works (see CORS below). A plain `OPTIONS` (not a preflight) on an unknown path
+still returns the `404` above.
+
 Paths outside `/backend/*` are not covered by this rule.
+
+### CORS
+
+The frontend is served from a different origin, so these rules apply to every path under
+`/backend/*`. Allowed origins come from `CORS_ALLOWED_ORIGINS`.
+
+A preflight is an `OPTIONS` request with `Origin` and `Access-Control-Request-Method`.
+
+| Case | Response |
+| --- | --- |
+| Preflight from an allowed origin | `204`; `Access-Control-Allow-Origin` is that origin, `Access-Control-Allow-Methods` includes `GET`, `Access-Control-Allow-Headers` includes `Authorization` and `Content-Type` |
+| Preflight from another origin | `204` with no `Access-Control-Allow-*` header |
+| Any other request from an allowed origin, whatever the status | the normal response plus `Access-Control-Allow-Origin` |
+| Any other request from another origin | the normal response with no `Access-Control-Allow-Origin`, so the browser blocks it |
+
+The API uses bearer tokens, not cookies: `Access-Control-Allow-Credentials` is never sent.
 
 ## Backlog
 

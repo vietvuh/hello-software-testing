@@ -21,6 +21,8 @@ Read these before changing anything:
 - [.kiro/steering/product.md](.kiro/steering/product.md): what the app does, exact API contracts
 - [.kiro/steering/tech.md](.kiro/steering/tech.md): stack, commands, CI rules
 - [.kiro/steering/design.md](.kiro/steering/design.md): architecture, auth flow, conventions
+- [.kiro/steering/testing.md](.kiro/steering/testing.md): test design rules and the `docs/test/`
+  layout; read it before writing test designs or test cases
 - [backend/README.md](backend/README.md) and [backend/design/](backend/design/)
   (`product.md`, `tech.md`, `design.md`): **source of truth for the backend**; read them
   before changing anything in `backend/`
@@ -35,14 +37,14 @@ Read these before changing anything:
 | Path | Contents |
 | --- | --- |
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
-| `.kiro/steering/` | `product.md`, `tech.md`, `design.md` (always-on), `backend.md` (loaded for `backend/**`), `frontend.md` (loaded for `frontend/**`) |
+| `.kiro/steering/` | `product.md`, `tech.md`, `design.md`, `testing.md` (always-on), `backend.md` (loaded for `backend/**`), `frontend.md` (loaded for `frontend/**`) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
 | `docs/talk/` | Guest talk outline |
 | `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
 | `docs/requirements/` | Requirements (REQ-*), decisions and open questions |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
-| `docs/test/` | Test plans and test cases per feature |
+| `docs/test/` | Test design and test cases per feature: `<FT-id>/` |
 | `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
 | `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `public/config.json`, `Dockerfile` |
 | `test/playwright/` | Playwright functional (API) and E2E tests |
@@ -92,6 +94,17 @@ If a task seems to need changes in the other service, stop and raise it as a sep
 4. When behaviour changes, update the story, the test case and the automated test in the
    same pull request.
 
+### Test design
+
+Follow [.kiro/steering/testing.md](.kiro/steering/testing.md). In short:
+
+- Backend: functional API tests only, designed from `backend/api/openapi.yaml`.
+- Frontend: end-to-end tests only.
+- Layout: one `docs/test/<FT-id>/test-design.md` per feature, and one file per case in
+  `docs/test/<FT-id>/test-cases/`, named `TC-<AREA>-<nn>-<TK or ST id>-<name>.md`. Unit test
+  and tooling case documents go in `docs/test/<FT-id>/unit-tests/`, named the same way.
+- Every test design has a table of contents.
+
 ### Suggested ID scheme
 
 | Item | Pattern | Example |
@@ -111,6 +124,8 @@ If a task seems to need changes in the other service, stop and raise it as a sep
   them exactly, so do not rename or reword them without updating `product.md` first.
 - All backend routes live under `/backend/v0/`. Any unknown path or unsupported method
   under `/backend/*` returns the `404 ERR_NOT_FOUND` body, never Echo's default error.
+  The exceptions: `OPTIONS` on a known path and CORS preflights return `204` (see
+  `product.md`, "CORS").
 
 ### Security
 

@@ -5,7 +5,7 @@
 | Issue | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
 | Epic | EP-1 |
 | Status | In progress |
-| Requirements | REQ-APP-08, 09, 10 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-08, 09, 10, 24 (spec for REQ-APP-01 to 05); REQ-DEL-01 to 04, 06, 07; REQ-CON-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, CI |
 | Design reference | [backend/design/](../../../backend/design/) (maintained); original input [backend-techstack-and-layout.md](../../references/backend-techstack-and-layout.md) |
 
@@ -96,12 +96,15 @@ has its own description and acceptance criteria.
 | [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft | [#29](https://github.com/vietvuh/hello-software-testing/issues/29) |
 | [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft | [#30](https://github.com/vietvuh/hello-software-testing/issues/30) |
 | [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft | [#31](https://github.com/vietvuh/hello-software-testing/issues/31) |
+| [TK-31](FT-1-tasks/TK-31-cors-configuration.md) | CORS with allowed origins from the environment and `.env` | TK-3, TK-4 | S | Draft | — |
 
 Suggested order: TK-1 → TK-2 and TK-3 in parallel → TK-4, TK-6 → TK-5 → TK-7 → TK-8 →
 TK-9, TK-10.
 
 ## Test focus
 
+- Functional API test design and cases:
+  [docs/test/FT-1/test-design.md](../../test/FT-1/test-design.md).
 - Unit tests run and fail the build when broken (try it on purpose once).
 - Path filters: backend changes trigger, other changes don't (decision table: path × event).
 - Image tags match the merge commit SHA.

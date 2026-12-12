@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#4](https://github.com/vietvuh/hello-software-testing/issues/4) |
 | Status | In progress |
-| Requirements | REQ-APP-10, 12, 20; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 03, 06 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-10, 12, 20, 24; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 03, 06 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal

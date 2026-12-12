@@ -17,6 +17,7 @@ and a custom Echo `HTTPErrorHandler`:
 
 - Under `/backend/*`, Echo's 404 (unknown route) **and 405** (known path, wrong method)
   both become `404 {"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}`.
+- Exception: `OPTIONS` on a known path returns `204` for the CORS preflight (DEC-21).
 - Other errors return the shared type with a sensible code; internal errors never leak
   details.
 - Paths outside `/backend/*` are not covered (REQ-APP-09); they keep a plain 404.
@@ -39,6 +40,10 @@ Scenario Outline: Not found under /backend
     | POST   | /backend/v0/health      |
     | DELETE | /backend/v0/health      |
 
+Scenario: OPTIONS on a known path
+  When a client sends OPTIONS /backend/v0/health
+  Then the response is 204 with no body
+
 Scenario: Internal error does not leak details
   Given a handler panics
   Then the response is 500 with the shared error body and no stack trace
@@ -47,6 +52,12 @@ Scenario: Internal error does not leak details
 Covered by table-driven unit tests with `httptest`.
 
 ## Automated tests
+
+Functional API test design and cases:
+[docs/test/FT-1/test-design.md](../../../test/FT-1/test-design.md).
+
+Related unit test case on the health path:
+[TC-HEALTH-03](../../../test/FT-1/unit-tests/TC-HEALTH-03-TK-5-other-methods-and-paths.md).
 
 Run with `make test` in `backend/`. Example tests are in
 `backend/internal/server/errorhandler_test.go` unless noted.
