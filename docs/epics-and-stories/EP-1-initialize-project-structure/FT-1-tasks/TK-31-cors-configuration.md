@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#54](https://github.com/vietvuh/hello-software-testing/issues/54) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | In progress |
+| Status | Done |
 | Requirements | REQ-APP-24 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-3, TK-4 |
 | Estimate | S |
@@ -37,9 +37,9 @@ TK-3 delivered the CORS middleware and the `CORS_ALLOWED_ORIGINS` variable. This
 
 ## Check on 2026-12-12
 
-Implemented on `feature/backend`, not yet merged. `make ci` passes, and live requests against
-the built backend meet every acceptance criterion below. The functional test cases are not
-automated yet.
+Merged to `main`. `make ci` passes, and live requests against the built backend confirmed the
+allowed-origin, other-origin and error-response behaviour; the configuration scenarios are
+covered by the unit tests. The functional test cases are automated separately (TK-39, TK-40).
 
 ## Acceptance criteria
 
