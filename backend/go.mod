@@ -3,6 +3,7 @@ module github.com/vietvuh/hello-software-testing/backend
 go 1.27.5
 
 require (
+	github.com/joho/godotenv v1.5.1
 	github.com/labstack/echo/v5 v5.4.7
 	github.com/stretchr/testify v1.12.1
 	go.yaml.in/yaml/v3 v3.0.6

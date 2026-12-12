@@ -15,7 +15,7 @@ backend/
 │       ├── contract_test.go   contract test: api/openapi.yaml matches product.md
 │       └── testdata/          fixture spec and golden Markdown
 ├── internal/
-│   ├── config/config.go       env → struct (PORT, APP_NAME, CORS, Auth0 settings)
+│   ├── config/config.go       .env + env → struct (PORT, APP_NAME, CORS, Auth0 settings), validated
 │   ├── server/
 │   │   ├── server.go          echo.New(), middleware, installs the HTTPErrorHandler
 │   │   ├── errorhandler.go    custom HTTPErrorHandler (404/405 mapping, ERR_INTERNAL fallback)
@@ -48,7 +48,7 @@ backend/
 | Package | Owns | Must not |
 | --- | --- | --- |
 | `cmd/backend` | Wiring and lifecycle | Contain business logic |
-| `internal/config` | Reading and validating env vars | Read env anywhere else |
+| `internal/config` | Reading `.env` and env vars, and validating them (including CORS origins) | Read env anywhere else |
 | `internal/server` | Echo setup, middleware, routes, error handler | Know JWT details |
 | `internal/handler` | HTTP handlers, one file per endpoint | Parse tokens or build error bodies by hand |
 | `internal/auth` | Token extraction and verification, `User` in context | Leak IdP types to handlers |
@@ -65,7 +65,8 @@ backend/
   `HTTPErrorHandler` maps Echo's 404 **and 405** under `/backend/*` to
   `404 ERR_NOT_FOUND` (Echo returns 405 for a wrong method by default). `OPTIONS` on a known
   path is the exception: it returns `204` for the CORS preflight. The CORS middleware answers
-  a preflight with `204` on any path (REQ-APP-24).
+  a preflight with `204` on any path (REQ-APP-24). It advertises `GET` and `OPTIONS` only.
+  `config` checks the origins first, so a bad value is a start-up error, not a middleware panic.
 - **No globals**: `main.go` wires everything explicitly.
 - **Graceful shutdown**: `signal.NotifyContext` and `e.Shutdown(ctx)`.
 

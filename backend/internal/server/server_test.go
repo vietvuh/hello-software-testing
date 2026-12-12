@@ -73,6 +73,8 @@ func TestCORSPreflight(t *testing.T) {
 
 	require.Equal(t, http.StatusNoContent, rec.Code)
 	assert.Equal(t, allowedOrigin, rec.Header().Get(echo.HeaderAccessControlAllowOrigin))
+	// HEAD is not advertised, because it returns 404
+	assert.Equal(t, "GET,OPTIONS", rec.Header().Get(echo.HeaderAccessControlAllowMethods))
 }
 
 func TestRecoverFromPanic(t *testing.T) {

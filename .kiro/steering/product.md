@@ -86,7 +86,9 @@ Paths outside `/backend/*` are not covered by this rule.
 ### CORS
 
 The frontend is served from a different origin, so these rules apply to every path under
-`/backend/*`. Allowed origins come from `CORS_ALLOWED_ORIGINS`.
+`/backend/*`. Allowed origins come from `CORS_ALLOWED_ORIGINS`: a comma separated list of
+`scheme://host[:port]`. `*` and other wildcards are rejected, and the service does not start
+with an invalid value (DEC-26).
 
 A preflight is an `OPTIONS` request with `Origin` and `Access-Control-Request-Method`.
 

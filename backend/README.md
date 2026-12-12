@@ -64,10 +64,13 @@ Edit `.env`:
 | --- | --- | --- |
 | `PORT` | `8000` | Optional, default 8000 |
 | `APP_NAME` | `Hello Testing` | Shown in the `/hello` message |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin(s), comma separated, each `scheme://host[:port]`; no `*` or trailing slash |
 | `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
 | `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |
 | `LOG_LEVEL` | `info` | Optional |
+
+The backend reads `.env` from the directory it is started in, so start it from `backend/`. A
+variable already set in the environment wins over the file, and the file is optional.
 
 `.env` is git-ignored. Never commit real values.
 
@@ -96,7 +99,6 @@ See test coverage: `go tool cover -html=coverage.out`.
 ### 3. Run with Go
 
 ```bash
-set -a; . ./.env; set +a     # load .env into the shell (PowerShell: set each variable with $env:NAME="value")
 go run ./cmd/backend         # or ./bin/backend after make build
 ```
 
@@ -151,7 +153,7 @@ is not available.
 
 | Symptom | Likely cause |
 | --- | --- |
-| Exits at start with a config error | A required variable is missing or invalid in `.env` |
+| Exits at start with a config error | A variable is invalid, in the environment or in `.env`; the message names it, or says `.env` cannot be read or parsed |
 | `bind: address already in use` | Port 8000 is taken; set `PORT` or stop the other process |
 | `/greeting` always `ERR_ILLEGAL_TOKEN` | `AUTH0_DOMAIN` or `AUTH0_AUDIENCE` does not match the token's `iss` / `aud`, or the token expired |
 | Browser call blocked by CORS | `CORS_ALLOWED_ORIGINS` does not include the frontend origin |

@@ -19,9 +19,9 @@ E2E tests.
 
 - In: backend and frontend tech stack definitions, project layouts, OpenAPI spec for all
   listed APIs, PR checks and image builds for each app, Auth0 tenant setup, Playwright
-  project layout with one sample API test.
+  project layout with one sample API test, and FT-1's functional API tests.
 - Out: business features (landing page content, greeting, profile), Docker Compose, the
-  Playwright test suites and k6. These come in later epics.
+  other Playwright test suites and k6. These come in later epics.
 
 ## Features
 
@@ -30,7 +30,7 @@ E2E tests.
 | [FT-1](FT-1-backend-application-layout.md) | Backend application layout | In progress | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
 | [FT-2](FT-2-frontend-application-layout.md) | Frontend application layout | Draft | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
 | [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | In progress | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
-| [FT-14](FT-14-playwright-project-layout.md) | Playwright project initialization and layout | In progress | — |
+| [FT-14](FT-14-playwright-project-layout.md) | Playwright project initialization and layout | In progress | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |
 
 ## Risks and non-functional needs
 

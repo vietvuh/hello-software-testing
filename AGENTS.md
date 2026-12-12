@@ -64,7 +64,8 @@ Do not create new top-level folders without updating this file and the README.
 Backend and frontend are separate services. Keep every task inside its own service:
 
 - A **backend** task (FT-1, FT-5, FT-9, backend parts of FT-12, …) is implemented and
-  reasoned about **only inside `backend/`**. Do not read frontend code to decide backend
+  reasoned about **only inside `backend/`** (test automation tasks in these features go in
+  `playwright/`, see below). Do not read frontend code to decide backend
   behaviour; use the API contract (`backend/api/`, `.kiro/steering/product.md`).
 - A **frontend** task (FT-2, FT-4, FT-8, FT-10, FT-11, FT-13, frontend parts of FT-12, …)
   is implemented and reasoned about **only inside `frontend/`**, again against the API

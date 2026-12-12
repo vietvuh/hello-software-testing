@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |
 | Epic | EP-1 |
 | Status | In progress |
 | Requirements | REQ-TST-03, 04, 08, 09; REQ-CON-04; REQ-PRC-01 ([docs/requirements](../../requirements/README.md)) |
@@ -35,7 +35,8 @@ location is `playwright/` at the repository root (DEC-24).
 
 Out of scope:
 
-- Automating the other test cases, which belongs to the features that add the suites.
+- Automating the other test cases, which belongs to the features that add the suites (FT-1:
+  TK-36 to TK-40).
 - The browser login setup and secured tests: they need the Auth0 application (FT-3) and
   frontend login (FT-8, FT-13).
 - Playwright CI workflows, and running tests against the Docker Compose stack (FT-7).
@@ -67,10 +68,10 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 
 | ID | Task | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-32](FT-14-tasks/TK-32-playwright-design-and-mapping.md) | Playwright design documents, test case mapping and steering | — | M | In progress | — |
-| [TK-33](FT-14-tasks/TK-33-scaffold-playwright-project.md) | Scaffold the Playwright + TypeScript project | TK-32 | M | Draft | — |
-| [TK-34](FT-14-tasks/TK-34-playwright-lint-format.md) | Lint, formatting and type check | TK-33 | S | Draft | — |
-| [TK-35](FT-14-tasks/TK-35-first-api-test.md) | Fixtures, health client and first API test | TK-33, TK-5 | S | Draft | — |
+| [TK-32](FT-14-tasks/TK-32-playwright-design-and-mapping.md) | Playwright design documents, test case mapping and steering | — | M | In progress | [#55](https://github.com/vietvuh/hello-software-testing/issues/55) |
+| [TK-33](FT-14-tasks/TK-33-scaffold-playwright-project.md) | Scaffold the Playwright + TypeScript project | TK-32 | M | Draft | [#56](https://github.com/vietvuh/hello-software-testing/issues/56) |
+| [TK-34](FT-14-tasks/TK-34-playwright-lint-format.md) | Lint, formatting and type check | TK-33 | S | Draft | [#57](https://github.com/vietvuh/hello-software-testing/issues/57) |
+| [TK-35](FT-14-tasks/TK-35-first-api-test.md) | Fixtures, health client and first API test | TK-33, TK-5 | S | Draft | [#58](https://github.com/vietvuh/hello-software-testing/issues/58) |
 
 Suggested order: TK-32 → TK-33 → TK-34, TK-35.
 

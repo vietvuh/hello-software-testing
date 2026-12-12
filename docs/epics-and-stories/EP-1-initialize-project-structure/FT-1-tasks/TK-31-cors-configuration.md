@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#54](https://github.com/vietvuh/hello-software-testing/issues/54) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-24 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-3, TK-4 |
 | Estimate | S |
@@ -15,18 +15,31 @@ The frontend is served from a different origin, so the browser sends CORS prefli
 checks `Access-Control-Allow-Origin`. The exact responses are in
 [product.md](../../../../.kiro/steering/product.md), "CORS".
 
-Already in place (TK-3): the CORS middleware, `CORS_ALLOWED_ORIGINS` as an environment
-variable with its default, and `TestCORS` and `TestCORSPreflight`.
+TK-3 delivered the CORS middleware and the `CORS_ALLOWED_ORIGINS` variable. This task adds:
 
-Still to do:
+- Reading `backend/.env` at start-up; real environment variables win; a missing file is fine
+  (DEC-23), using `github.com/joho/godotenv`.
+- A clear configuration error for an invalid origin, including `*` (DEC-26).
+- No `HEAD` in `Access-Control-Allow-Methods`: `HEAD` returns `404`.
+- Updated `backend/README.md`, `backend/design/` and `.env.example`.
 
-- Read `backend/.env` at start-up; real environment variables win; a missing file is fine
-  (DEC-23). `github.com/joho/godotenv` does this.
-- Fail with a clear configuration error for an invalid origin. Today the service panics with
-  a stack trace, for example for a trailing slash or a missing scheme.
-- Reject `*` if OQ-22 is confirmed.
-- Stop advertising `HEAD` in `Access-Control-Allow-Methods`: `HEAD` returns `404`.
-- Update `backend/README.md`, `backend/design/` and `.env.example`.
+## Test cases
+
+| Acceptance criterion | Test cases |
+| --- | --- |
+| Preflight from an allowed origin; HEAD is not advertised | [TC-CORS-01](../../../test/FT-1/test-cases/TC-CORS-01-TK-31-preflight-allowed-origin.md) |
+| Preflight from another origin | [TC-CORS-02](../../../test/FT-1/test-cases/TC-CORS-02-TK-31-preflight-other-origin.md), [TC-CORS-06](../../../test/FT-1/test-cases/TC-CORS-06-TK-31-near-miss-origin.md) |
+| Error responses are readable by the frontend | [TC-CORS-03](../../../test/FT-1/test-cases/TC-CORS-03-TK-31-allowed-origin-on-responses.md), [TC-CORS-04](../../../test/FT-1/test-cases/TC-CORS-04-TK-31-other-origin-on-responses.md) |
+| Several origins | [TC-CORS-05](../../../test/FT-1/test-cases/TC-CORS-05-TK-31-several-origins.md) |
+| `.env` value, environment wins, no `.env` | [TC-CORS-07](../../../test/FT-1/unit-tests/TC-CORS-07-TK-31-dotenv-precedence.md) |
+| Invalid origin, wildcard origin | [TC-CORS-08](../../../test/FT-1/unit-tests/TC-CORS-08-TK-31-invalid-origin.md) |
+| Broken `.env` | [TC-CORS-09](../../../test/FT-1/unit-tests/TC-CORS-09-TK-31-broken-dotenv.md) |
+
+## Check on 2026-12-12
+
+Implemented on `feature/backend`, not yet merged. `make ci` passes, and live requests against
+the built backend meet every acceptance criterion below. The functional test cases are not
+automated yet.
 
 ## Acceptance criteria
 
@@ -71,4 +84,18 @@ Scenario: Invalid origin
   Given CORS_ALLOWED_ORIGINS=localhost:5173
   When the backend starts
   Then it exits with an error that names CORS_ALLOWED_ORIGINS, without a stack trace
+
+Scenario: Wildcard origin
+  Given CORS_ALLOWED_ORIGINS=*
+  When the backend starts
+  Then it exits with an error that names CORS_ALLOWED_ORIGINS
+
+Scenario: Broken .env file
+  Given backend/.env has a line that is not KEY=value
+  When the backend starts
+  Then it exits with an error that names .env and does not quote the file
+
+Scenario: HEAD is not advertised
+  When an allowed origin sends a preflight
+  Then Access-Control-Allow-Methods does not include HEAD
 ```

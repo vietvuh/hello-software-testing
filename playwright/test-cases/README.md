@@ -26,6 +26,7 @@ listed: Playwright does not run them.
 | Behaviour | Short title |
 | Priority | From the case file |
 | Spec file | Path under `playwright/`; planned until the status is `Automated` |
+| Task | The task that automates the case |
 | Status | See below |
 
 | Status | Meaning |

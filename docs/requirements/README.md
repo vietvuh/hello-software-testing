@@ -73,6 +73,6 @@ add it here first, then create or update the epics and features that cover it.
 | CORS for a frontend on another origin | FT-1 (TK-31), FT-5 | — |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
 | Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |
-| Test design, Playwright, k6 suites | EP-1 (FT-14 Playwright project setup, REQ-TST-08, 09), EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |
+| Test design, Playwright, k6 suites | EP-1 (FT-14 Playwright project setup, REQ-TST-08, 09; FT-1 functional tests TK-36 to 40), EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |
 
 Full per-requirement coverage is in each file's **Covered by** column.

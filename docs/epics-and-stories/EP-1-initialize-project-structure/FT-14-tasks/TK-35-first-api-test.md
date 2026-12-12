@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#58](https://github.com/vietvuh/hello-software-testing/issues/58) |
 | Feature | [FT-14](../FT-14-playwright-project-layout.md) |
 | Status | Draft |
 | Requirements | REQ-TST-03, REQ-TST-08 |

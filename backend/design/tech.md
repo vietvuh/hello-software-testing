@@ -10,7 +10,7 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | Language | Go 1.27.5, pinned by the `go` line in `go.mod` | Same version locally and in CI; Go downloads it automatically when the local one is older |
 | Web framework | Echo v5, v5.4.7 | Current stable major (DEC-09); requires Go 1.25+ |
 | Dev tools | Go modules with the `tool` directive: govulncheck v1.10.0, mockgen (`go.uber.org/mock`) v0.6.0 | No extra installer |
-| Config | Environment variables into a typed struct (`caarlos0/env` or `os.Getenv`) | Twelve-factor; fits container platforms |
+| Config | Environment variables into a typed struct (`os.LookupEnv`), with an optional `.env` file read by `github.com/joho/godotenv` v1.5.1 (DEC-23) | Twelve-factor; fits container platforms; no shell step locally |
 | Logging | `log/slog` with the JSON handler | Standard library, structured |
 | JWT verification | One JWKS-aware JWT library behind `internal/auth` (chosen in FT-9, e.g. `lestrrat-go/jwx`) | Keeps the rest of the code IdP-agnostic |
 | Unit testing | `testing`, `net/http/httptest`, testify v1.12.1 | Full router in-process |
@@ -37,9 +37,10 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | golangci-lint v2.15.0 | `GOLANGCI_LINT_VERSION` in `Makefile` | Pinned (TK-1) |
 | Redocly CLI 2.90.0 | `REDOCLY_VERSION` in `Makefile` | Pinned (TK-2) |
 | `go.yaml.in/yaml/v3` v3.0.6 | `require` in `go.mod` | Pinned (TK-2) |
+| godotenv v1.5.1 | `require` in `go.mod` | Added in TK-31 |
 | Echo v5.4.7, testify v1.12.1 | `require` in `go.mod` | Added by `go get` in TK-3 (`go mod tidy` drops unused modules, so they cannot be pinned before code imports them) |
 | JWT library | `require` in `go.mod` | Chosen in FT-9 (candidate: `lestrrat-go/jwx/v3` v3.5.1) |
-| Config library | `require` in `go.mod`, or none | Decided in TK-3 (`caarlos0/env/v11` v11.4.2 or `os.Getenv`) |
+| Config library | none | `os.LookupEnv` (TK-3) |
 
 Module path: `github.com/vietvuh/hello-software-testing/backend`. Versions checked on 2026-12-06
 against go.dev and the Go module proxy.
@@ -50,15 +51,17 @@ against go.dev and the Go module proxy.
 | --- | --- | --- |
 | `PORT` | `8000` | Listen port |
 | `APP_NAME` | to decide (OQ-06) | Name in the `/hello` message |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Frontend origin(s) |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Frontend origin(s), comma separated, each `scheme://host[:port]`; wildcards rejected (DEC-26) |
 | `AUTH0_DOMAIN` | — | Auth0 tenant; issuer and JWKS URL derive from it |
 | `AUTH0_AUDIENCE` | — | API identifier the access token must target |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 
 Placeholders only in `.env.example`; real values in an untracked `.env` or CI secrets.
 
-Planned (TK-31, REQ-APP-24): the backend reads `.env` itself at start-up, and real environment
-variables win over it. Today `.env` has to be loaded into the shell first.
+At start-up the backend reads `.env` from the working directory (REQ-APP-24, DEC-23). A variable
+already set in the environment wins, and a missing file is not an error. An unreadable or
+malformed file, or an invalid value, stops the start-up with a message and exit code 1. A parse
+error does not quote the file, because it may hold secrets.
 
 ## Commands
 

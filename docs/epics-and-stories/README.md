@@ -83,9 +83,9 @@ issue in this repo and an item in the
 | [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Draft | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
 | [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | Draft | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 | [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | Draft | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
-| [FT-14](EP-1-initialize-project-structure/FT-14-playwright-project-layout.md) | Playwright project initialization and layout | EP-1 | In progress | — |
+| [FT-14](EP-1-initialize-project-structure/FT-14-playwright-project-layout.md) | Playwright project initialization and layout | EP-1 | In progress | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |
 
 ## Not yet defined
 
 Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
-as epics later: Playwright functional and E2E suites (the project itself is set up by FT-14), k6 performance tests, and non-local environments (later features of EP-3).
+as epics later: Playwright functional and E2E suites (the project itself is set up by FT-14; FT-1's functional tests are TK-36 to TK-40), k6 performance tests, and non-local environments (later features of EP-3).

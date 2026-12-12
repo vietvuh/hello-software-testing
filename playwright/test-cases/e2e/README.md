@@ -8,8 +8,8 @@ Browser journeys through the frontend and the real backend, tag `@e2e`. Automate
 No end-to-end test case is designed yet, so there is nothing to map. Add a section per
 feature as its test design appears in `docs/test/`, using these columns:
 
-| Test case | Behaviour | Priority | Spec file | Status |
-| --- | --- | --- | --- | --- |
+| Test case | Behaviour | Priority | Spec file | Task | Status |
+| --- | --- | --- | --- | --- | --- |
 
 ## Features that will need end-to-end cases
 
