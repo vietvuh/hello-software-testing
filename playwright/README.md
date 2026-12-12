@@ -59,6 +59,16 @@ start a second backend with their own settings, so they need Go (the version in
 
 The other CORS tests expect the backend's default `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
 
+The running backend needs `AUTH0_DOMAIN` and `AUTH0_AUDIENCE` to start. For the public tests,
+the greeting ones included, the placeholders of `backend/.env.example` are enough: every token
+they send is rejected.
+
+The secured API tests (`npm run test:api`) log in to Auth0 first. They need `AUTH0_DOMAIN`,
+`AUTH0_CLIENT_ID` (a Single Page Application), `AUTH0_AUDIENCE`, `AUTH0_TEST_USERNAME` and
+`AUTH0_TEST_PASSWORD`, the callback URL `<APP_BASE_URL>/` allowed in that application, and a
+backend set to the same tenant and audience. The frontend does not have to run
+([how the login works](design/design.md#authentication)).
+
 A `.env` file is optional. Public tests use the defaults (frontend `http://localhost:5173`,
 backend `http://localhost:8000`). To change them or to run the secured tests:
 

@@ -1,6 +1,9 @@
 package server
 
 import (
+	"bytes"
+	"context"
+	"errors"
 	"io"
 	"log/slog"
 	"net/http"
@@ -11,6 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"github.com/vietvuh/hello-software-testing/backend/internal/auth"
 	"github.com/vietvuh/hello-software-testing/backend/internal/handler"
 )
 
@@ -20,10 +24,24 @@ func testHandlers() *handler.Handlers {
 	return handler.New("Test App")
 }
 
+const goodToken = "good-token"
+
+// stubValidator accepts goodToken only. Token checks are tested in package auth.
+type stubValidator struct{}
+
+func (stubValidator) Validate(_ context.Context, token string) (auth.User, error) {
+	if token != goodToken {
+		return auth.User{}, errors.New("bad token")
+	}
+	return auth.User{Sub: "auth0|1", Name: "Test Student"}, nil
+}
+
+func testRequireJWT() echo.MiddlewareFunc { return auth.RequireJWT(stubValidator{}) }
+
 func newTestServer(t *testing.T) *echo.Echo {
 	t.Helper()
 	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
-	return New(testHandlers(), []string{allowedOrigin}, logger)
+	return New(testHandlers(), testRequireJWT(), []string{allowedOrigin}, logger)
 }
 
 func TestRequestIDHeader(t *testing.T) {
@@ -198,4 +216,70 @@ func TestHelloMethods(t *testing.T) {
 		e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodOptions, "/backend/v0/hello", nil))
 		assert.Equal(t, http.StatusNoContent, rec.Code)
 	})
+}
+
+const (
+	greetingPath  = "/backend/v0/greeting"
+	requiredBody  = `{"error-code":"ERR_TOKEN_REQUIRED","error-message":"Token is missing"}`
+	illegalBody   = `{"error-code":"ERR_ILLEGAL_TOKEN","error-message":"Token is illegal"}`
+	notFoundBody  = `{"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`
+	greetingBody  = `{"message":"Hello"}`
+	junkAuthValue = "Bearer junk"
+)
+
+func TestPublicAndPrivateRoutes(t *testing.T) {
+	e := newTestServer(t)
+
+	tests := []struct {
+		name     string
+		method   string
+		path     string
+		auth     string
+		wantCode int
+		wantBody string // "" means not checked
+	}{
+		{"greeting without a token", http.MethodGet, greetingPath, "", http.StatusUnauthorized, requiredBody},
+		{"greeting with a bad token", http.MethodGet, greetingPath, junkAuthValue, http.StatusUnauthorized, illegalBody},
+		{"greeting with a good token", http.MethodGet, greetingPath, "Bearer " + goodToken, http.StatusOK, greetingBody},
+		{"hello ignores a bad token", http.MethodGet, "/backend/v0/hello", junkAuthValue, http.StatusOK, ""},
+		{"health ignores a bad token", http.MethodGet, "/backend/v0/health", junkAuthValue, http.StatusOK, ""},
+		{"POST greeting is not found", http.MethodPost, greetingPath, "", http.StatusNotFound, notFoundBody},
+		{"trailing slash is not found", http.MethodGet, greetingPath + "/", "", http.StatusNotFound, notFoundBody},
+		{"unknown path is not found", http.MethodGet, "/backend/v0/nope", "", http.StatusNotFound, notFoundBody},
+		{"OPTIONS needs no token", http.MethodOptions, greetingPath, "", http.StatusNoContent, ""},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			req := httptest.NewRequestWithContext(t.Context(), tt.method, tt.path, nil)
+			if tt.auth != "" {
+				req.Header.Set(echo.HeaderAuthorization, tt.auth)
+			}
+			req.Header.Set(echo.HeaderOrigin, allowedOrigin)
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, req)
+
+			assert.Equal(t, tt.wantCode, rec.Code)
+			// The frontend must be able to read a 401.
+			assert.Equal(t, allowedOrigin, rec.Header().Get(echo.HeaderAccessControlAllowOrigin))
+			if tt.wantBody != "" {
+				assert.JSONEq(t, tt.wantBody, rec.Body.String())
+			}
+		})
+	}
+}
+
+func TestTokenIsNotLogged(t *testing.T) {
+	var log bytes.Buffer
+	e := New(testHandlers(), testRequireJWT(), []string{allowedOrigin}, slog.New(slog.NewJSONHandler(&log, nil)))
+
+	for _, token := range []string{goodToken, "rejected-token"} {
+		req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, greetingPath, nil)
+		req.Header.Set(echo.HeaderAuthorization, "Bearer "+token)
+		e.ServeHTTP(httptest.NewRecorder(), req)
+	}
+
+	assert.Contains(t, log.String(), greetingPath, "TC-JWT-09 both requests are logged")
+	for _, secret := range []string{goodToken, "rejected-token", "Bearer", echo.HeaderAuthorization} {
+		assert.NotContains(t, log.String(), secret, "TC-JWT-09")
+	}
 }

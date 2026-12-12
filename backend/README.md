@@ -4,13 +4,11 @@ The backend service of the `hello-software-testing` example app: a small Go + Ec
 under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-issued JWTs.
 
 > Status: work in progress under
-> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md).
-> The tooling, the Echo server scaffold, configuration loading, the error handler, the
-> `/backend/v0/hello` and `/backend/v0/health` endpoints, the OpenAPI spec and the Docker image
-> build (`Dockerfile`, `.dockerignore`, `make docker-build`) are in place, so `make ci`,
-> `make run`, `make build`, the Docker steps and the `/hello` and `/health` curl examples work.
-> `/greeting` is not implemented yet (see the notes in "Try the API"), and its `curl` examples
-> need that feature.
+> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
+> and [FT-9](../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-9-backend-jwt-verification.md).
+> The `/hello`, `/health` and `/greeting` endpoints, token verification, the OpenAPI spec and
+> the Docker image build work. `/greeting` answers `{"message": "Hello"}`; the user's name
+> comes with FT-12.
 
 ## Start here
 
@@ -30,14 +28,12 @@ these files in the same pull request.
 | --- | --- | --- | --- |
 | `GET /backend/v0/hello` | Public | `200 {"message": "Welcome to <APP_NAME>"}` | — |
 | `GET /backend/v0/health` | Public | `200 {"status": "UP"}` | — |
-| `GET /backend/v0/greeting` | Bearer JWT (Auth0) | `200 {"message": "Hello <name>"}` | `401 ERR_TOKEN_REQUIRED`, `401 ERR_ILLEGAL_TOKEN` |
+| `GET /backend/v0/greeting` | Bearer JWT (Auth0) | `200 {"message": "Hello"}` (name: FT-12) | `401 ERR_TOKEN_REQUIRED`, `401 ERR_ILLEGAL_TOKEN` |
 | Any other path or method under `/backend/*` | — | — | `404 ERR_NOT_FOUND` |
 
 Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and the OpenAPI spec.
 
 ## Build and run locally
-
-> Written against the planned design. TK-1 checks every step once the code lands.
 
 ### Prerequisites
 
@@ -67,14 +63,18 @@ Edit `.env`:
 | `PORT` | `8000` | Optional, default 8000 |
 | `APP_NAME` | `Hello Testing` | Shown in the `/hello` message; unset or blank gives `Hello Software Testing` |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin(s), comma separated, each `scheme://host[:port]`; no `*` or trailing slash |
-| `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
-| `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |
+| `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | **Required.** Host name only, from your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
+| `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | **Required.** The identifier of your Auth0 API |
 | `LOG_LEVEL` | `info` | Optional |
 
 The backend reads `.env` from the directory it is started in, so start it from `backend/`. A
 variable already set in the environment wins over the file, and the file is optional.
 
 `.env` is git-ignored. Never commit real values.
+
+The backend does not start without the two Auth0 settings. The placeholders from
+`.env.example` are enough for the public endpoints: Auth0 is contacted only when a token
+arrives.
 
 ### 2. Check, test and build
 
@@ -161,11 +161,8 @@ With a real token: get an access token for your Auth0 API (for a test user, see 
 
 ```bash
 curl -i -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8000/backend/v0/greeting
-# 200 {"message":"Hello <your name>"}
+# 200 {"message":"Hello"}
 ```
-
-`/greeting` needs FT-9 (token verification) and FT-12 (greeting body); before those land it
-is not available.
 
 ### Troubleshooting
 
@@ -173,7 +170,9 @@ is not available.
 | --- | --- |
 | Exits at start with a config error | A variable is invalid, in the environment or in `.env`; the message names it, or says `.env` cannot be read or parsed |
 | `bind: address already in use` | Port 8000 is taken; set `PORT` or stop the other process |
-| `/greeting` always `ERR_ILLEGAL_TOKEN` | `AUTH0_DOMAIN` or `AUTH0_AUDIENCE` does not match the token's `iss` / `aud`, or the token expired |
+| `/greeting` always `ERR_ILLEGAL_TOKEN` | `AUTH0_DOMAIN` or `AUTH0_AUDIENCE` does not match the token's `iss` / `aud`, the token expired, or an ID token was sent instead of the access token |
+| Log line `fetch signing keys failed` | The backend cannot reach the JWKS URL in the line: check `AUTH0_DOMAIN` and the network |
+| `AUTH0_DOMAIN is required` | Add both Auth0 settings to `.env` (step 1) |
 | Browser call blocked by CORS | `CORS_ALLOWED_ORIGINS` does not include the frontend origin |
 
 ## Related

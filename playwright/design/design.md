@@ -11,12 +11,14 @@ Built in TK-35: `BaseClient`, `HealthClient`, the `publicApi` and `healthClient`
 `tests/api/public/not-found.spec.ts`. Built in TK-38 to TK-40: `PathClient.send`, `CorsClient`
 and the `corsClient` fixture, `expectNoCorsAllowHeaders`, the second-backend fixture and
 the CORS specs. Built in TK-53: `HelloClient`, the `helloClient` fixture,
-`tests/api/public/hello.spec.ts` and the `startBackend` fixture. Built in TK-41 to TK-45: `ui.fixture.ts` with the
+`tests/api/public/hello.spec.ts` and the `startBackend` fixture. Built in TK-57: `GreetingClient`,
+the `greetingClient` fixture, `assertions/unauthorized.ts`, `builders/jwt.ts` and
+`tests/api/public/greeting-auth.spec.ts`; and the login `setup`
+spec with `tests/api/secured/greeting.spec.ts`. Built in TK-41 to TK-45: `ui.fixture.ts` with the
 `configStub` fixture, the `TopBar`, `AppShellPage` and `ConfigErrorPage` objects, the
 `expectConfigError` assertion, `test-data/config/valid.json`, `relativeLuminance`
 (`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Built in TK-55: the
-`helloStub` fixture, the `LandingPage` object and `tests/e2e/public/landing.spec.ts`. Still missing: `token.store.ts`, the other Page Objects, the `setup` spec, the secured
-tests and the secured fixtures. The code for those is the pattern
+`helloStub` fixture, the `LandingPage` object and `tests/e2e/public/landing.spec.ts`. Still missing: the other Page Objects and the secured E2E tests. The code for those is the pattern
 to follow when they are built; adjust selectors to what the app and the Auth0 pages really
 render.
 
@@ -57,6 +59,7 @@ playwright/
 │   │   └── env.ts                  # typed, lazily validated environment variables
 │   ├── auth/
 │   │   ├── auth.paths.ts           # paths of .auth/user.json and .auth/tokens.json
+│   │   ├── pkce.ts                 # code_verifier, code_challenge, state
 │   │   └── token.store.ts          # save, load and expiry check for the captured token
 │   ├── api/
 │   │   ├── clients/                # one client per resource
@@ -68,9 +71,11 @@ playwright/
 │   │   │   └── path.client.ts      # any method, the path is the test data
 │   │   ├── assertions/             # checks shared by specs
 │   │   │   ├── cors.ts             # expectNoCorsAllowHeaders
-│   │   │   └── not-found.ts        # expectNotFound: the 404 ERR_NOT_FOUND response
+│   │   │   ├── not-found.ts        # expectNotFound: the 404 ERR_NOT_FOUND response
+│   │   │   └── unauthorized.ts     # expectTokenRequired, expectIllegalToken: the two 401s
 │   │   ├── schemas/                # response contracts (zod), optional
-│   │   └── builders/               # request and test data builders, when a request has a body
+│   │   └── builders/               # request and test data builders
+│   │       └── jwt.ts              # JWTs our tenant did not sign, all to be rejected
 │   ├── ui/
 │   │   ├── color.ts                # relativeLuminance: is a background light or dark
 │   │   ├── pages/                  # Page Objects
@@ -85,16 +90,17 @@ playwright/
 │   │   └── assertions/             # checks shared by specs
 │   │       └── config-error.ts     # expectConfigError: the error screen, nothing of the app
 │   └── fixtures/
-│       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients, pathClient
+│       ├── api.fixture.ts          # publicApi, tokens, typed clients, pathClient
 │       ├── ui.fixture.ts           # page objects, configStub, helloStub, validConfig
 │       └── second-backend.fixture.ts  # startBackend: a backend with its own settings
 │
 ├── tests/
 │   ├── setup/
-│   │   └── auth.setup.ts           # browser login -> .auth/user.json + .auth/tokens.json
+│   │   └── auth.setup.ts           # Auth0 login (PKCE) -> .auth/user.json + .auth/tokens.json
 │   ├── api/                        # FUNCTIONAL tests (tag @api)
 │   │   ├── public/                 # no token
 │   │   │   ├── health.spec.ts
+│   │   │   ├── greeting-auth.spec.ts   # 401, methods and CORS of the private greeting
 │   │   │   ├── cors.spec.ts
 │   │   │   ├── cors-origins.spec.ts
 │   │   │   └── not-found.spec.ts
@@ -139,27 +145,33 @@ not-found tests, where the paths are the cases. Every other client keeps its pat
 
 ## Authentication
 
-Both secured suites use the OAuth 2.0 Authorization Code flow with PKCE against Auth0, the
-same way a user does (DEC-25, proposed). The `setup` project logs in **once** per run.
+Secured tests use the OAuth 2.0 Authorization Code flow with PKCE against Auth0, the same
+flow the frontend uses. The `setup` project logs in **once** per run and plays the client's
+part itself, so it does not need the frontend (DEC-30).
 
 ```text
-tests/setup/auth.setup.ts (browser)
-  1. open APP_BASE_URL/#/login and click Login  -> SPA redirects to Auth0 /authorize
-  2. fill user name and password on Universal Login
-  3. Auth0 redirects back with ?code=...
-  4. SPA POSTs code + PKCE verifier to /oauth/token   <- setup captures this response
-  5. save .auth/tokens.json  (access_token, expires_at)  -> used by api-auth
-  6. save .auth/user.json    (storageState)              -> used by e2e-auth
+tests/setup/auth.setup.ts
+  1. make a code_verifier, its code_challenge (S256) and a state        src/auth/pkce.ts
+  2. open https://<AUTH0_DOMAIN>/authorize with client_id, audience,
+     redirect_uri=<APP_BASE_URL>/ and the challenge
+  3. fill user name and password on Universal Login                     auth0-login.page.ts
+     (accept the consent page if Auth0 shows one)
+  4. Auth0 redirects to <APP_BASE_URL>/?code=...  -> read the code from that request
+  5. POST code + verifier to /oauth/token  (public client, no secret)
+  6. save .auth/tokens.json  (access token, ID token, expiry)  -> used by api-auth
+  7. save .auth/user.json    (Auth0 session cookies)           -> for e2e-auth
 ```
 
-The setup reads the `/oauth/token` **network response**, so it works although the app keeps
-tokens only in memory.
+- The password is set on the field with `evaluate`, not `fill`: Playwright writes filled values
+  into reports and error messages. The `setup` project records no trace or screenshot.
+- `tests/api/secured/` reads the tokens through the `tokens` fixture.
+- The suite does not refresh tokens. When one has expired, run again.
 
-What this means for E2E tests:
+What this means for E2E tests, once FT-8 and FT-13 exist:
 
-- `user.json` holds cookies (the Auth0 session and the SDK's "is authenticated" hint), no
-  tokens. The app signs in again by itself through **silent login** (FT-13), so `e2e-auth`
-  needs FT-13 to work.
+- `user.json` holds cookies only, no app tokens. The app signs in again by itself through
+  **silent login** (FT-13). The "is authenticated" hint cookie of the SDK is set by the app,
+  so the E2E setup may have to log in through the app instead.
 - Silent login runs on the landing and login pages only. A secured test starts at `/`, waits
   until the top bar shows **Logout**, then navigates by clicking. `page.goto` reloads the app
   and drops the tokens.
@@ -167,123 +179,23 @@ What this means for E2E tests:
   [design.md](../../.kiro/steering/design.md). Never switch the app to `localStorage` to
   make a test pass: tokens stay in memory (REQ-NFR-01).
 
-The suite does not refresh tokens. Refresh token rotation is on, so parallel workers reusing
-one refresh token would trigger Auth0's reuse detection. Keep the test tenant's access token
-lifetime longer than a full run; when a token has expired, run again.
-
 ## Shared code
 
 ### `src/config/env.ts`
 
-```ts
-// Load playwright/.env when it exists. Variables already set (for example CI secrets) win.
-// A missing file is fine: public tests need no credentials.
-try {
-  process.loadEnvFile();
-} catch {
-  // no .env file
-}
+Typed environment variables. It loads `playwright/.env` when it exists; variables already set
+(for example CI secrets) win. Each Auth0 value is a getter that fails with the variable name,
+so it is checked only when used and public tests run without credentials.
 
-function required(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing environment variable: ${name}`);
-  return value;
-}
+### `src/auth/`
 
-// Getters: a value is checked only when used, so public tests run without credentials.
-export const env = {
-  get appBaseUrl() {
-    return process.env.APP_BASE_URL ?? 'http://localhost:5173';
-  },
-  get apiBaseUrl() {
-    return process.env.API_BASE_URL ?? 'http://localhost:8000';
-  },
-  get tokenUrl() {
-    return `https://${required('AUTH0_DOMAIN')}/oauth/token`;
-  },
-  get clientId() {
-    return required('AUTH0_CLIENT_ID');
-  },
-  get username() {
-    return required('AUTH0_TEST_USERNAME');
-  },
-  get password() {
-    return required('AUTH0_TEST_PASSWORD');
-  },
-};
-```
+| File             | Holds                                                              |
+| ---------------- | ------------------------------------------------------------------ |
+| `auth.paths.ts`  | `.auth/user.json` and `.auth/tokens.json`                          |
+| `pkce.ts`        | `randomText()` and `codeChallenge(verifier)`                       |
+| `token.store.ts` | `saveTokens`, `loadTokens` (fails when missing or about to expire) |
 
-### `src/auth/auth.paths.ts` and `token.store.ts`
-
-```ts
-export const STORAGE_STATE = '.auth/user.json';
-export const TOKENS_FILE = '.auth/tokens.json';
-```
-
-```ts
-import fs from 'node:fs';
-import path from 'node:path';
-import { TOKENS_FILE } from './auth.paths';
-
-export interface TokenResponse {
-  access_token: string;
-  expires_in: number; // seconds
-}
-
-export interface StoredTokens {
-  access_token: string;
-  expires_at: number; // epoch ms
-}
-
-export function saveTokens(raw: TokenResponse): void {
-  const tokens: StoredTokens = {
-    access_token: raw.access_token,
-    expires_at: Date.now() + raw.expires_in * 1000,
-  };
-  fs.mkdirSync(path.dirname(TOKENS_FILE), { recursive: true });
-  fs.writeFileSync(TOKENS_FILE, JSON.stringify(tokens, null, 2));
-}
-
-export function loadAccessToken(skewMs = 60_000): string {
-  if (!fs.existsSync(TOKENS_FILE)) {
-    throw new Error(`${TOKENS_FILE} not found. Run a project that depends on "setup".`);
-  }
-  const tokens = JSON.parse(fs.readFileSync(TOKENS_FILE, 'utf-8')) as StoredTokens;
-  if (Date.now() > tokens.expires_at - skewMs) {
-    throw new Error('Access token expired. Run the tests again to log in afresh.');
-  }
-  return tokens.access_token;
-}
-```
-
-### `tests/setup/auth.setup.ts`
-
-```ts
-import { test as setup, expect } from '@playwright/test';
-import { env } from '../../src/config/env';
-import { STORAGE_STATE } from '../../src/auth/auth.paths';
-import { saveTokens, type TokenResponse } from '../../src/auth/token.store';
-import { Auth0LoginPage } from '../../src/ui/pages/auth0-login.page';
-import { LoginPage } from '../../src/ui/pages/login.page';
-
-setup('log in through the Authorization Code flow', async ({ page }) => {
-  // Start listening BEFORE triggering the login
-  const tokenResponse = page.waitForResponse(
-    (res) => res.url() === env.tokenUrl && res.request().method() === 'POST' && res.ok(),
-  );
-
-  const loginPage = new LoginPage(page);
-  await loginPage.goto();
-  await loginPage.startLogin();
-  await new Auth0LoginPage(page).login(env.username, env.password);
-
-  // Back in the app and signed in
-  await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
-
-  saveTokens((await (await tokenResponse).json()) as TokenResponse);
-  await page.context().storageState({ path: STORAGE_STATE });
-});
-```
+The login itself is [tests/setup/auth.setup.ts](../tests/setup/auth.setup.ts).
 
 ### Page Objects
 
@@ -304,20 +216,8 @@ export class LoginPage {
 }
 ```
 
-```ts
-import type { Page } from '@playwright/test';
-
-export class Auth0LoginPage {
-  constructor(private readonly page: Page) {}
-
-  async login(username: string, password: string): Promise<void> {
-    // Auth0 owns this page, so ids are used; adjust to the tenant's template.
-    await this.page.locator('#username').fill(username);
-    await this.page.locator('#password').fill(password);
-    await this.page.getByRole('button', { name: 'Continue', exact: true }).click();
-  }
-}
-```
+`Auth0LoginPage` ([auth0-login.page.ts](../src/ui/pages/auth0-login.page.ts)) handles Universal
+Login, including "identifier first" tenants and the consent page.
 
 ### `src/api/clients/`
 
@@ -333,8 +233,8 @@ export abstract class BaseClient {
 import { BaseClient } from './base.client';
 
 export class GreetingClient extends BaseClient {
-  get() {
-    return this.api.get('/backend/v0/greeting');
+  get(options?: GreetingRequestOptions) {
+    return this.api.get('/backend/v0/greeting', options);
   }
 }
 ```
@@ -379,33 +279,16 @@ export class PathClient extends BaseClient {
 
 ### `src/fixtures/api.fixture.ts`
 
-Built now: `publicApi`, `healthClient` and `pathClient`. Later work (needs `token.store.ts` and the `setup`
-spec): `authApi`, `accessToken` and `greetingClient`. The code below shows the target state.
+Built: `publicApi`, `healthClient`, `helloClient`, `pathClient`, `corsClient`, `greetingClient`
+and the worker fixture `tokens`. A secured test sets the `Authorization` header itself, because
+the token is its test data.
 
 ```ts
-import { test as base, expect, type APIRequestContext } from '@playwright/test';
-import { env } from '../config/env';
-import { loadAccessToken } from '../auth/token.store';
-import { GreetingClient } from '../api/clients/greeting.client';
-import { HealthClient } from '../api/clients/health.client';
-import { PathClient } from '../api/clients/path.client';
-
-type TestFixtures = {
-  publicApi: APIRequestContext; // no Authorization header
-  healthClient: HealthClient; // built on publicApi
-  pathClient: PathClient; // built on publicApi, any path
-  authApi: APIRequestContext; // later: Authorization: Bearer <JWT>
-  greetingClient: GreetingClient; // later: built on authApi
-};
-
-type WorkerFixtures = {
-  accessToken: string; // later: read once per worker, only if a test needs it
-};
-
 export const test = base.extend<TestFixtures, WorkerFixtures>({
-  accessToken: [
+  // Read once per worker, and only if a test asks for it.
+  tokens: [
     async ({}, use) => {
-      await use(loadAccessToken());
+      await use(loadTokens());
     },
     { scope: 'worker' },
   ],
@@ -416,32 +299,13 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
     await context.dispose();
   },
 
-  authApi: async ({ playwright, accessToken }, use) => {
-    const context = await playwright.request.newContext({
-      baseURL: env.apiBaseUrl,
-      extraHTTPHeaders: { Authorization: `Bearer ${accessToken}` },
-    });
-    await use(context);
-    await context.dispose();
-  },
-
-  healthClient: async ({ publicApi }, use) => {
-    await use(new HealthClient(publicApi));
-  },
-
-  pathClient: async ({ publicApi }, use) => {
-    await use(new PathClient(publicApi));
-  },
-
-  greetingClient: async ({ authApi }, use) => {
-    await use(new GreetingClient(authApi));
+  greetingClient: async ({ publicApi }, use) => {
+    await use(new GreetingClient(publicApi));
   },
 });
-
-export { expect };
 ```
 
-Fixtures load lazily: a test that uses only `publicApi` never reads `tokens.json`.
+Fixtures load lazily: a test that does not ask for `tokens` never reads `tokens.json`.
 
 ### `src/fixtures/second-backend.fixture.ts`
 
@@ -453,8 +317,10 @@ Some cases need a backend with other settings: two allowed origins (`TC-CORS-05`
 | `backendBinary`          | worker | Builds `./cmd/backend` once into a temporary folder; `null` without Go          |
 | `startBackend(settings)` | test   | Starts the binary on a free port, returns its base URL, stops it after the test |
 
-`APP_NAME` and `CORS_ALLOWED_ORIGINS` are removed from the inherited environment before the
-settings are added, so "not set" is really not set. The working directory is the temporary
+`APP_NAME`, `CORS_ALLOWED_ORIGINS`, `AUTH0_DOMAIN` and `AUTH0_AUDIENCE` are removed from the
+inherited environment before the settings are added, so "not set" is really not set. The two
+Auth0 settings then get placeholders (TK-56 makes them required); no token is sent, so Auth0
+is never contacted. The working directory is the temporary
 folder, so `backend/.env` is not read. The tests still check the backend only over HTTP.
 
 It is a fixture and not Playwright's `webServer`: `webServer` starts for every run, E2E
@@ -503,7 +369,7 @@ export { expect };
 ## Writing tests
 
 Every test title starts with its test case ID and ends with its suite tag. The examples with
-a `TC-GREET` or `TC-PROF` ID use placeholders: those test cases are not written yet.
+a `TC-PROF` ID are not built yet: those cases are not written.
 
 ### Functional, public
 
@@ -572,13 +438,15 @@ written only in `src/api/assertions/not-found.ts`, so the spec does not repeat i
 
 ```ts
 // tests/api/secured/greeting.spec.ts
-import { test, expect } from '../../../src/fixtures/api.fixture';
+test('TC-GREET-01 a valid Auth0 access token is accepted @api', async ({
+  greetingClient,
+  tokens,
+}) => {
+  const headers = { Authorization: `Bearer ${tokens.accessToken}` };
 
-test('TC-GREET-01 valid token returns a greeting @api', async ({ greetingClient }) => {
-  const response = await greetingClient.get();
+  const response = await greetingClient.get({ headers });
 
   expect(response.status()).toBe(200);
-  expect(await response.json()).toStrictEqual({ message: 'Hello Test Student' });
 });
 ```
 
@@ -647,10 +515,10 @@ Test quality rules:
 
 ## Limitations
 
-- **API tests with a token need the frontend running**, because the token comes from a
-  browser login. Public API tests need only the backend.
-- **Backend-for-frontend apps** exchange the code on the server, so this capture would find
-  nothing. This app is a SPA; if that changes, choose another token source.
+- **API tests with a token need an Auth0 tenant and test user.** They do not need the
+  frontend. A login page with MFA or a CAPTCHA stops the `setup` project.
+- **Public client only.** The token exchange sends no client secret, so the Auth0 application
+  must be a Single Page Application.
 - **Stack not running.** FT-7 requires a fast, clear failure. Add a reachability check when
   that feature is built.
 - **CI** workflows for Playwright are not built yet.

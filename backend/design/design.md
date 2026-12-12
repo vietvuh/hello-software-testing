@@ -21,11 +21,13 @@ backend/
 │   │   ├── errorhandler.go    custom HTTPErrorHandler (404/405 mapping, ERR_INTERNAL fallback)
 │   │   ├── routes.go          all /backend/v0 routes in one place
 │   │   └── server_test.go     full-router tests: 200 / 401 / 404 cases
-│   ├── handler/               handlers.go, hello.go, health.go and tests; greeting.go follows
+│   ├── handler/               handlers.go, hello.go, health.go, greeting.go and tests
 │   ├── auth/
-│   │   ├── middleware.go      Bearer → validate → put User in context
-│   │   ├── validator.go       Validator interface + Auth0 JWT implementation
-│   │   └── middleware_test.go fake JWKS + test-signed tokens
+│   │   ├── middleware.go      Validator interface, RequireJWT: Bearer → validate → User in context
+│   │   ├── validator.go       Auth0 implementation: signature and claim checks
+│   │   ├── keys.go            JWKS cache
+│   │   ├── user.go            User{Sub, Name} and UserFrom
+│   │   └── *_test.go          header table; fake JWKS + test-signed tokens
 │   └── apierror/apierror.go   Error type, four code constants, one constructor per code
 ├── api/
 │   ├── openapi.yaml           API contract (OpenAPI 3.1), hand-written
@@ -73,26 +75,24 @@ backend/
 
 ## Route registration
 
-Target shape once all endpoints exist:
-
 ```go
 func registerRoutes(e *echo.Echo, h *handler.Handlers, requireJWT echo.MiddlewareFunc) {
 	v0 := e.Group("/backend/v0")
+
+	// Public.
 	v0.GET("/hello", h.Hello)
 	v0.GET("/health", handler.Health)
+
+	// Private: needs a valid Auth0 access token.
 	v0.GET("/greeting", h.Greeting, requireJWT)
 }
 ```
 
-Current state (TK-52): the public routes are registered, with no route middleware:
+A private route is a public one plus `requireJWT`. Put the middleware on the **route**, never
+on the group (`e.Group(path, requireJWT)` or `group.Use`): Echo adds catch-all routes to a
+group with middleware, so unknown paths would answer `401` instead of `404`.
 
-```go
-func registerRoutes(e *echo.Echo, h *handler.Handlers) {
-	v0 := e.Group("/backend/v0")
-	v0.GET("/hello", h.Hello)
-	v0.GET("/health", handler.Health)
-}
-```
+`server.New` receives the ready middleware, so `internal/server` knows nothing about JWT.
 
 `handler.New(appName)` returns the `Handlers` struct for handlers that need a setting.
 `Health` needs none and stays a plain function.
@@ -147,12 +147,29 @@ The `HTTPErrorHandler` in `internal/server/errorhandler.go` applies these rules 
 
 ## Authentication flow (private routes)
 
-1. `auth` middleware reads `Authorization`. Missing or empty bearer → `401 ERR_TOKEN_REQUIRED`.
-2. Validator verifies the JWT: RS256 signature with Auth0 JWKS (cached, refreshed on
-   unknown `kid`), `iss`, `aud`, `exp`/`nbf` with small clock skew. Any failure →
-   `401 ERR_ILLEGAL_TOKEN`.
-3. On success a `User{Sub, Name}` goes into the request context (name from the namespaced
-   custom claim, fallback `sub`).
+The backend is a resource server: it only verifies access tokens. The library is
+`lestrrat-go/jwx/v3` ([tech.md](tech.md)).
+
+1. `RequireJWT` reads `Authorization`. No header, an empty one or a bare `Bearer` →
+   `401 ERR_TOKEN_REQUIRED`. Another scheme → `401 ERR_ILLEGAL_TOKEN`. The scheme ignores
+   letter case (DEC-29).
+2. `Auth0Validator` requires header `alg` `RS256` and a `kid`, takes that public key from the
+   tenant JWKS, and checks the signature, `iss` = `https://<AUTH0_DOMAIN>/`, `aud` contains
+   `AUTH0_AUDIENCE`, `exp` (required) and `nbf` with 60 s clock skew, and `sub` (required).
+   Any failure → `401 ERR_ILLEGAL_TOKEN`; the reason is not sent to the client.
+3. On success a `User{Sub, Name}` goes into the request context (`Name` from the claim
+   `https://hello-software-testing/name`, fallback `sub`). Handlers read it with
+   `auth.UserFrom` and answer `500` when it is missing, so a lost middleware fails closed.
+
+`GET /greeting` answers `{"message": "Hello"}` until FT-12 adds the name.
+
+### Signing keys
+
+`keys.go` fetches the JWKS when the first token needs it, so the backend starts without Auth0.
+It fetches again for an unknown `kid` or when the keys are older than 15 minutes, at most once
+a minute, so made-up `kid` values cannot flood Auth0. A failed fetch keeps the old keys and
+logs a warning. It is a small cache of our own because `jwk.Cache` did not retry promptly
+after a failed first fetch.
 
 ## Testing approach
 
@@ -166,9 +183,11 @@ The `HTTPErrorHandler` in `internal/server/errorhandler.go` applies these rules 
   once). In Echo v5.4.7 `echo.NewContext` takes three arguments (request, recorder and an
   `*echo.Echo`). Without the `Echo` instance `c.JSON` panics.
 - Test titles carry the test case ID, e.g. `TC-HEALTH-01 health handler returns 200 UP`.
-- JWT tests generate an RSA key, serve a fake JWKS from an `httptest.Server`, and sign tokens
-  for valid, expired, wrong-signature, wrong-issuer, wrong-audience and missing cases. The
-  real Auth0 is never called in unit tests.
+- JWT tests (`internal/auth`) generate an RSA key, serve a fake JWKS from an `httptest.Server`
+  and sign tokens for each claim and signature case, with a fixed clock for the expiry
+  boundaries. The real Auth0 is never called in unit tests.
+- Router tests use a stub `Validator`: they check which routes are private, not how a token is
+  verified.
 - Run with `-race` and collect coverage in CI.
 
 ## Config files

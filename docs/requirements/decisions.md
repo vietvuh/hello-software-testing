@@ -30,6 +30,8 @@
 | DEC-26 | 2026-12-12 | `CORS_ALLOWED_ORIGINS` accepts only exact origins (`scheme://host[:port]`). `*`, other wildcards and malformed entries stop the backend at start-up. | Agreed | REQ-APP-24, TK-31, OQ-22 |
 | DEC-27 | 2026-12-12 | When `APP_NAME` is not set, or is blank (empty or only spaces), the backend starts and `/hello` uses the name `Hello Software Testing`. | Agreed | REQ-APP-01, FT-5 |
 | DEC-28 | 2026-12-12 | Landing page: the message from `/hello` is the page heading. While it is loading, a loading indicator is shown. If the call fails or the answer has no usable `message`, the page shows an alert "The welcome message is not available right now. Please try again later." with no technical details; the top bar stays. | Agreed | REQ-APP-13, 14, FT-4 |
+| DEC-29 | 2026-12-12 | Token checks: 60 seconds of clock skew on `exp` and `nbf`; the `Bearer` scheme ignores letter case; an empty `Authorization` header counts as a missing token; a token without `sub` is illegal. | Agreed | REQ-APP-04, 05, 21, TK-56 |
+| DEC-30 | 2026-12-12 | Signed-in Playwright tests log in with the Authorization Code flow and PKCE driven by the `setup` project itself: it opens Auth0 `/authorize`, fills in Universal Login, reads the code from the redirect and exchanges it at `/oauth/token`. The frontend is not needed, so API tests do not wait for FT-8. It replaces the "through the app" part of DEC-25. E2E tests of login still go through the app (FT-8). | Agreed | REQ-TST-07, OQ-07, TK-57 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
@@ -44,4 +46,6 @@
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
 | OQ-21 | Auth0 tenant name and region (sets `AUTH0_DOMAIN`). | Not decided. | REQ-APP-06 |
+| OQ-23 | How large is the clock-skew allowance for `exp` and `nbf` (FT-9 says "small")? | Answered: 60 seconds (DEC-29). | REQ-APP-21, FT-9 |
+| OQ-24 | Is a lower-case `bearer` scheme accepted, and is an empty `Authorization` header a missing or an illegal token? | Answered: `bearer` is accepted and an empty header counts as missing (DEC-29). | REQ-APP-04, 05 |
 | OQ-22 | May `CORS_ALLOWED_ORIGINS` be the wildcard `*`? | Answered: no, it is rejected at start-up (DEC-26). | REQ-APP-24 |

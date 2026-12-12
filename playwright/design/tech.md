@@ -10,7 +10,7 @@ The project is scaffolded (TK-33): `package.json`, `tsconfig.json`, `playwright.
 fixtures and the first test, `tests/api/public/health.spec.ts` (TK-35), are built. Still
 missing:
 
-- The `setup` spec and the secured tests (they need FT-3, FT-8 and FT-13).
+- The secured E2E tests (they need FT-8 and FT-13).
 
 Installed versions (lockfile): `@playwright/test` 1.66.0, `typescript` 6.0.3 (pinned `~6.0.3`,
 see [TypeScript version](#typescript-version)), `dotenv` 18.0.10, `@types/node` 26.6.12,
@@ -62,6 +62,8 @@ API_BASE_URL=http://localhost:8000
 # Auth0, only needed for the secured suites
 AUTH0_DOMAIN=your-tenant.auth0.com
 AUTH0_CLIENT_ID=
+# The API identifier, the same value as in backend/.env
+AUTH0_AUDIENCE=
 
 # Test user (TK-28)
 AUTH0_TEST_USERNAME=
@@ -80,13 +82,13 @@ AUTH0_TEST_PASSWORD=
 
 `playwright.config.ts` defines five projects:
 
-| Project      | Folder               | Needs                               | Depends on |
-| ------------ | -------------------- | ----------------------------------- | ---------- |
-| `setup`      | `tests/setup/`       | Auth0 test user                     | none       |
-| `api-public` | `tests/api/public/`  | backend                             | none       |
-| `api-auth`   | `tests/api/secured/` | backend, and frontend for the login | `setup`    |
-| `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
-| `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
+| Project      | Folder               | Needs                              | Depends on |
+| ------------ | -------------------- | ---------------------------------- | ---------- |
+| `setup`      | `tests/setup/`       | Auth0 test user (no frontend)      | none       |
+| `api-public` | `tests/api/public/`  | backend                            | none       |
+| `api-auth`   | `tests/api/secured/` | backend, Auth0 test user           | `setup`    |
+| `e2e-public` | `tests/e2e/public/`  | frontend, backend                  | none       |
+| `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user | `setup`    |
 
 `api-public` also needs Go for `TC-CORS-05` and `TC-HELLO-02` to `04`, which start a second backend
 (see [design.md](design.md)).
@@ -239,7 +241,13 @@ export default tseslint.config(
       'playwright/expect-expect': [
         'warn',
         {
-          assertFunctionNames: ['expectNotFound', 'expectConfigError', 'expectNoCorsAllowHeaders'],
+          assertFunctionNames: [
+            'expectNotFound',
+            'expectConfigError',
+            'expectNoCorsAllowHeaders',
+            'expectTokenRequired',
+            'expectIllegalToken',
+          ],
         },
       ],
     },
@@ -251,7 +259,7 @@ export default tseslint.config(
 A shared assertion function that wraps `expect` is invisible to `playwright/expect-expect`,
 so a spec that only calls it would be reported as having no assertion. Add each such
 function to `assertFunctionNames` (now `expectNotFound`, `expectConfigError`,
-`expectNoCorsAllowHeaders`) instead of turning the rule off.
+`expectNoCorsAllowHeaders`, `expectTokenRequired`, `expectIllegalToken`) instead of turning the rule off.
 
 `.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
 `.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment

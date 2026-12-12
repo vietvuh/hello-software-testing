@@ -15,6 +15,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 
+	"github.com/vietvuh/hello-software-testing/backend/internal/auth"
 	"github.com/vietvuh/hello-software-testing/backend/internal/config"
 	"github.com/vietvuh/hello-software-testing/backend/internal/handler"
 	"github.com/vietvuh/hello-software-testing/backend/internal/server"
@@ -41,7 +42,9 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	e := server.New(handler.New(cfg.AppName), cfg.CORSAllowedOrigins, logger)
+	// No network call here: the signing keys are fetched when the first token arrives.
+	validator := auth.NewAuth0Validator(cfg.Auth0Domain, cfg.Auth0Audience, logger)
+	e := server.New(handler.New(cfg.AppName), auth.RequireJWT(validator), cfg.CORSAllowedOrigins, logger)
 	sc := echo.StartConfig{
 		Address:         ":" + strconv.Itoa(cfg.Port),
 		HideBanner:      true,

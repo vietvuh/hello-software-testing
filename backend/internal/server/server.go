@@ -13,7 +13,8 @@ import (
 
 // New returns an Echo instance with recover, request ID, slog request logging and CORS
 // middleware, and the /backend/v0 route group registered.
-func New(h *handler.Handlers, allowedOrigins []string, logger *slog.Logger) *echo.Echo {
+// requireJWT guards the private routes.
+func New(h *handler.Handlers, requireJWT echo.MiddlewareFunc, allowedOrigins []string, logger *slog.Logger) *echo.Echo {
 	e := echo.New()
 
 	e.Use(middleware.Recover())
@@ -27,7 +28,7 @@ func New(h *handler.Handlers, allowedOrigins []string, logger *slog.Logger) *ech
 
 	e.HTTPErrorHandler = newErrorHandler(logger)
 
-	registerRoutes(e, h)
+	registerRoutes(e, h, requireJWT)
 
 	return e
 }
