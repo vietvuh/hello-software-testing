@@ -227,9 +227,20 @@ export default tseslint.config(
   { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
   // `files` comes after the spread, so the config's own `files` cannot override this scope.
   { ...playwright.configs['flat/recommended'], files: ['tests/**/*.ts'] },
+  // expectNotFound wraps the expect calls, so expect-expect must count it as an assertion.
+  {
+    files: ['tests/**/*.ts'],
+    rules: {
+      'playwright/expect-expect': ['warn', { assertFunctionNames: ['expectNotFound'] }],
+    },
+  },
   prettier, // last: turns off rules that conflict with Prettier
 );
 ```
+
+A shared assertion function that wraps `expect` is invisible to `playwright/expect-expect`,
+so a spec that only calls it would be reported as having no assertion. Add each such
+function to `assertFunctionNames` (now `expectNotFound`) instead of turning the rule off.
 
 `.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
 `.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment

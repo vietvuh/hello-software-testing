@@ -1,10 +1,12 @@
 import { test as base, expect, type APIRequestContext } from '@playwright/test';
 import { HealthClient } from '../api/clients/health.client';
+import { PathClient } from '../api/clients/path.client';
 import { env } from '../config/env';
 
 type TestFixtures = {
   publicApi: APIRequestContext; // no Authorization header
   healthClient: HealthClient; // built on publicApi
+  pathClient: PathClient; // built on publicApi, any path
 };
 
 export const test = base.extend<TestFixtures>({
@@ -16,6 +18,10 @@ export const test = base.extend<TestFixtures>({
 
   healthClient: async ({ publicApi }, use) => {
     await use(new HealthClient(publicApi));
+  },
+
+  pathClient: async ({ publicApi }, use) => {
+    await use(new PathClient(publicApi));
   },
 });
 

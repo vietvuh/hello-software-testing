@@ -6,7 +6,9 @@ Project layout, authentication, shared code and the steps for adding a test. Pur
 The project is scaffolded (TK-33): configuration, `src/config/env.ts`,
 `src/auth/auth.paths.ts` and the folders exist. Lint and format files are in place (TK-34).
 Built in TK-35: `BaseClient`, `HealthClient`, the `publicApi` and `healthClient` fixtures and
-`tests/api/public/health.spec.ts`. Still missing: `token.store.ts`, the Page Objects, the
+`tests/api/public/health.spec.ts`. Built in TK-37: `PathClient` (`path.client.ts`), the
+`pathClient` fixture, the shared assertion `expectNotFound` (`assertions/not-found.ts`) and
+`tests/api/public/not-found.spec.ts`. Still missing: `token.store.ts`, the Page Objects, the
 `setup` spec, the secured tests and the secured fixtures. The code for those is the pattern
 to follow when they are built; adjust selectors to what the app and the Auth0 pages really
 render.
@@ -54,7 +56,10 @@ playwright/
 │   │   │   ├── base.client.ts
 │   │   │   ├── health.client.ts
 │   │   │   ├── hello.client.ts
-│   │   │   └── greeting.client.ts
+│   │   │   ├── greeting.client.ts
+│   │   │   └── path.client.ts      # generic GET, the path is the test data
+│   │   ├── assertions/             # checks shared by specs
+│   │   │   └── not-found.ts        # expectNotFound: the 404 ERR_NOT_FOUND response
 │   │   ├── schemas/                # response contracts (zod), optional
 │   │   └── builders/               # request and test data builders, when a request has a body
 │   ├── ui/
@@ -66,7 +71,7 @@ playwright/
 │   │   └── components/             # reusable widgets
 │   │       └── top-bar.ts
 │   └── fixtures/
-│       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients
+│       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients, pathClient
 │       └── ui.fixture.ts           # page objects
 │
 ├── tests/
@@ -98,6 +103,7 @@ playwright/
 | Anything two specs share                            | `src/`                                                                                             |
 | A locator                                           | A Page Object in `src/ui/`, not in the spec                                                        |
 | An API path or request shape                        | A client in `src/api/clients/`                                                                     |
+| An expected response that several specs check       | A shared assertion in `src/api/assertions/`, so the expected body is written once                  |
 | The test case to spec mapping                       | `test-cases/`                                                                                      |
 | The test case itself (steps, data, expected result) | `docs/test/<FT-id>/test-cases/`, never here                                                        |
 | A unit test or tooling case document                | `docs/test/<FT-id>/unit-tests/`, not mapped in `test-cases/`, because Playwright does not run them |
@@ -105,6 +111,9 @@ playwright/
 **The folder decides whether a test needs credentials.** Only the `api-auth` and `e2e-auth`
 projects depend on `setup`, so running public tests never triggers a login. A test that
 checks the `401` for a missing or illegal token needs no credentials and goes in `public/`.
+
+A generic client may take the path as input when the path is the test data, as in the
+not-found tests, where the paths are the cases. Every other client keeps its path inside.
 
 ## Authentication
 
@@ -308,9 +317,47 @@ export class GreetingClient extends BaseClient {
 }
 ```
 
+`HealthClient.get(options?: HealthRequestOptions)` takes optional per-request `headers` and
+`params` (both `Record<string, string>`), so a test can send extra input without building its
+own request. The path stays in the client.
+
+```ts
+import type { APIResponse } from '@playwright/test';
+import { BaseClient } from './base.client';
+
+export interface HealthRequestOptions {
+  headers?: Record<string, string>;
+  params?: Record<string, string>;
+}
+
+export class HealthClient extends BaseClient {
+  get(options?: HealthRequestOptions): Promise<APIResponse> {
+    return this.api.get('/backend/v0/health', options);
+  }
+}
+```
+
+`PathClient.get(path, options?)` sends a `GET` to the path exactly as given and does not
+follow redirects, so a redirect shows up as the response instead of being hidden.
+
+```ts
+import type { APIResponse } from '@playwright/test';
+import { BaseClient } from './base.client';
+
+export interface PathRequestOptions {
+  headers?: Record<string, string>;
+}
+
+export class PathClient extends BaseClient {
+  get(path: string, options?: PathRequestOptions): Promise<APIResponse> {
+    return this.api.get(path, { ...options, maxRedirects: 0 });
+  }
+}
+```
+
 ### `src/fixtures/api.fixture.ts`
 
-Built now: `publicApi` and `healthClient`. Later work (needs `token.store.ts` and the `setup`
+Built now: `publicApi`, `healthClient` and `pathClient`. Later work (needs `token.store.ts` and the `setup`
 spec): `authApi`, `accessToken` and `greetingClient`. The code below shows the target state.
 
 ```ts
@@ -319,10 +366,12 @@ import { env } from '../config/env';
 import { loadAccessToken } from '../auth/token.store';
 import { GreetingClient } from '../api/clients/greeting.client';
 import { HealthClient } from '../api/clients/health.client';
+import { PathClient } from '../api/clients/path.client';
 
 type TestFixtures = {
   publicApi: APIRequestContext; // no Authorization header
   healthClient: HealthClient; // built on publicApi
+  pathClient: PathClient; // built on publicApi, any path
   authApi: APIRequestContext; // later: Authorization: Bearer <JWT>
   greetingClient: GreetingClient; // later: built on authApi
 };
@@ -356,6 +405,10 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 
   healthClient: async ({ publicApi }, use) => {
     await use(new HealthClient(publicApi));
+  },
+
+  pathClient: async ({ publicApi }, use) => {
+    await use(new PathClient(publicApi));
   },
 
   greetingClient: async ({ authApi }, use) => {
@@ -412,7 +465,54 @@ test('TC-HEALTH-04 health check returns 200 UP @api', async ({ healthClient }) =
   const body = (await response.json()) as { status: string };
   expect(body).toStrictEqual({ status: 'UP' });
 });
+
+// TC-HEALTH-05: one test case with four data rows, looped inside test.describe.
+// Each title keeps the case ID and names the row.
+const credentialRows: { label: string; headers: Record<string, string> }[] = [
+  { label: 'no Authorization header', headers: {} },
+  { label: 'Authorization Bearer abc', headers: { Authorization: 'Bearer abc' } },
+  { label: 'Authorization empty Bearer', headers: { Authorization: 'Bearer ' } },
+  { label: 'Authorization Basic', headers: { Authorization: 'Basic dXNlcjpwYXNz' } },
+];
+
+test.describe('TC-HEALTH-05 health check needs no credentials', () => {
+  for (const { label, headers } of credentialRows) {
+    test(`TC-HEALTH-05 health check needs no credentials: ${label} @api`, async ({
+      healthClient,
+    }) => {
+      const response = await healthClient.get({ headers });
+
+      expect(response.status()).toBe(200);
+      expect((await response.json()) as { status: string }).toStrictEqual({ status: 'UP' });
+    });
+  }
+});
 ```
+
+`TC-HEALTH-06` follows the same pattern with `params` (`verbose=1`) and `headers`
+(`Accept: application/xml`) rows.
+
+```ts
+// tests/api/public/not-found.spec.ts
+import { expectNotFound } from '../../../src/api/assertions/not-found';
+import { test } from '../../../src/fixtures/api.fixture';
+
+// TC-ERR-16: one test case with several paths, looped inside test.describe.
+const unknownPaths = ['/backend/v0/nope', '/backend', '/backend/'];
+
+test.describe('TC-ERR-16 unknown path under /backend returns ERR_NOT_FOUND', () => {
+  for (const path of unknownPaths) {
+    test(`TC-ERR-16 unknown path under /backend returns ERR_NOT_FOUND: GET ${path} @api`, async ({
+      pathClient,
+    }) => {
+      await expectNotFound(await pathClient.get(path));
+    });
+  }
+});
+```
+
+`expectNotFound` checks the status, the content type and the whole error body. The body is
+written only in `src/api/assertions/not-found.ts`, so the spec does not repeat it.
 
 ### Functional, secured
 

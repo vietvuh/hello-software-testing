@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#59](https://github.com/vietvuh/hello-software-testing/issues/59) |
 | Feature | [FT-1](../FT-1-backend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-08, REQ-TST-03 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-35, TK-5 |
 | Estimate | S |
@@ -40,7 +40,17 @@ Scenario: Every health case is automated
 ## Definition of done
 
 - [ ] Code and docs merged through a PR with green CI
-- [ ] Acceptance criteria checked, and `npm run check` passes
-- [ ] Each case has status `Automated` in
+- [x] Acceptance criteria checked, and `npm run check` passes
+- [x] Each case has status `Automated` in
       [the mapping](../../../../playwright/test-cases/functional/README.md) and its
       `Automated test` field names the spec file
+
+## Verification
+
+Run with Node v22.19.0, npm 10.9.3 and Playwright 1.66.0. The backend ran on `:8000`; there was
+no `playwright/.env` and no `AUTH0_*` variable.
+
+| Scenario | Command | Observed result | Node / npm |
+| --- | --- | --- | --- |
+| The cases pass against the backend | `npm run test:api:public` | 7 passed; no `setup` test and no browser launched. Mutating one expectation at a time (status, extra body field, `Content-Type`) failed the matching tests; the restored spec passed 7. With the backend stopped the run exits 1 with `connect ECONNREFUSED` and `GET http://localhost:8000/backend/v0/health`. | v22.19.0 / 10.9.3 |
+| Every health case is automated | `npx playwright test --list --project=api-public -g TC-HEALTH` | 7 tests listed, all under `api-public`, covering TC-HEALTH-04, 05 and 06. The mapping rows for the three cases are `Automated`. | v22.19.0 / 10.9.3 |
