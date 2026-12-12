@@ -52,9 +52,10 @@ Without spec files, plain `npx playwright test --list` exits 1 with "No tests fo
 `--pass-with-no-tests` flag makes the empty suite exit 0. A broken configuration still fails
 with its own error message.
 
-`TC-CORS-05` (`tests/api/public/cors-origins.spec.ts`) builds and starts a second backend, so
-it needs Go (the version in `backend/go.mod`, or a newer Go that may download it). Without Go
-the test is skipped; when `CI` is set it fails instead.
+`TC-CORS-05` (`cors-origins.spec.ts`) and `TC-HELLO-02` to `04` (`hello.spec.ts`) build and
+start a second backend with their own settings, so they need Go (the version in
+`backend/go.mod`, or a newer Go that may download it). Without Go these tests are skipped; when
+`CI` is set they fail instead.
 
 The other CORS tests expect the backend's default `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
 
@@ -166,10 +167,11 @@ the frontend: no backend, no credentials, no `.env`. With it running on port 517
 npm run test:e2e:public
 ```
 
-### E2E tests for the app shell and theme
+### E2E tests for the landing page, app shell and theme
 
-`tests/e2e/public/app-shell.spec.ts` (TC-SHELL-01 to 05) and `theme.spec.ts` (TC-THEME-01)
-also need only the frontend and run with the same command. TC-THEME-02 is `Blocked`.
+`tests/e2e/public/landing.spec.ts` (TC-LAND-01 to 07), `app-shell.spec.ts` (TC-SHELL-01 to 05)
+and `theme.spec.ts` (TC-THEME-01) stub `GET /backend/v0/hello`, so they also need only the
+frontend and run with the same command. TC-THEME-02 is `Blocked`.
 
 ## Adding a test
 

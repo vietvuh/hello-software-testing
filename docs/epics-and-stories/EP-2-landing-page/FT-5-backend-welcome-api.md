@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
 | Epic | EP-2 |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`), 24 (CORS) ([docs/requirements](../../requirements/README.md)) |
 | Area | backend |
 
@@ -16,7 +16,8 @@ includes the application name from the environment.
 ## Scope
 
 1. `GET /backend/v0/hello` → `200 OK`, `{"message": "Welcome to <APP_NAME>"}`.
-2. `APP_NAME` read from the environment at start-up (default to be agreed).
+2. `APP_NAME` read from the environment at start-up; `Hello Software Testing` when it is not set
+   or blank (DEC-27).
 3. CORS allows the frontend origin so the browser can call it.
 4. Behaviour matches the OpenAPI spec from FT-1.
 
@@ -44,16 +45,21 @@ Scenario: Browser call from the frontend origin
   Then the response allows that origin (CORS)
 ```
 
-## Candidate stories
+## Tasks
 
-- Implement `/hello` with `APP_NAME` and unit tests.
-- Enable CORS for the frontend origin.
+A purely technical feature, so it breaks down directly into tasks.
+
+| Task | Title | Depends on | Estimate | Status | Issue |
+| --- | --- | --- | --- | --- | --- |
+| [TK-52](FT-5-tasks/TK-52-welcome-api.md) | Welcome API: GET /backend/v0/hello | TK-4, TK-5, TK-31 | S | Done | — |
+| [TK-53](FT-5-tasks/TK-53-api-tests-welcome.md) | Functional tests for the Welcome API | TK-52, TK-40 | M | Done | — |
 
 ## Test focus
 
-- Unit: table-driven handler test (name set, name empty).
-- API (Playwright `@api`): status, body, content type; wrong methods (decision table).
-- Performance (k6): smoke and load profiles on `/hello`.
+- Unit: table-driven handler and config tests (name set, missing, blank), part of TK-52.
+- API (Playwright `@api`): [test design](../../test/FT-5/test-design.md) and its
+  [test cases](../../test/FT-5/test-cases/) (TK-53).
+- Performance (k6): smoke and load profiles on `/hello`, planned separately.
 
 ## Dependencies
 
@@ -61,4 +67,5 @@ Scenario: Browser call from the frontend origin
 
 ## Open questions
 
-- Default when `APP_NAME` is not set: fail at start-up, or use a default name?
+- None for the feature. The default name is decided (DEC-27, was OQ-06). Questions that no
+  source answers are listed in the [test design](../../test/FT-5/test-design.md#open-questions).

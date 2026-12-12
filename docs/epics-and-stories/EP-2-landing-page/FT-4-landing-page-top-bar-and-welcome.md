@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#12](https://github.com/vietvuh/hello-software-testing/issues/12) |
 | Epic | EP-2 |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-11, 13, 14 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend |
 
@@ -18,7 +18,8 @@ shows the welcome message returned by `GET /backend/v0/hello`.
 1. Top bar (Material UI app bar) with the app title and a **Login** button.
 2. Clicking **Login** navigates to `/#/login`.
 3. On load, the page calls `GET <config.url>/backend/v0/hello` and shows the `message`.
-4. Loading state while waiting, and an error message if the call fails.
+4. Loading state while waiting; if the call fails, an alert on the page: "The welcome message is not available right now. Please try again later."
+   The message is the page heading (DEC-28).
 
 Out of scope: the login page content, signed-in view (Profile / Logout, greeting).
 
@@ -43,16 +44,20 @@ Scenario: Backend unavailable
   And a friendly error message is shown instead of the welcome message
 ```
 
-## Candidate stories
+## Tasks
 
-- Top bar with Login button.
-- Show welcome message from the Welcome API (with loading and error states).
+A small feature, so it breaks down directly into tasks.
+
+| Task | Title | Depends on | Estimate | Status | Issue |
+| --- | --- | --- | --- | --- | --- |
+| [TK-54](FT-4-tasks/TK-54-landing-page.md) | Landing page: welcome message with loading and error states | TK-17, TK-18, TK-52 | M | Done | — |
+| [TK-55](FT-4-tasks/TK-55-e2e-landing-page.md) | E2E tests: landing page | TK-41, TK-54 | M | Done | — |
 
 ## Test focus
 
-- E2E happy path with role locators (`getByRole('button', { name: 'Login' })`).
-- Error path by stubbing the API (Playwright `page.route`).
-- Uses the backend URL from `config.json`, not a hard-coded host.
+- Unit: component tests for the message, loading and error states, part of TK-54.
+- E2E (Playwright `@e2e`): [test design](../../test/FT-4/test-design.md) and its
+  [test cases](../../test/FT-4/test-cases/) (TK-55).
 
 ## Dependencies
 

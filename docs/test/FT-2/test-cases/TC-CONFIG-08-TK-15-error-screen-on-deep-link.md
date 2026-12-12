@@ -18,6 +18,6 @@
 1. Stub `/config.json`.
 2. Open the URL of the row.
 
-**Expected result:** the text "Configuration error" is visible; the page is not blank; no top bar **Login** and no page heading ("Welcome", "Login", "Profile") is shown; no "Not found" heading either.
+**Expected result:** the text "Configuration error" is visible; the page is not blank; no top bar **Login** and no page heading (one starting with "Welcome", "Login", "Profile") is shown; no "Not found" heading either.
 
 Design: [test-design.md](../test-design.md).

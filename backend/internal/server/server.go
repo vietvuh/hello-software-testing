@@ -7,11 +7,13 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
+
+	"github.com/vietvuh/hello-software-testing/backend/internal/handler"
 )
 
 // New returns an Echo instance with recover, request ID, slog request logging and CORS
 // middleware, and the /backend/v0 route group registered.
-func New(allowedOrigins []string, logger *slog.Logger) *echo.Echo {
+func New(h *handler.Handlers, allowedOrigins []string, logger *slog.Logger) *echo.Echo {
 	e := echo.New()
 
 	e.Use(middleware.Recover())
@@ -25,7 +27,7 @@ func New(allowedOrigins []string, logger *slog.Logger) *echo.Echo {
 
 	e.HTTPErrorHandler = newErrorHandler(logger)
 
-	registerRoutes(e)
+	registerRoutes(e, h)
 
 	return e
 }

@@ -1,4 +1,9 @@
-import { expect, test, validConfig } from '../../../src/fixtures/ui.fixture';
+import { expect, test, validConfig, welcomeMessage } from '../../../src/fixtures/ui.fixture';
+
+// The landing page heading is the message of /hello: stubbed, so no backend is needed.
+test.beforeEach(async ({ helloStub }) => {
+  await helloStub.set({ status: 200, body: { message: welcomeMessage } });
+});
 
 test('TC-CONFIG-01 the app requests config.json once and starts @e2e', async ({
   page,
@@ -15,7 +20,7 @@ test('TC-CONFIG-01 the app requests config.json once and starts @e2e', async ({
 
   await page.goto('/');
 
-  await expect(appShellPage.heading('Welcome')).toBeVisible();
+  await expect(appShellPage.heading(welcomeMessage)).toBeVisible();
   await expect(topBar.login()).toBeVisible();
   await expect(configErrorPage.heading).toHaveCount(0);
   expect(methods).toEqual(['GET']);
@@ -33,13 +38,13 @@ test('TC-CONFIG-02 no page is rendered before config.json arrives @e2e', async (
   await expect.poll(() => configStub.requestCount).toBe(1);
   await appShellPage.waitForRender();
 
-  await expect(appShellPage.heading('Welcome')).toHaveCount(0);
+  await expect(appShellPage.heading(welcomeMessage)).toHaveCount(0);
   await expect(topBar.login()).toHaveCount(0);
   await expect(configErrorPage.heading).toHaveCount(0);
 
   await configStub.release();
 
-  await expect(appShellPage.heading('Welcome')).toBeVisible();
+  await expect(appShellPage.heading(welcomeMessage)).toBeVisible();
   await expect(topBar.login()).toBeVisible();
 });
 
@@ -60,7 +65,7 @@ test.describe('TC-CONFIG-03 a changed config.json is picked up on reload', () =>
       appShellPage,
       configErrorPage,
     }) => {
-      const screens = { app: appShellPage.heading('Welcome'), error: configErrorPage.heading };
+      const screens = { app: appShellPage.heading(welcomeMessage), error: configErrorPage.heading };
       await configStub.set(first.answer);
       await page.goto('/');
       await expect(screens[first.screen]).toBeVisible();
@@ -99,7 +104,29 @@ test('TC-CONFIG-04 the served config.json is valid and starts the app @e2e', asy
     const value = config.idp?.auth0?.[key];
     expect(typeof value === 'string' && value !== '', `idp.auth0.${key} is not empty`).toBe(true);
   }
-  await expect(appShellPage.heading('Welcome')).toBeVisible();
+  await expect(appShellPage.heading(welcomeMessage)).toBeVisible();
+});
+
+test('TC-CONFIG-10 a new backendUrl is used after a reload @e2e', async ({
+  page,
+  configStub,
+  helloStub,
+  appShellPage,
+}) => {
+  await configStub.set({ status: 200, body: { ...validConfig, backendUrl: 'http://a.test:8000' } });
+  await helloStub.set({ status: 200, body: { message: 'from A' } });
+  await page.goto('/');
+  await expect(appShellPage.heading('from A')).toBeVisible();
+
+  await configStub.set({ status: 200, body: { ...validConfig, backendUrl: 'http://b.test:8000' } });
+  await helloStub.set({ status: 200, body: { message: 'from B' } });
+  await page.reload();
+
+  await expect(appShellPage.heading('from B')).toBeVisible();
+  expect(helloStub.requests.map((request) => request.url)).toEqual([
+    'http://a.test:8000/backend/v0/hello',
+    'http://b.test:8000/backend/v0/hello',
+  ]);
 });
 
 /** Every key name in a JSON value, at any depth, arrays included. */

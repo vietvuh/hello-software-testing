@@ -4,7 +4,7 @@ import { http, HttpResponse } from 'msw';
 import { start } from './bootstrap';
 
 import { server } from '@/test/mocks/server';
-import { validConfig } from '@/test/mocks/handlers';
+import { validConfig, welcomeMessage } from '@/test/mocks/handlers';
 
 const noBackendUrl: Record<string, unknown> = structuredClone(validConfig);
 delete noBackendUrl.backendUrl;
@@ -32,7 +32,11 @@ describe('start', () => {
     const root = makeRoot();
     await start(root);
     expect(
-      await within(root).findByRole('heading', { level: 1, name: 'Welcome' }, { timeout: 5000 }),
+      await within(root).findByRole(
+        'heading',
+        { level: 1, name: welcomeMessage },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
   });
 

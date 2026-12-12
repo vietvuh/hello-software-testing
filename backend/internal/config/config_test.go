@@ -10,6 +10,8 @@ import (
 	"github.com/vietvuh/hello-software-testing/backend/internal/config"
 )
 
+const defaultName = "Hello Software Testing"
+
 func lookupFrom(env map[string]string) config.LookupFunc {
 	return func(key string) (string, bool) {
 		v, ok := env[key]
@@ -29,6 +31,7 @@ func TestFromEnv(t *testing.T) {
 			env:  map[string]string{},
 			want: config.Config{
 				Port:               8000,
+				AppName:            defaultName,
 				CORSAllowedOrigins: []string{"http://localhost:5173"},
 			},
 		},
@@ -54,18 +57,34 @@ func TestFromEnv(t *testing.T) {
 			env:  map[string]string{"PORT": "", "CORS_ALLOWED_ORIGINS": "  "},
 			want: config.Config{
 				Port:               8000,
+				AppName:            defaultName,
 				CORSAllowedOrigins: []string{"http://localhost:5173"},
 			},
 		},
 		{
 			name: "lowest valid port",
 			env:  map[string]string{"PORT": "1"},
-			want: config.Config{Port: 1, CORSAllowedOrigins: []string{"http://localhost:5173"}},
+			want: config.Config{Port: 1, AppName: defaultName, CORSAllowedOrigins: []string{"http://localhost:5173"}},
 		},
 		{
 			name: "highest valid port",
 			env:  map[string]string{"PORT": "65535"},
-			want: config.Config{Port: 65535, CORSAllowedOrigins: []string{"http://localhost:5173"}},
+			want: config.Config{Port: 65535, AppName: defaultName, CORSAllowedOrigins: []string{"http://localhost:5173"}},
+		},
+		{
+			name: "empty APP_NAME uses the default",
+			env:  map[string]string{"APP_NAME": ""},
+			want: config.Config{Port: 8000, AppName: defaultName, CORSAllowedOrigins: []string{"http://localhost:5173"}},
+		},
+		{
+			name: "blank APP_NAME uses the default",
+			env:  map[string]string{"APP_NAME": "   "},
+			want: config.Config{Port: 8000, AppName: defaultName, CORSAllowedOrigins: []string{"http://localhost:5173"}},
+		},
+		{
+			name: "APP_NAME is trimmed",
+			env:  map[string]string{"APP_NAME": "  Demo  "},
+			want: config.Config{Port: 8000, AppName: "Demo", CORSAllowedOrigins: []string{"http://localhost:5173"}},
 		},
 		{name: "non numeric port", env: map[string]string{"PORT": "abc"}, wantErr: `invalid PORT "abc"`},
 		{name: "port zero", env: map[string]string{"PORT": "0"}, wantErr: `invalid PORT "0"`},

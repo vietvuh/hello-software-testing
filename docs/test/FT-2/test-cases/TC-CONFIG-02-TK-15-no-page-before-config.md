@@ -20,6 +20,6 @@
 3. Check the page.
 4. Release the response.
 
-**Expected result:** while the response is held, there is no "Welcome" heading, no top bar **Login** and no "Configuration error"; after the release, the heading and **Login** appear.
+**Expected result:** while the response is held, there is no welcome message, no top bar **Login** and no "Configuration error"; after the release, the heading and **Login** appear.
 
 Design: [test-design.md](../test-design.md).

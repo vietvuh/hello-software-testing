@@ -16,6 +16,7 @@ import (
 	"github.com/labstack/echo/v5"
 
 	"github.com/vietvuh/hello-software-testing/backend/internal/config"
+	"github.com/vietvuh/hello-software-testing/backend/internal/handler"
 	"github.com/vietvuh/hello-software-testing/backend/internal/server"
 )
 
@@ -40,7 +41,7 @@ func run() error {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 
-	e := server.New(cfg.CORSAllowedOrigins, logger)
+	e := server.New(handler.New(cfg.AppName), cfg.CORSAllowedOrigins, logger)
 	sc := echo.StartConfig{
 		Address:         ":" + strconv.Itoa(cfg.Port),
 		HideBanner:      true,

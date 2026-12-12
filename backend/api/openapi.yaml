@@ -30,7 +30,7 @@ paths:
       operationId: getHello
       tags: [Public]
       summary: Return the welcome message.
-      description: Public endpoint. Returns a welcome message containing the application name.
+      description: Public endpoint. Returns a welcome message containing the application name (setting APP_NAME, default "Hello Software Testing").
       responses:
         "200":
           description: Welcome message.

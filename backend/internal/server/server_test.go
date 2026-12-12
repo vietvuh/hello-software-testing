@@ -10,14 +10,20 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	"github.com/vietvuh/hello-software-testing/backend/internal/handler"
 )
 
 const allowedOrigin = "http://localhost:5173"
 
+func testHandlers() *handler.Handlers {
+	return handler.New("Test App")
+}
+
 func newTestServer(t *testing.T) *echo.Echo {
 	t.Helper()
 	logger := slog.New(slog.NewJSONHandler(io.Discard, nil))
-	return New([]string{allowedOrigin}, logger)
+	return New(testHandlers(), []string{allowedOrigin}, logger)
 }
 
 func TestRequestIDHeader(t *testing.T) {
@@ -139,4 +145,57 @@ func TestHealthNotFoundCases(t *testing.T) {
 			assert.JSONEq(t, `{"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`, rec.Body.String())
 		})
 	}
+}
+
+func TestHelloEndpoint(t *testing.T) {
+	e := newTestServer(t)
+
+	tests := []struct {
+		name   string
+		origin string
+		want   string // Access-Control-Allow-Origin
+	}{
+		{"no origin", "", ""},
+		{"allowed origin", allowedOrigin, allowedOrigin},
+		{"other origin", "http://evil.example", ""},
+	}
+	for _, tt := range tests {
+		t.Run("TC-HELLO-08 GET /backend/v0/hello through the router "+tt.name, func(t *testing.T) {
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/backend/v0/hello", nil)
+			if tt.origin != "" {
+				req.Header.Set(echo.HeaderOrigin, tt.origin)
+			}
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, req)
+
+			assert.Equal(t, http.StatusOK, rec.Code)
+			assert.Contains(t, rec.Header().Get(echo.HeaderContentType), "application/json")
+			assert.Equal(t, "{\"message\":\"Welcome to Test App\"}\n", rec.Body.String())
+			assert.Equal(t, tt.want, rec.Header().Get(echo.HeaderAccessControlAllowOrigin))
+		})
+	}
+}
+
+func TestHelloMethods(t *testing.T) {
+	e := newTestServer(t)
+
+	for _, method := range []string{http.MethodPost, http.MethodPut, http.MethodPatch, http.MethodDelete, http.MethodHead} {
+		t.Run("TC-HELLO-06 other methods on hello return 404 "+method, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), method, "/backend/v0/hello", nil))
+
+			assert.Equal(t, http.StatusNotFound, rec.Code)
+			assert.Empty(t, rec.Header().Get("Allow"))
+			// A real server drops the HEAD body; the recorder keeps it, so it is not checked.
+			if method != http.MethodHead {
+				assert.JSONEq(t, `{"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`, rec.Body.String())
+			}
+		})
+	}
+
+	t.Run("TC-HELLO-07 OPTIONS on hello returns 204", func(t *testing.T) {
+		rec := httptest.NewRecorder()
+		e.ServeHTTP(rec, httptest.NewRequestWithContext(t.Context(), http.MethodOptions, "/backend/v0/hello", nil))
+		assert.Equal(t, http.StatusNoContent, rec.Code)
+	})
 }

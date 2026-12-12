@@ -126,14 +126,15 @@ The HTML page row matters: a server with an SPA fallback answers `200` with `ind
 
 | Partition | URL | Heading |
 | --- | --- | --- |
-| Root | `/` | Welcome |
+| Root | `/` | The message of `/hello` (FT-4), stubbed |
 | Known hash route | `/#/login` | Login |
 | Known hash route | `/#/profile` | Profile |
 | Unknown hash route | `/#/nope` | Not found |
 | Near miss | `/#/login/extra` | Not found |
 
-FT-4 will replace the "Welcome" placeholder, and FT-10 will redirect visitors away from
-`/#/profile`. Those features update TC-SHELL-01 in the same pull request.
+FT-4 replaced the "Welcome" placeholder with the message of `GET /backend/v0/hello`, so these
+cases stub that call. FT-10 will redirect visitors away from `/#/profile` and updates
+TC-SHELL-01 in the same pull request.
 
 ### Navigation transitions
 
@@ -160,7 +161,7 @@ The scheme is judged by the computed background color of the page: relative lumi
 | Source | Acceptance criterion | Test cases |
 | --- | --- | --- |
 | FT-2, TK-15 | "Config is loaded at start-up" / "Valid config" | TC-CONFIG-01, 02, 04 |
-| FT-2 | "Config can change without a rebuild"; TK-15 "Replaced at runtime" | TC-CONFIG-03 (re-read), TC-CONFIG-10 (new URL used, blocked) |
+| FT-2 | "Config can change without a rebuild"; TK-15 "Replaced at runtime" | TC-CONFIG-03 (re-read), TC-CONFIG-10 (new URL used) |
 | FT-2, TK-15 | "Config is missing or invalid" / "Bad config" | TC-CONFIG-05, 06, 07, 08 |
 | REQ-NFR-02 | Only public values in `config.json` | TC-CONFIG-09 |
 | TK-17 | "Routes" | TC-SHELL-01, 02 |
@@ -174,7 +175,7 @@ The scheme is judged by the computed background color of the page: relative lumi
 
 | Question | Effect on the cases |
 | --- | --- |
-| How can E2E prove the app **uses** `backendUrl` and the Auth0 settings? No page in FT-2 calls the backend or Auth0. | TC-CONFIG-10 is `Blocked` until FT-4 calls `/hello`. The Auth0 settings are checked by FT-8. |
+| How can E2E prove the app **uses** the Auth0 settings? No page calls Auth0 yet. `backendUrl` is covered by TC-CONFIG-10 since FT-4. | The Auth0 settings are checked by FT-8. |
 | What is the toggle's accessible name (TK-16)? | TC-THEME-02 is `Blocked`. |
 | Defect found in TK-45: the toggle changes its label but no color, so TK-16 "the toggle switches between light and dark" is not met. When is it fixed? | TC-THEME-02 would fail until then. |
 | What does the error screen say besides "Configuration error"? | Cases assert that text only, not the explanation. |

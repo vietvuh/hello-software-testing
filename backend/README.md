@@ -6,11 +6,11 @@ under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-i
 > Status: work in progress under
 > [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md).
 > The tooling, the Echo server scaffold, configuration loading, the error handler, the
-> `/backend/v0/health` endpoint, the OpenAPI spec and the Docker image build (`Dockerfile`,
-> `.dockerignore`, `make docker-build`) are in place, so `make ci`, `make run`, `make build`,
-> the Docker steps and the `/health` curl example work. `/hello` and `/greeting` are not
-> implemented yet (see the notes in "Try the API"), and the `curl` examples for them
-> need those features.
+> `/backend/v0/hello` and `/backend/v0/health` endpoints, the OpenAPI spec and the Docker image
+> build (`Dockerfile`, `.dockerignore`, `make docker-build`) are in place, so `make ci`,
+> `make run`, `make build`, the Docker steps and the `/hello` and `/health` curl examples work.
+> `/greeting` is not implemented yet (see the notes in "Try the API"), and its `curl` examples
+> need that feature.
 
 ## Start here
 
@@ -65,7 +65,7 @@ Edit `.env`:
 | Variable | Example | Notes |
 | --- | --- | --- |
 | `PORT` | `8000` | Optional, default 8000 |
-| `APP_NAME` | `Hello Testing` | Shown in the `/hello` message |
+| `APP_NAME` | `Hello Testing` | Shown in the `/hello` message; unset or blank gives `Hello Software Testing` |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin(s), comma separated, each `scheme://host[:port]`; no `*` or trailing slash |
 | `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
 | `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |

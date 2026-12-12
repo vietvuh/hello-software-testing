@@ -28,12 +28,14 @@
 | DEC-24 | 2026-12-12 | The Playwright project lives in `playwright/` at the repository root, not `test/playwright/`; `test/` keeps the k6 tests. | Agreed | REQ-TST-03, 04, 08, 09, REQ-PRC-01, FT-7 |
 | DEC-25 | 2026-12-12 | Signed-in Playwright tests log in once through the browser (Authorization Code + PKCE): E2E tests reuse the session, API tests reuse the captured access token. The password-grant test client (TK-29) is then needed for k6 only. | Proposed | REQ-TST-07, OQ-07, TK-29 |
 | DEC-26 | 2026-12-12 | `CORS_ALLOWED_ORIGINS` accepts only exact origins (`scheme://host[:port]`). `*`, other wildcards and malformed entries stop the backend at start-up. | Agreed | REQ-APP-24, TK-31, OQ-22 |
+| DEC-27 | 2026-12-12 | When `APP_NAME` is not set, or is blank (empty or only spaces), the backend starts and `/hello` uses the name `Hello Software Testing`. | Agreed | REQ-APP-01, FT-5 |
+| DEC-28 | 2026-12-12 | Landing page: the message from `/hello` is the page heading. While it is loading, a loading indicator is shown. If the call fails or the answer has no usable `message`, the page shows an alert "The welcome message is not available right now. Please try again later." with no technical details; the top bar stays. | Agreed | REQ-APP-13, 14, FT-4 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
 | OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
 | OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
-| OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
+| OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Answered: the default `Hello Software Testing` is used (DEC-27). | REQ-APP-01 |
 | OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Playwright: browser login in a `setup` project, for API and E2E tests (DEC-25, proposed). k6: the test-only password-realm client (FT-3 TK-29) with test users (TK-28). | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
 | OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |

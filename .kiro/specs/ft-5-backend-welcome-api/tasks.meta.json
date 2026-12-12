@@ -1,0 +1,111 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add the default in `internal/config` and update the config tests": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090127713
+      },
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090137619
+      },
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090178035
+      }
+    ],
+    "2.1 Add `Handlers`, `Hello` and `hello_test.go`": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090128059
+      },
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090181897
+      }
+    ],
+    "2.2 Register the route, pass the handlers through `server.New` and `main`": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090128269
+      }
+    ],
+    "2.3 Router tests: methods, `OPTIONS`, origins": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090128606
+      }
+    ],
+    "3.1 `openapi.yaml`, `make api-docs`, `backend/design/`, README, `.env.example`": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090128995
+      }
+    ],
+    "3.2 `make ci` passes": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090129289
+      }
+    ],
+    "4.1 Generalise the second-backend fixture; adjust TC-CORS-05": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090129675
+      }
+    ],
+    "4.2 Add `HelloClient`, its fixture and `hello.spec.ts`": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090130170
+      }
+    ],
+    "5.1 `npm run check`, the API tests against the new code, and a `--repeat-each=5` run": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090130506
+      }
+    ],
+    "5.2 Show the tests fail when the welcome text is changed": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090130827
+      }
+    ],
+    "6.1 Mapping rows, case files, `playwright/README.md` and `playwright/design/`": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090131146
+      }
+    ],
+    "6.2 TK-52, TK-53 and FT-5 `Done` in the task, feature and epic files": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090131423
+      }
+    ],
+    "1. TK-52: default application name": [
+      {
+        "executionId": "d97c5a2a-8f77-4978-a9c2-be04a41f6a7c",
+        "chatSessionId": "sess_42d7a23d-82e2-4586-bd04-64b1782090d4",
+        "timestamp": 1797090178487
+      }
+    ]
+  }
+}

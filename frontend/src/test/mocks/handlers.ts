@@ -14,11 +14,12 @@ export const validConfig = {
   },
 };
 
+/** The message of the default `/hello` handler. */
+export const welcomeMessage = 'Welcome to hello-software-testing';
+
 // Wildcard prefixes match both relative URLs (jsdom) and absolute backend URLs.
 export const handlers = [
   http.get('*/config.json', () => HttpResponse.json(validConfig)),
-  http.get('*/backend/v0/hello', () =>
-    HttpResponse.json({ message: 'Welcome to hello-software-testing' }),
-  ),
+  http.get('*/backend/v0/hello', () => HttpResponse.json({ message: welcomeMessage })),
   http.get('*/backend/v0/greeting', () => HttpResponse.json({ message: 'Hello Test User' })),
 ];

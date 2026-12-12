@@ -1,9 +1,5 @@
-import Typography from '@mui/material/Typography';
+import { WelcomeMessage } from '@/features/welcome';
 
 export function LandingPage() {
-  return (
-    <Typography variant="h1" component="h1">
-      Welcome
-    </Typography>
-  );
+  return <WelcomeMessage />;
 }

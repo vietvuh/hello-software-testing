@@ -88,10 +88,10 @@ AUTH0_TEST_PASSWORD=
 | `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
 | `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
 
-`api-public` also needs Go for `TC-CORS-05`, which starts a second backend
+`api-public` also needs Go for `TC-CORS-05` and `TC-HELLO-02` to `04`, which start a second backend
 (see [design.md](design.md)).
 
-The FT-2 `config.json` specs in `e2e-public` need only the frontend.
+The `e2e-public` specs need only the frontend: they stub `config.json` and `/hello`.
 
 ```ts
 import 'dotenv/config';
