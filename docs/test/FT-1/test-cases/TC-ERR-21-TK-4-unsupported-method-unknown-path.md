@@ -6,7 +6,7 @@
 | Task / AC | [TK-4](../../../epics-and-stories/EP-1-initialize-project-structure/FT-1-tasks/TK-4-error-model-and-not-found.md), "Not found under /backend" |
 | Type | Negative |
 | Priority | Medium |
-| Automated test | Not yet (Playwright `@api`) |
+| Automated test | `playwright/tests/api/public/not-found.spec.ts` (`@api`) |
 
 - **Preconditions:** the backend is running; base URL `http://localhost:8000`.
 - **Test data:** `POST /backend/v0/nope` with body `{}`; `OPTIONS /backend/v0/nope`

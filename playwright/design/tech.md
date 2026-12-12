@@ -88,6 +88,9 @@ AUTH0_TEST_PASSWORD=
 | `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
 | `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
 
+`api-public` also needs Go for `TC-CORS-05`, which starts a second backend
+(see [design.md](design.md)).
+
 The FT-2 `config.json` specs in `e2e-public` need only the frontend.
 
 ```ts
@@ -235,7 +238,9 @@ export default tseslint.config(
     rules: {
       'playwright/expect-expect': [
         'warn',
-        { assertFunctionNames: ['expectNotFound', 'expectConfigError'] },
+        {
+          assertFunctionNames: ['expectNotFound', 'expectConfigError', 'expectNoCorsAllowHeaders'],
+        },
       ],
     },
   },
@@ -245,7 +250,8 @@ export default tseslint.config(
 
 A shared assertion function that wraps `expect` is invisible to `playwright/expect-expect`,
 so a spec that only calls it would be reported as having no assertion. Add each such
-function to `assertFunctionNames` (now `expectNotFound`, `expectConfigError`) instead of turning the rule off.
+function to `assertFunctionNames` (now `expectNotFound`, `expectConfigError`,
+`expectNoCorsAllowHeaders`) instead of turning the rule off.
 
 `.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
 `.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment
