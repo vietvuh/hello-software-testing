@@ -1,0 +1,3 @@
+# pnpm 12 reads these settings from here, not from .npmrc (kept for npm and older pnpm).
+engineStrict: true
+saveExact: true

@@ -1,0 +1,11 @@
+# Override: run the published images instead of building locally.
+#   docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up
+# IMAGE_TAG (default: latest) selects a tag, e.g. a commit SHA.
+# `!reset` needs Docker Compose v2.24.4 or later.
+services:
+  backend:
+    image: ghcr.io/vietvuh/hello-software-testing/be:${IMAGE_TAG:-latest}
+    build: !reset null
+  frontend:
+    image: ghcr.io/vietvuh/hello-software-testing/fe:${IMAGE_TAG:-latest}
+    build: !reset null

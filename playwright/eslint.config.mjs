@@ -24,12 +24,15 @@ export default tseslint.config(
   // Playwright rules (for example missing await) apply to test files only.
   // eslint-plugin-playwright 2.12.2 exports this config as 'flat/recommended'.
   { ...playwright.configs['flat/recommended'], files: ['tests/**/*.ts'] },
-  // Relaxed: expectNotFound (src/api/assertions/not-found.ts) wraps the expect calls, so
-  // expect-expect must count it as an assertion.
+  // Relaxed: expectNotFound and expectConfigError (the assertions/ folders) wrap the expect
+  // calls, so expect-expect must count them as assertions.
   {
     files: ['tests/**/*.ts'],
     rules: {
-      'playwright/expect-expect': ['warn', { assertFunctionNames: ['expectNotFound'] }],
+      'playwright/expect-expect': [
+        'warn',
+        { assertFunctionNames: ['expectNotFound', 'expectConfigError'] },
+      ],
     },
   },
   // Must stay last: turns off formatting rules that conflict with Prettier.

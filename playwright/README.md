@@ -3,9 +3,10 @@
 Functional (API) tests for the backend and end-to-end (UI) tests for the whole app, written
 with [Playwright](https://playwright.dev) and TypeScript.
 
-> **Status:** scaffold with lint and format (TK-33, TK-34) and the first API test (TK-35,
-> `TC-HEALTH-04`). Still to come: the setup spec, the secured tests and the E2E tests.
-> Commands that need those will not work until then.
+> **Status:** scaffold with lint and format (TK-33, TK-34), the public API tests for health
+> (TK-35, TK-36) and not-found paths (TK-37), and the public FT-2 E2E tests (TK-41 to TK-45).
+> Still to come: the setup spec, the secured tests and the other E2E tests. Commands that need
+> those will not work until then.
 
 ## Purpose
 
@@ -22,14 +23,15 @@ Each suite has **public** tests (no credentials) and **secured** tests (signed-i
 
 ## What is where
 
-| Path                                   | Contents                                                                                                             |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend                                                              |
-| [design/tech.md](design/tech.md)       | Stack, environment variables, configuration, lint and formatting                                                     |
-| [design/design.md](design/design.md)   | Project layout, authentication, shared code, how to add a test                                                       |
-| [test-cases/](test-cases/README.md)    | Which test case is automated where                                                                                   |
-| `src/`                                 | Shared code: `config/`, `auth/`, health client and public API fixtures; Page Objects and secured fixtures come later |
-| `tests/`                               | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/`; only `api/public/health.spec.ts` exists so far           |
+| Path                                   | Contents                                                                                                   |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend                                                    |
+| [design/tech.md](design/tech.md)       | Stack, environment variables, configuration, lint and formatting                                           |
+| [design/design.md](design/design.md)   | Project layout, authentication, shared code, how to add a test                                             |
+| [test-cases/](test-cases/README.md)    | Which test case is automated where                                                                         |
+| `src/`                                 | Shared code: `config/`, `auth/`, API clients and fixtures, UI fixtures, Page Objects and assertions        |
+| `tests/`                               | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/`; only the public API and E2E specs exist so far |
+| `test-data/`                           | Static files: `config/valid.json`, the config the E2E tests stub                                           |
 
 ## Build
 
@@ -50,14 +52,6 @@ Without spec files, plain `npx playwright test --list` exits 1 with "No tests fo
 `--pass-with-no-tests` flag makes the empty suite exit 0. A broken configuration still fails
 with its own error message.
 
-Before the first E2E run, download the browser:
-
-```bash
-npx playwright install chromium
-```
-
-Add `--with-deps` on a Linux machine that lacks the browser system libraries.
-
 A `.env` file is optional. Public tests use the defaults (frontend `http://localhost:5173`,
 backend `http://localhost:8000`). To change them or to run the secured tests:
 
@@ -66,6 +60,39 @@ cp .env.example .env
 ```
 
 Fill in the Auth0 values only for the secured tests; never commit `.env`.
+
+## Prerequisites for E2E tests
+
+E2E tests drive a real Chromium browser, so each machine needs this once. API tests need no
+browser. In `playwright/`, after `npm ci`:
+
+1. Download the browser:
+
+   ```bash
+   npx playwright install chromium
+   ```
+
+2. On Linux, including WSL, also install the system libraries the browser needs. This uses
+   `apt` and asks for your `sudo` password; it supports Debian and Ubuntu.
+
+   ```bash
+   npx playwright install-deps chromium
+   ```
+
+Run both again after upgrading `@playwright/test`, because a new version can need a new
+browser build.
+
+### Browser does not start
+
+Every E2E test fails within milliseconds with:
+
+```text
+browserType.launch: Target page, context or browser has been closed
+... error while loading shared libraries: libnspr4.so: cannot open shared object file
+```
+
+The system libraries are missing (the library named can differ, for example `libnss3.so` or
+`libasound.so.2`). Run step 2.
 
 ## Lint and format
 
@@ -123,6 +150,20 @@ npx playwright test tests/api/public/health.spec.ts --project=api-public
 ```bash
 npx playwright test -g TC-HEALTH-04
 ```
+
+### E2E tests for config.json
+
+`tests/e2e/public/config.spec.ts` and `config-errors.spec.ts` (TC-CONFIG-01 to 09) need only
+the frontend: no backend, no credentials, no `.env`. With it running on port 5173:
+
+```bash
+npm run test:e2e:public
+```
+
+### E2E tests for the app shell and theme
+
+`tests/e2e/public/app-shell.spec.ts` (TC-SHELL-01 to 05) and `theme.spec.ts` (TC-THEME-01)
+also need only the frontend and run with the same command. TC-THEME-02 is `Blocked`.
 
 ## Adding a test
 

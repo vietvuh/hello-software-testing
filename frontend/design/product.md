@@ -20,22 +20,22 @@ state and no secrets, so it can be scaled or replaced freely.
 
 ## Responsibilities
 
-| The frontend does | The frontend does not |
-| --- | --- |
-| Load runtime settings from `/config.json` before rendering | Bake environment settings into the build |
-| Show the landing page: welcome message for visitors, "Hello <name>" for signed-in users | Decide who the user is (Auth0 does) |
+| The frontend does                                                                                                      | The frontend does not                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Load runtime settings from `/config.json` before rendering                                                             | Bake environment settings into the build                             |
+| Show the landing page: welcome message for visitors, "Hello <name>" for signed-in users                                | Decide who the user is (Auth0 does)                                  |
 | Log users in and out with Auth0 (Authorization Code + PKCE), and sign them in silently while their Auth0 session lasts | Store tokens in `localStorage`, `sessionStorage` or readable cookies |
-| Call the backend with the access token for private APIs | Verify tokens (the backend does) |
-| Show the Profile page from the ID token claims, redirecting visitors to Login | Call the backend for profile data |
-| Handle loading and error states (backend down, invalid config, login errors) | Show raw tokens |
+| Call the backend with the access token for private APIs                                                                | Verify tokens (the backend does)                                     |
+| Show the Profile page from the ID token claims, redirecting visitors to Login                                          | Call the backend for profile data                                    |
+| Handle loading and error states (backend down, invalid config, login errors)                                           | Show raw tokens                                                      |
 
 ## Pages
 
-| Page | URL | Feature |
-| --- | --- | --- |
-| Landing | `/` | FT-4 (visitor), FT-12 (signed in) |
-| Login | `/#/login` | FT-8, FT-13 |
-| Profile | `/#/profile` | FT-10, FT-11 |
+| Page    | URL          | Feature                           |
+| ------- | ------------ | --------------------------------- |
+| Landing | `/`          | FT-4 (visitor), FT-12 (signed in) |
+| Login   | `/#/login`   | FT-8, FT-13                       |
+| Profile | `/#/profile` | FT-10, FT-11                      |
 
 ## Dependencies
 
@@ -46,13 +46,13 @@ state and no secrets, so it can be scaled or replaced freely.
 
 ## Quality targets
 
-| Attribute | Target |
-| --- | --- |
-| Security | Tokens in memory only; only public values in `config.json`; no secrets in the image |
+| Attribute     | Target                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Security      | Tokens in memory only; only public values in `config.json`; no secrets in the image                                          |
 | Accessibility | Buttons, headings and form controls have accessible names (needed for role-based Playwright locators); `jsx-a11y` lint clean |
-| Testability | Behaviour covered by component tests (Vitest + Testing Library + MSW) and E2E (Playwright) |
-| Coverage | ≥ 80% lines/statements/functions, ≥ 70% branches to start |
-| Image | Small static nginx image, non-root |
+| Testability   | Behaviour covered by component tests (Vitest + Testing Library + MSW) and E2E (Playwright)                                   |
+| Coverage      | ≥ 80% lines/statements/functions, ≥ 70% branches to start                                                                    |
+| Image         | Small static nginx image, non-root                                                                                           |
 
 ## Deployment
 

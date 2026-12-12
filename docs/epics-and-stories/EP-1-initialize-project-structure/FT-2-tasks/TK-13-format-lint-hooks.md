@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#34](https://github.com/vietvuh/hello-software-testing/issues/34) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-CON-07, REQ-DEL-08 |
 | Depends on | TK-12 |
 | Estimate | M |

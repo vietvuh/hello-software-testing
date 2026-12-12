@@ -83,11 +83,90 @@ test/
   grafana-k6/            performance tests
   README.md              purpose of the test folder
 docker-compose.yml       runs frontend (5173) and backend (8000) locally
+docker-compose.ghcr.yml  override: run the published ghcr.io images instead of building
+.env.example             placeholders for the backend and Compose settings, copy to .env
+docker/
+  config.json.tmp        template for the frontend config.json, copy to docker/config.json
 AGENTS.md                layout, rules and purpose for AI coding agents
 ```
 
 Most of these folders are still to be built. See [AGENTS.md](AGENTS.md) for the rules every
 change follows.
+
+## Run locally
+
+### Prerequisites
+
+- Docker with Docker Compose v2.24.4 or later (`docker compose version`).
+- An Auth0 Single Page Application and an Auth0 API, created as described in FT-3 and in
+  [docs/references/Auth0-Getting-Started.md](docs/references/Auth0-Getting-Started.md).
+
+### Steps
+
+```bash
+cp .env.example .env
+cp docker/config.json.tmp docker/config.json
+```
+
+Edit both files:
+
+- `.env`: set `AUTH0_DOMAIN` and `AUTH0_AUDIENCE` (and `APP_NAME` if you like).
+- `docker/config.json`: set `idp.auth0.domain`, `idp.auth0.clientId` and
+  `idp.auth0.audience`.
+
+Neither file is committed. Then build and start the stack:
+
+```bash
+docker compose up --build
+```
+
+Open:
+
+- Frontend: <http://localhost:5173/>
+- Backend health check: <http://localhost:8000/backend/v0/health>
+
+Stop and remove the containers:
+
+```bash
+docker compose down
+```
+
+### Run the published images
+
+To run the images published to ghcr.io instead of building them locally:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.ghcr.yml up
+```
+
+`IMAGE_TAG` in `.env` selects the tag: `latest` (default) or a commit SHA.
+
+### Change the ports
+
+The host ports come from `.env`: `FRONTEND_HOST_PORT` (default `5173`) and
+`BACKEND_HOST_PORT` (default `8000`). The container ports do not change. If you change a
+port, update these values to match:
+
+| Value | Where | Must be |
+| --- | --- | --- |
+| `CORS_ALLOWED_ORIGINS` | `.env` | the frontend origin, e.g. `http://localhost:<FRONTEND_HOST_PORT>` |
+| `backendUrl` | `docker/config.json` | `http://localhost:<BACKEND_HOST_PORT>` |
+| `redirectUri` | `docker/config.json` | `http://localhost:<FRONTEND_HOST_PORT>/` |
+| Allowed Callback URLs, Allowed Logout URLs, Allowed Web Origins | Auth0 SPA application | the new frontend origin |
+
+### Troubleshooting
+
+**The page shows "Configuration error", and `http://localhost:5173/config.json` returns `404`.**
+`docker/config.json` did not exist when you started the stack, so Docker created a
+directory with that name. To fix it:
+
+```bash
+docker compose down
+rm -r docker/config.json
+cp docker/config.json.tmp docker/config.json
+# edit docker/config.json, then
+docker compose up --build
+```
 
 ## Status
 

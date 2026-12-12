@@ -1,0 +1,267 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Add `.env.example` at the repository root": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079598832
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079610949
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079707748
+      }
+    ],
+    "1.2 Add `docker/config.json.tmp`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079599091
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079611750
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079708229
+      }
+    ],
+    "1.3 Update `.gitignore`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079599347
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079612221
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079708830
+      }
+    ],
+    "2.1 Add `docker-compose.yml` with services `frontend` and `backend`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079599650
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079712337
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079751514
+      }
+    ],
+    "2.2 Add `docker-compose.ghcr.yml`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079600045
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079713037
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079752030
+      }
+    ],
+    "3. Checkpoint - Validate the Compose files": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079600351
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079755439
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079786573
+      }
+    ],
+    "4.1 Add the \"Run locally\" section to the root `README.md`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079600724
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079790183
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079908538
+      }
+    ],
+    "4.2 Update the layout tables in `README.md` and `AGENTS.md`": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079601021
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079913629
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080052869
+      }
+    ],
+    "5.1 Verify the happy path": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079601380
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079914108
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080054328
+      }
+    ],
+    "5.2 Verify the negative cases": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079601702
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080057470
+      }
+    ],
+    "5.3 Verify the port change and the published override": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079602075
+      }
+    ],
+    "5.4 Verify that no secrets are committed": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079602398
+      }
+    ],
+    "6.1 Add the health check and change the start order": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079602713
+      }
+    ],
+    "6.2 Verify health and start order": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079602996
+      }
+    ],
+    "7.1 Update the FT-6 feature file, its tasks and stories": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079603323
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079790833
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079909260
+      }
+    ],
+    "7.2 Add FT-6 test design and cases": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079603685
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079914581
+      },
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080053623
+      }
+    ],
+    "8. Final checkpoint - Verify scope and state": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079603994
+      }
+    ],
+    "1. Create configuration files and ignore rules": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079709150
+      }
+    ],
+    "2. Write the Compose file (interim form)": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797079752383
+      }
+    ],
+    "4. Write the \"Run locally\" documentation": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080053221
+      }
+    ],
+    "7. Update the backlog and test documentation": [
+      {
+        "executionId": "acbce054-6ad9-4584-bd60-e53579b2a575",
+        "chatSessionId": "sess_f4838794-8419-44d1-a936-88a133fc6be8",
+        "timestamp": 1797080054008
+      }
+    ]
+  }
+}

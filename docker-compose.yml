@@ -1,0 +1,29 @@
+name: hello-software-testing
+
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file: .env
+    environment:
+      PORT: "8000"
+    ports:
+      - "${BACKEND_HOST_PORT:-8000}:8000"
+    networks: [local]
+    # No healthcheck yet. Task 6.1 adds it once the backend probe exists.
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "${FRONTEND_HOST_PORT:-5173}:5173"
+    volumes:
+      - ./docker/config.json:/usr/share/nginx/html/config.json:ro
+    networks: [local]
+    depends_on:
+      backend:
+        # Interim. Task 6.1 changes this to service_healthy.
+        condition: service_started
+
+networks:
+  local: {}
