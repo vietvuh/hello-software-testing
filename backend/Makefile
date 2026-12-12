@@ -11,7 +11,14 @@ GOLANGCI_LINT := GOTOOLCHAIN=$(shell go env GOVERSION) go run github.com/golangc
 
 REDOCLY_VERSION := 2.90.0
 
-.PHONY: run tidy fmt lint test vuln build ci api-lint api-docs api-check
+IMAGE_NAME ?= hello-be
+IMAGE_TAG  ?= latest
+export IMAGE_NAME IMAGE_TAG
+
+# A Docker tag: letters, digits, _ . -; at most 128 characters; no leading . or -
+IMAGE_TAG_PATTERN := ^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$$
+
+.PHONY: run tidy fmt lint test vuln build ci api-lint api-docs api-check docker-build
 
 run:
 	go run ./cmd/backend
@@ -43,5 +50,11 @@ api-docs:
 api-check: api-lint
 	@go run ./cmd/apidocs -in api/openapi.yaml -out - | diff -u api/README.md - \
 		|| { echo "api/README.md is out of date: run 'make api-docs'" >&2; exit 1; }
+
+docker-build:
+	@printf '%s' "$$IMAGE_TAG" | grep -Eq '$(IMAGE_TAG_PATTERN)' || { \
+		echo "invalid IMAGE_TAG '$$IMAGE_TAG': use letters, digits, _ . - (max 128, no leading . or -)" >&2; \
+		exit 1; }
+	docker build -f Dockerfile -t "$$IMAGE_NAME:$$IMAGE_TAG" .
 
 ci: tidy lint test vuln build api-check

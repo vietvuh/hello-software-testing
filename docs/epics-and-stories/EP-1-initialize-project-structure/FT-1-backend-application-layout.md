@@ -100,7 +100,7 @@ has its own description and acceptance criteria.
 | [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Done | [#25](https://github.com/vietvuh/hello-software-testing/issues/25) |
 | [TK-5](FT-1-tasks/TK-5-health-endpoint-and-unit-test.md) | Health endpoint as the sample handler, with unit tests | TK-3, TK-4 | S | Done | [#26](https://github.com/vietvuh/hello-software-testing/issues/26) |
 | [TK-6](FT-1-tasks/TK-6-lint-and-make-targets.md) | Lint configuration and developer commands | TK-3 | S | Done | [#27](https://github.com/vietvuh/hello-software-testing/issues/27) |
-| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Draft | [#28](https://github.com/vietvuh/hello-software-testing/issues/28) |
+| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Done | [#28](https://github.com/vietvuh/hello-software-testing/issues/28) |
 | [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft | [#29](https://github.com/vietvuh/hello-software-testing/issues/29) |
 | [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft | [#30](https://github.com/vietvuh/hello-software-testing/issues/30) |
 | [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft | [#31](https://github.com/vietvuh/hello-software-testing/issues/31) |

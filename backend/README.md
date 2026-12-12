@@ -3,12 +3,14 @@
 The backend service of the `hello-software-testing` example app: a small Go + Echo REST API
 under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-issued JWTs.
 
-> Status: design plus tooling. TK-1 added `go.mod`, `Makefile` and `.env.example`. The server code is built by
-> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
-> (TK-3 to TK-10), so `make run`, `make build`, the Docker steps and the curl examples
-> do not work yet. Only `make tidy` works now. `make lint`, `make test`, `make vuln` and
-> `make ci` need Go packages from TK-3. The pinned tools themselves were verified to run
-> (`go tool govulncheck -version`, `go tool mockgen -version`, golangci-lint v2.15.0 via `go run`).
+> Status: work in progress under
+> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md).
+> The tooling, the Echo server scaffold, configuration loading, the error handler, the
+> `/backend/v0/health` endpoint, the OpenAPI spec and the Docker image build (`Dockerfile`,
+> `.dockerignore`, `make docker-build`) are in place, so `make ci`, `make run`, `make build`,
+> the Docker steps and the `/health` curl example work. `/hello` and `/greeting` are not
+> implemented yet (see the notes in "Try the API"), and the `curl` examples for them
+> need those features.
 
 ## Start here
 
@@ -107,9 +109,25 @@ The server listens on `http://localhost:8000`. Stop it with Ctrl+C (graceful shu
 ### 4. Run with Docker
 
 ```bash
-make docker-build                         # or: docker build -t hello-be .
+make docker-build                         # builds hello-be:latest
 docker run --rm -p 8000:8000 --env-file .env hello-be
 ```
+
+Plain equivalent of the build: `docker build -t hello-be:latest .`
+
+#### Build with a chosen tag
+
+```bash
+make docker-build IMAGE_TAG=v1.2.3        # default tag is latest
+docker build -t hello-be:v1.2.3 .         # plain equivalent, from backend/
+make docker-build IMAGE_TAG=$(git rev-parse --short HEAD)
+docker run --rm -p 8000:8000 --env-file .env hello-be:v1.2.3
+make docker-build IMAGE_NAME=ghcr.io/vietvuh/hello-software-testing/be IMAGE_TAG=$(git rev-parse --short HEAD)
+```
+
+A tag may hold letters, digits, `_`, `.` and `-`, has at most 128 characters and must not
+start with `.` or `-`. An invalid tag stops `make docker-build` before Docker runs.
+`IMAGE_NAME` defaults to `hello-be`.
 
 Or run the published image:
 

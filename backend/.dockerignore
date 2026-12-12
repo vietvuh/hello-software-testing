@@ -1,0 +1,26 @@
+# Secrets and local settings: everything starting with .env except the example
+**/.env*
+!.env.example
+
+# Version control, editors, build output
+.git
+.gitignore
+.idea
+.vscode
+*.swp
+bin/
+coverage.out
+
+# Docs and files the image build does not use
+api/
+design/
+**/*.md
+Dockerfile
+.dockerignore
+Makefile
+.editorconfig
+.golangci.yml
+
+# Local scratch folders
+plain/
+withenv/
