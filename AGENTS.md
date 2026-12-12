@@ -56,6 +56,9 @@ Read these before changing anything:
 | `test/grafana-k6/` | k6 performance tests |
 | `test/README.md` | What lives in `test/` and how to run it |
 | `docker-compose.yml` | Frontend on 5173, backend on 8000 |
+| `docker-compose.ghcr.yml` | Compose override: run the published `ghcr.io` images instead of building |
+| `.env.example` | Placeholders for the backend and Compose settings; copy to `.env` (never commit `.env`) |
+| `docker/` | `config.json.tmp`: template for the frontend `config.json`; copy to `docker/config.json` |
 
 Do not create new top-level folders without updating this file and the README.
 

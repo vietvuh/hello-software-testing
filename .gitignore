@@ -29,6 +29,9 @@ go.work.sum
 # env file
 .env
 
+# Local Compose frontend runtime config (generated from docker/config.json.tmp)
+docker/config.json
+
 # Editor/IDE
 # .idea/
 # .vscode/
