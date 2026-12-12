@@ -1,0 +1,295 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Check TypeScript 7.0.2 against `typescript-eslint` and record the result": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060151682
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060163955
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060199616
+      }
+    ],
+    "1.2 Pin `typescript` to `~6.0.3` and confirm the type check": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060152039
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060203321
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060255328
+      }
+    ],
+    "2.1 Create `playwright/eslint.config.mjs`": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060152437
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060263068
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060303393
+      }
+    ],
+    "2.2 Create `.prettierrc`, `.prettierignore` and `.editorconfig`": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060152744
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060263889
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060304249
+      }
+    ],
+    "2.3 Add the scripts to `package.json`": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060153128
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060264280
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060304758
+      }
+    ],
+    "3.1 Run the checks and fix findings in the TK-33 files": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060153349
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060308259
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060347698
+      }
+    ],
+    "4.1 Verify install and the clean project (V2, V3, V10)": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060153643
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060348387
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060403762
+      }
+    ],
+    "4.2 Verify the missing await scenario (V4)": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060154041
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060404343
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060438279
+      }
+    ],
+    "4.3 Verify the type error scenario (V5)": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060154413
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060438719
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060486188
+      }
+    ],
+    "4.4 Verify the unformatted code scenario (V6, V8)": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060154723
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060486677
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060540911
+      }
+    ],
+    "4.5 Verify recovery and configuration content (V7, V9)": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060155033
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060541557
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060577800
+      }
+    ],
+    "5. Checkpoint": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060155364
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060581720
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060586196
+      }
+    ],
+    "6.1 Update `playwright/design/tech.md`, `design.md` and `playwright/README.md`": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060155623
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060590287
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060651268
+      }
+    ],
+    "6.2 Update the TK_34_Document and the FT-14 feature file": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060155913
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060590751
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060652079
+      }
+    ],
+    "7. Final check": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060156264
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060652806
+      },
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060687348
+      }
+    ],
+    "1. Resolve TypeScript compatibility and install tooling": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060255725
+      }
+    ],
+    "2. Create the lint and format configuration": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060305077
+      }
+    ],
+    "3. Make the existing scaffold pass": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060348060
+      }
+    ],
+    "4. Verify the check command": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060578216
+      }
+    ],
+    "6. Update documents and the backlog": [
+      {
+        "executionId": "a3548a48-04ef-43ee-9cab-2984e5002ce5",
+        "chatSessionId": "sess_3ad4695c-1679-4ebb-bf3a-1c662152718a",
+        "timestamp": 1797060652473
+      }
+    ]
+  }
+}

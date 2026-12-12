@@ -1,0 +1,43 @@
+import 'dotenv/config';
+import { defineConfig, devices } from '@playwright/test';
+import { STORAGE_STATE } from './src/auth/auth.paths';
+import { env } from './src/config/env';
+
+const api = { baseURL: env.apiBaseUrl };
+
+const ui = {
+  ...devices['Desktop Chrome'],
+  baseURL: env.appBaseUrl,
+  trace: 'retain-on-failure' as const,
+  screenshot: 'only-on-failure' as const,
+};
+
+export default defineConfig({
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  reporter: [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'results/junit.xml' }]],
+  projects: [
+    // 1. Log in once through the browser (Authorization Code flow).
+    //    No trace or screenshot: they would record the password.
+    {
+      name: 'setup',
+      testDir: './tests/setup',
+      testMatch: /.*\.setup\.ts/,
+      use: { ...ui, trace: 'off', screenshot: 'off' },
+    },
+
+    // 2. Functional (API) tests, no browser.
+    { name: 'api-public', testDir: './tests/api/public', use: api },
+    { name: 'api-auth', testDir: './tests/api/secured', use: api, dependencies: ['setup'] },
+
+    // 3. E2E (UI) tests.
+    { name: 'e2e-public', testDir: './tests/e2e/public', use: ui },
+    {
+      name: 'e2e-auth',
+      testDir: './tests/e2e/secured',
+      use: { ...ui, storageState: STORAGE_STATE },
+      dependencies: ['setup'],
+    },
+  ],
+});

@@ -3,8 +3,24 @@
 Source of truth for the test project's technology, configuration and tooling. Layout and
 code patterns are in [design.md](design.md).
 
-The suite is not scaffolded yet. The files shown here are the target content for the task
-that creates them.
+The project is scaffolded (TK-33): `package.json`, `tsconfig.json`, `playwright.config.ts`,
+`.env.example`, `.gitignore` and the folders exist. Lint and format are in place (TK-34):
+`eslint.config.mjs`, `.prettierrc`, `.prettierignore`, `.editorconfig` and the `lint`,
+`lint:fix`, `format`, `format:check` and `check` scripts. The health client, the public API
+fixtures and the first test, `tests/api/public/health.spec.ts` (TK-35), are built. Still
+missing:
+
+- The `setup` spec and the secured tests (they need FT-3, FT-8 and FT-13).
+
+Installed versions (lockfile): `@playwright/test` 1.66.0, `typescript` 6.0.3 (pinned `~6.0.3`,
+see [TypeScript version](#typescript-version)), `dotenv` 18.0.10, `@types/node` 26.6.12,
+`eslint` 9.39.5, `typescript-eslint` 8.75.0, `eslint-plugin-playwright` 2.12.2,
+`prettier` 3.10.2, `eslint-config-prettier` 10.2.0. `package.json` sets `"private": true` and
+`"type": "module"`.
+
+`npx playwright test --list` exits 1 with "No tests found" when no spec matches. Use
+`--pass-with-no-tests` to exit 0 on an empty selection. A broken configuration still exits
+non-zero with its own message.
 
 ## Table of contents
 
@@ -13,23 +29,24 @@ that creates them.
 - [Playwright configuration](#playwright-configuration)
 - [Scripts](#scripts)
 - [TypeScript](#typescript)
+- [TypeScript version](#typescript-version)
 - [Lint](#lint)
 - [Code formatting](#code-formatting)
 
 ## Stack
 
-| Area | Choice | Notes |
-| --- | --- | --- |
-| Runtime | Node.js 26 LTS, pinned in `.nvmrc` and `engines` | Same version as the frontend (DEC-18) |
-| Language | TypeScript, strict | |
-| Test runner | `@playwright/test` 1.x | Exact version fixed by the lockfile |
-| Browser | Chromium (`Desktop Chrome`) | Add more browsers only with a reason |
-| Package manager | npm, `package-lock.json` committed | `npm ci` in CI |
-| Environment file | `dotenv` | Loads `playwright/.env` |
-| Response schemas | `zod` (optional) | Only where a contract check needs more than a few `expect`s |
-| Lint | ESLint 9 flat config, `typescript-eslint` (type-aware), `eslint-plugin-playwright` | Catches missing `await` and brittle tests |
-| Format | Prettier + `.editorconfig` + root `.gitattributes` | Same style as the frontend |
-| Type check | `tsc --noEmit` | Playwright itself does not type check |
+| Area             | Choice                                                                             | Notes                                                                 |
+| ---------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Runtime          | Node.js 26 LTS, pinned in `.nvmrc` and `engines`                                   | Same version as the frontend (DEC-18)                                 |
+| Language         | TypeScript, strict                                                                 |                                                                       |
+| Test runner      | `@playwright/test` 1.x                                                             | Exact version fixed by the lockfile                                   |
+| Browser          | Chromium (`Desktop Chrome`)                                                        | Add more browsers only with a reason                                  |
+| Package manager  | npm, `package-lock.json` committed                                                 | `npm ci` in CI                                                        |
+| Environment file | `dotenv` (config) and `process.loadEnvFile` (`env.ts`)                             | Load `playwright/.env` when it exists; real environment variables win |
+| Response schemas | `zod` (optional)                                                                   | Only where a contract check needs more than a few `expect`s           |
+| Lint             | ESLint 9 flat config, `typescript-eslint` (type-aware), `eslint-plugin-playwright` | Catches missing `await` and brittle tests                             |
+| Format           | Prettier + `.editorconfig` + root `.gitattributes`                                 | Same style as the frontend                                            |
+| Type check       | `tsc --noEmit`                                                                     | Playwright itself does not type check                                 |
 
 Keep dependencies few: this code is read by students.
 
@@ -63,13 +80,13 @@ AUTH0_TEST_PASSWORD=
 
 `playwright.config.ts` defines five projects:
 
-| Project | Folder | Needs | Depends on |
-| --- | --- | --- | --- |
-| `setup` | `tests/setup/` | Auth0 test user | none |
-| `api-public` | `tests/api/public/` | backend | none |
-| `api-auth` | `tests/api/secured/` | backend, and frontend for the login | `setup` |
-| `e2e-public` | `tests/e2e/public/` | frontend, backend | none |
-| `e2e-auth` | `tests/e2e/secured/` | frontend, backend, Auth0 test user | `setup` |
+| Project      | Folder               | Needs                               | Depends on |
+| ------------ | -------------------- | ----------------------------------- | ---------- |
+| `setup`      | `tests/setup/`       | Auth0 test user                     | none       |
+| `api-public` | `tests/api/public/`  | backend                             | none       |
+| `api-auth`   | `tests/api/secured/` | backend, and frontend for the login | `setup`    |
+| `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
+| `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
 
 ```ts
 import 'dotenv/config';
@@ -90,11 +107,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  reporter: [
-    ['list'],
-    ['html', { open: 'never' }],
-    ['junit', { outputFile: 'results/junit.xml' }],
-  ],
+  reporter: [['list'], ['html', { open: 'never' }], ['junit', { outputFile: 'results/junit.xml' }]],
   projects: [
     // 1. Log in once through the browser (Authorization Code flow).
     //    No trace or screenshot: they would record the password.
@@ -170,6 +183,24 @@ CI artifacts.
 }
 ```
 
+### TypeScript version
+
+`typescript` is pinned to `~6.0.3` (6.0.3 installed), not 7.0.2. The peer range of
+`typescript-eslint` 8.75.0 is `>=4.8.4 <6.1.0`, which excludes TypeScript 7.0.2, and
+`npm install` failed with `ERESOLVE`.
+
+Alternatives considered:
+
+- `--force` or `--legacy-peer-deps`: hides the conflict for every package and on every install.
+- `overrides` for the peer range: claims support the plugin has not tested.
+- A second TypeScript copy under an alias: two compilers, confusing for students.
+- TypeScript 5.9: older than needed, no gain over 6.0.
+- A canary `typescript-eslint` build: unstable.
+- Lint without type information: loses the type-aware rules (for example missing `await`).
+
+Lift condition: when `typescript-eslint` supports TypeScript 7, move `typescript` to 7.x and
+drop the `~` pin.
+
 ## Lint
 
 `eslint.config.mjs`:
@@ -194,12 +225,14 @@ export default tseslint.config(
     },
   },
   { files: ['**/*.mjs'], ...tseslint.configs.disableTypeChecked },
-  { files: ['tests/**/*.ts'], ...playwright.configs['flat/recommended'] },
-  prettier,
+  // `files` comes after the spread, so the config's own `files` cannot override this scope.
+  { ...playwright.configs['flat/recommended'], files: ['tests/**/*.ts'] },
+  prettier, // last: turns off rules that conflict with Prettier
 );
 ```
 
-A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment
+`.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
+`.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment
 saying why.
 
 ## Code formatting

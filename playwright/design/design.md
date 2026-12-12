@@ -3,8 +3,13 @@
 Project layout, authentication, shared code and the steps for adding a test. Purpose is in
 [product.md](product.md), stack and configuration in [tech.md](tech.md).
 
-The suite is not scaffolded yet. The code here is the pattern to follow when it is built;
-adjust selectors to what the app and the Auth0 pages really render.
+The project is scaffolded (TK-33): configuration, `src/config/env.ts`,
+`src/auth/auth.paths.ts` and the folders exist. Lint and format files are in place (TK-34).
+Built in TK-35: `BaseClient`, `HealthClient`, the `publicApi` and `healthClient` fixtures and
+`tests/api/public/health.spec.ts`. Still missing: `token.store.ts`, the Page Objects, the
+`setup` spec, the secured tests and the secured fixtures. The code for those is the pattern
+to follow when they are built; adjust selectors to what the app and the Auth0 pages really
+render.
 
 ## Table of contents
 
@@ -32,6 +37,7 @@ playwright/
 ├── tsconfig.json
 ├── eslint.config.mjs
 ├── .prettierrc
+├── .prettierignore
 ├── .editorconfig
 ├── .nvmrc
 ├── .env.example
@@ -86,14 +92,15 @@ playwright/
 
 ## Layout rules
 
-| Put this | Here |
-| --- | --- |
-| A test | `tests/api/` or `tests/e2e/`, one spec file per resource or page |
-| Anything two specs share | `src/` |
-| A locator | A Page Object in `src/ui/`, not in the spec |
-| An API path or request shape | A client in `src/api/clients/` |
-| The test case to spec mapping | `test-cases/` |
-| The test case itself (steps, data, expected result) | `docs/test/<FT-id>/test-cases/`, never here |
+| Put this                                            | Here                                                                                               |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A test                                              | `tests/api/` or `tests/e2e/`, one spec file per resource or page                                   |
+| Anything two specs share                            | `src/`                                                                                             |
+| A locator                                           | A Page Object in `src/ui/`, not in the spec                                                        |
+| An API path or request shape                        | A client in `src/api/clients/`                                                                     |
+| The test case to spec mapping                       | `test-cases/`                                                                                      |
+| The test case itself (steps, data, expected result) | `docs/test/<FT-id>/test-cases/`, never here                                                        |
+| A unit test or tooling case document                | `docs/test/<FT-id>/unit-tests/`, not mapped in `test-cases/`, because Playwright does not run them |
 
 **The folder decides whether a test needs credentials.** Only the `api-auth` and `e2e-auth`
 projects depend on `setup`, so running public tests never triggers a login. A test that
@@ -138,6 +145,14 @@ lifetime longer than a full run; when a token has expired, run again.
 ### `src/config/env.ts`
 
 ```ts
+// Load playwright/.env when it exists. Variables already set (for example CI secrets) win.
+// A missing file is fine: public tests need no credentials.
+try {
+  process.loadEnvFile();
+} catch {
+  // no .env file
+}
+
 function required(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`Missing environment variable: ${name}`);
@@ -146,12 +161,24 @@ function required(name: string): string {
 
 // Getters: a value is checked only when used, so public tests run without credentials.
 export const env = {
-  get appBaseUrl() { return process.env.APP_BASE_URL ?? 'http://localhost:5173'; },
-  get apiBaseUrl() { return process.env.API_BASE_URL ?? 'http://localhost:8000'; },
-  get tokenUrl()   { return `https://${required('AUTH0_DOMAIN')}/oauth/token`; },
-  get clientId()   { return required('AUTH0_CLIENT_ID'); },
-  get username()   { return required('AUTH0_TEST_USERNAME'); },
-  get password()   { return required('AUTH0_TEST_PASSWORD'); },
+  get appBaseUrl() {
+    return process.env.APP_BASE_URL ?? 'http://localhost:5173';
+  },
+  get apiBaseUrl() {
+    return process.env.API_BASE_URL ?? 'http://localhost:8000';
+  },
+  get tokenUrl() {
+    return `https://${required('AUTH0_DOMAIN')}/oauth/token`;
+  },
+  get clientId() {
+    return required('AUTH0_CLIENT_ID');
+  },
+  get username() {
+    return required('AUTH0_TEST_USERNAME');
+  },
+  get password() {
+    return required('AUTH0_TEST_PASSWORD');
+  },
 };
 ```
 
@@ -283,20 +310,25 @@ export class GreetingClient extends BaseClient {
 
 ### `src/fixtures/api.fixture.ts`
 
+Built now: `publicApi` and `healthClient`. Later work (needs `token.store.ts` and the `setup`
+spec): `authApi`, `accessToken` and `greetingClient`. The code below shows the target state.
+
 ```ts
 import { test as base, expect, type APIRequestContext } from '@playwright/test';
 import { env } from '../config/env';
 import { loadAccessToken } from '../auth/token.store';
 import { GreetingClient } from '../api/clients/greeting.client';
+import { HealthClient } from '../api/clients/health.client';
 
 type TestFixtures = {
   publicApi: APIRequestContext; // no Authorization header
-  authApi: APIRequestContext; // Authorization: Bearer <JWT>
-  greetingClient: GreetingClient; // built on authApi
+  healthClient: HealthClient; // built on publicApi
+  authApi: APIRequestContext; // later: Authorization: Bearer <JWT>
+  greetingClient: GreetingClient; // later: built on authApi
 };
 
 type WorkerFixtures = {
-  accessToken: string; // read once per worker, only if a test needs it
+  accessToken: string; // later: read once per worker, only if a test needs it
 };
 
 export const test = base.extend<TestFixtures, WorkerFixtures>({
@@ -320,6 +352,10 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
     });
     await use(context);
     await context.dispose();
+  },
+
+  healthClient: async ({ publicApi }, use) => {
+    await use(new HealthClient(publicApi));
   },
 
   greetingClient: async ({ authApi }, use) => {
@@ -368,12 +404,13 @@ a `TC-GREET` or `TC-LAND` ID use placeholders: those test cases are not written 
 // tests/api/public/health.spec.ts
 import { test, expect } from '../../../src/fixtures/api.fixture';
 
-test('TC-HEALTH-04 health check returns 200 UP @api', async ({ publicApi }) => {
-  const response = await publicApi.get('/backend/v0/health');
+test('TC-HEALTH-04 health check returns 200 UP @api', async ({ healthClient }) => {
+  const response = await healthClient.get();
 
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/json');
-  expect(await response.json()).toStrictEqual({ status: 'UP' });
+  const body = (await response.json()) as { status: string };
+  expect(body).toStrictEqual({ status: 'UP' });
 });
 ```
 

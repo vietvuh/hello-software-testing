@@ -35,3 +35,4 @@ go.work.sum
 
 # Backend build output
 backend/bin/
+playwright/node_modules

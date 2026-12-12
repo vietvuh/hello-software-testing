@@ -68,10 +68,10 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 
 | ID | Task | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-32](FT-14-tasks/TK-32-playwright-design-and-mapping.md) | Playwright design documents, test case mapping and steering | — | M | In progress | [#55](https://github.com/vietvuh/hello-software-testing/issues/55) |
-| [TK-33](FT-14-tasks/TK-33-scaffold-playwright-project.md) | Scaffold the Playwright + TypeScript project | TK-32 | M | Draft | [#56](https://github.com/vietvuh/hello-software-testing/issues/56) |
-| [TK-34](FT-14-tasks/TK-34-playwright-lint-format.md) | Lint, formatting and type check | TK-33 | S | Draft | [#57](https://github.com/vietvuh/hello-software-testing/issues/57) |
-| [TK-35](FT-14-tasks/TK-35-first-api-test.md) | Fixtures, health client and first API test | TK-33, TK-5 | S | Draft | [#58](https://github.com/vietvuh/hello-software-testing/issues/58) |
+| [TK-32](FT-14-tasks/TK-32-playwright-design-and-mapping.md) | Playwright design documents, test case mapping and steering | — | M | Done | [#55](https://github.com/vietvuh/hello-software-testing/issues/55) |
+| [TK-33](FT-14-tasks/TK-33-scaffold-playwright-project.md) | Scaffold the Playwright + TypeScript project | TK-32 | M | Done | [#56](https://github.com/vietvuh/hello-software-testing/issues/56) |
+| [TK-34](FT-14-tasks/TK-34-playwright-lint-format.md) | Lint, formatting and type check | TK-33 | S | Done | [#57](https://github.com/vietvuh/hello-software-testing/issues/57) |
+| [TK-35](FT-14-tasks/TK-35-first-api-test.md) | Fixtures, health client and first API test | TK-33, TK-5 | S | Done | [#58](https://github.com/vietvuh/hello-software-testing/issues/58) |
 
 Suggested order: TK-32 → TK-33 → TK-34, TK-35.
 

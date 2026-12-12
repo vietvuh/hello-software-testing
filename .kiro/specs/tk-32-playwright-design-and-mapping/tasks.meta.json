@@ -1,0 +1,179 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Verify entry-point links and link resolution (checks C1, C2)": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057914012
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057922976
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057961259
+      }
+    ],
+    "1.2 Verify the design content (check C3)": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057914520
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057923787
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057962048
+      }
+    ],
+    "1.3 Verify the mapping (checks C4, C5, C6)": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057914905
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057924239
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057962401
+      }
+    ],
+    "2.1 Add REQ-PRC-01 to `playwright/design/product.md`": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057915268
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057965899
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057990448
+      }
+    ],
+    "2.2 State the `unit-tests/` rule in `playwright/design/design.md`": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057915541
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057966502
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057991155
+      }
+    ],
+    "3. Checkpoint - Ensure all checks pass": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057915853
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057994724
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058031594
+      }
+    ],
+    "4.1 Update the TK-32 task document": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057916173
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058035422
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058071483
+      }
+    ],
+    "4.2 Update the FT-14 feature document": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057916550
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058035985
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058070923
+      }
+    ],
+    "5. Final checkpoint - Confirm scope and traceability": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057916881
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058074931
+      },
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058093165
+      }
+    ],
+    "1. Verify the existing artifacts": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057962688
+      }
+    ],
+    "2. Close the documentation gaps": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797057991504
+      }
+    ],
+    "4. Record the result in the task documents": [
+      {
+        "executionId": "5638b4b3-710f-4011-a05b-f44024823350",
+        "chatSessionId": "sess_b97d9182-db30-4b72-b33a-4c18a7c1b3b5",
+        "timestamp": 1797058071813
+      }
+    ]
+  }
+}

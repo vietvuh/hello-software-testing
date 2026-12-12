@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#58](https://github.com/vietvuh/hello-software-testing/issues/58) |
 | Feature | [FT-14](../FT-14-playwright-project-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-TST-03, REQ-TST-08 |
 | Depends on | TK-33, TK-5 |
 | Estimate | S |
@@ -37,6 +37,21 @@ Scenario: No credentials needed
   Given no .env file
   Then the test still runs without a login
 ```
+
+## Verification
+
+Environment: Node v22.19.0, npm 10.9.3, Playwright 1.66.0. Commands run in `playwright/`.
+
+| Scenario | Command | Observed result | Node / npm |
+| --- | --- | --- | --- |
+| Health test passes | `npm run test:api:public` | 1 passed (1.2s). `-g TC-HEALTH-04` selects exactly 1 test. `--list` shows only the `[api-public]` project. | v22.19.0 / 10.9.3 |
+| Backend not running | `npm run test:api:public` with the backend stopped | Exit code 1. Error `ECONNREFUSED ::1:8000` and `127.0.0.1:8000`. The call log shows `GET http://localhost:8000/backend/v0/health`. With `API_BASE_URL=http://localhost:9999` the log names `http://localhost:9999/backend/v0/health`. | v22.19.0 / 10.9.3 |
+| No credentials needed | `npm run test:api:public` with no `.env` and no `AUTH0_*` variables set | Passed. No `setup` test ran and no browser was launched. | v22.19.0 / 10.9.3 |
+
+Additional checks:
+
+- Failing-expectation check: status changed to 201, then an extra body field added. Both runs failed. The test was restored and passed again.
+- `npm run check` and the type check passed.
 
 ## Definition of done
 

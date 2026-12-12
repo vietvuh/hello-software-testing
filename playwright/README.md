@@ -3,9 +3,9 @@
 Functional (API) tests for the backend and end-to-end (UI) tests for the whole app, written
 with [Playwright](https://playwright.dev) and TypeScript.
 
-> **Status:** design only. The documents below are in place; `package.json`, the
-> configuration and the tests are not created yet, so the commands on this page do not run
-> until they are.
+> **Status:** scaffold with lint and format (TK-33, TK-34) and the first API test (TK-35,
+> `TC-HEALTH-04`). Still to come: the setup spec, the secured tests and the E2E tests.
+> Commands that need those will not work until then.
 
 ## Purpose
 
@@ -13,48 +13,72 @@ This folder turns the test cases in [`docs/test/`](../docs/test/) into automated
 student can follow one behaviour from Acceptance Criteria to test case to code. See
 [design/product.md](design/product.md).
 
-| Suite | What it checks | Browser? | Run command |
-| --- | --- | --- | --- |
-| Functional (API) | The backend's REST API | No | `npm run test:api` |
-| E2E (UI) | User journeys through the web app | Yes | `npm run test:e2e` |
+| Suite            | What it checks                    | Browser? | Run command        |
+| ---------------- | --------------------------------- | -------- | ------------------ |
+| Functional (API) | The backend's REST API            | No       | `npm run test:api` |
+| E2E (UI)         | User journeys through the web app | Yes      | `npm run test:e2e` |
 
 Each suite has **public** tests (no credentials) and **secured** tests (signed-in user).
 
 ## What is where
 
-| Path | Contents |
-| --- | --- |
-| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend |
-| [design/tech.md](design/tech.md) | Stack, environment variables, configuration, lint and formatting |
-| [design/design.md](design/design.md) | Project layout, authentication, shared code, how to add a test |
-| [test-cases/](test-cases/README.md) | Which test case is automated where |
-| `src/` | Shared code: config, auth, API clients, Page Objects, fixtures (to be created) |
-| `tests/` | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/` (to be created) |
+| Path                                   | Contents                                                                                                             |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend                                                              |
+| [design/tech.md](design/tech.md)       | Stack, environment variables, configuration, lint and formatting                                                     |
+| [design/design.md](design/design.md)   | Project layout, authentication, shared code, how to add a test                                                       |
+| [test-cases/](test-cases/README.md)    | Which test case is automated where                                                                                   |
+| `src/`                                 | Shared code: `config/`, `auth/`, health client and public API fixtures; Page Objects and secured fixtures come later |
+| `tests/`                               | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/`; only `api/public/health.spec.ts` exists so far           |
 
 ## Build
 
-You need Node.js 26 LTS.
+You need Node.js 26 LTS (`.nvmrc` pins it; run `nvm use`).
 
 ```bash
 cd playwright && npm ci
 ```
 
+Check that the configuration loads and the types are correct:
+
 ```bash
-npx playwright install --with-deps chromium
+npx playwright test --list --pass-with-no-tests
+npm run typecheck
 ```
+
+Without spec files, plain `npx playwright test --list` exits 1 with "No tests found". The
+`--pass-with-no-tests` flag makes the empty suite exit 0. A broken configuration still fails
+with its own error message.
+
+Before the first E2E run, download the browser:
+
+```bash
+npx playwright install chromium
+```
+
+Add `--with-deps` on a Linux machine that lacks the browser system libraries.
+
+A `.env` file is optional. Public tests use the defaults (frontend `http://localhost:5173`,
+backend `http://localhost:8000`). To change them or to run the secured tests:
 
 ```bash
 cp .env.example .env
 ```
 
-The defaults in `.env` point at the local stack. Fill in the Auth0 values only if you run the
-secured tests; never commit them.
+Fill in the Auth0 values only for the secured tests; never commit `.env`.
 
-Check formatting, lint and types:
+## Lint and format
 
-```bash
-npm run check
-```
+ESLint (`eslint.config.mjs`) and Prettier (`.prettierrc`, `.prettierignore`, `.editorconfig`)
+keep the code consistent.
+
+| Command                | Does                                                         |
+| ---------------------- | ------------------------------------------------------------ |
+| `npm run check`        | Format check, lint and type check; run before a pull request |
+| `npm run lint`         | ESLint, a warning fails                                      |
+| `npm run lint:fix`     | ESLint with automatic fixes                                  |
+| `npm run format`       | Rewrites files with Prettier                                 |
+| `npm run format:check` | Fails when a file is not formatted                           |
 
 ## Run
 
@@ -70,14 +94,25 @@ tests.
 
 Then, in `playwright/`:
 
-| Command | Runs | Needs |
-| --- | --- | --- |
-| `npm run test:api:public` | Public API tests | Backend |
-| `npm run test:api` | All API tests | Backend, frontend, test user |
-| `npm run test:e2e:public` | Visitor journeys | Backend, frontend |
-| `npm run test:e2e` | All E2E tests | Backend, frontend, test user |
-| `npm test` | Everything | Backend, frontend, test user |
-| `npm run report` | Opens the last HTML report | A previous run |
+| Command                   | Runs                       | Needs                        |
+| ------------------------- | -------------------------- | ---------------------------- |
+| `npm run test:api:public` | Public API tests           | Backend                      |
+| `npm run test:api`        | All API tests              | Backend, frontend, test user |
+| `npm run test:e2e:public` | Visitor journeys           | Backend, frontend            |
+| `npm run test:e2e`        | All E2E tests              | Backend, frontend, test user |
+| `npm test`                | Everything                 | Backend, frontend, test user |
+| `npm run report`          | Opens the last HTML report | A previous run               |
+
+### First test
+
+The first test is `TC-HEALTH-04` in `tests/api/public/health.spec.ts`. Start the backend on
+port 8000, then:
+
+```bash
+cd playwright && npm run test:api:public
+```
+
+It needs no `.env` file and no credentials: the defaults point at `http://localhost:8000`.
 
 One file, or one test case:
 
