@@ -100,13 +100,13 @@ has its own description and acceptance criteria.
 | [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Done | [#25](https://github.com/vietvuh/hello-software-testing/issues/25) |
 | [TK-5](FT-1-tasks/TK-5-health-endpoint-and-unit-test.md) | Health endpoint as the sample handler, with unit tests | TK-3, TK-4 | S | Done | [#26](https://github.com/vietvuh/hello-software-testing/issues/26) |
 | [TK-6](FT-1-tasks/TK-6-lint-and-make-targets.md) | Lint configuration and developer commands | TK-3 | S | Done | [#27](https://github.com/vietvuh/hello-software-testing/issues/27) |
-| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Draft | [#28](https://github.com/vietvuh/hello-software-testing/issues/28) |
+| [TK-7](FT-1-tasks/TK-7-dockerfile.md) | Backend Dockerfile and local env example | TK-3, TK-5 | S | Done | [#28](https://github.com/vietvuh/hello-software-testing/issues/28) |
 | [TK-8](FT-1-tasks/TK-8-backend-pr-workflow.md) | backend-pr workflow (unit tests and lint on PRs) | TK-5, TK-6 | M | Draft | [#29](https://github.com/vietvuh/hello-software-testing/issues/29) |
 | [TK-9](FT-1-tasks/TK-9-branch-protection.md) | Make backend-pr a required check on main (repo admin) | TK-8 | S | Draft | [#30](https://github.com/vietvuh/hello-software-testing/issues/30) |
 | [TK-10](FT-1-tasks/TK-10-backend-build-workflow.md) | backend-build workflow (publish image on merge) | TK-7 | M | Draft | [#31](https://github.com/vietvuh/hello-software-testing/issues/31) |
 | [TK-31](FT-1-tasks/TK-31-cors-configuration.md) | CORS with allowed origins from the environment and `.env` | TK-3, TK-4 | S | In progress | [#54](https://github.com/vietvuh/hello-software-testing/issues/54) |
-| [TK-36](FT-1-tasks/TK-36-api-tests-health.md) | Functional tests for the health check | TK-35, TK-5 | S | Draft | [#59](https://github.com/vietvuh/hello-software-testing/issues/59) |
-| [TK-37](FT-1-tasks/TK-37-api-tests-not-found-paths.md) | Functional tests for not-found paths | TK-35, TK-4 | M | Draft | [#60](https://github.com/vietvuh/hello-software-testing/issues/60) |
+| [TK-36](FT-1-tasks/TK-36-api-tests-health.md) | Functional tests for the health check | TK-35, TK-5 | S | Done | [#59](https://github.com/vietvuh/hello-software-testing/issues/59) |
+| [TK-37](FT-1-tasks/TK-37-api-tests-not-found-paths.md) | Functional tests for not-found paths | TK-35, TK-4 | M | Done | [#60](https://github.com/vietvuh/hello-software-testing/issues/60) |
 | [TK-38](FT-1-tasks/TK-38-api-tests-not-found-methods.md) | Functional tests for unsupported methods and OPTIONS | TK-37 | S | Draft | [#61](https://github.com/vietvuh/hello-software-testing/issues/61) |
 | [TK-39](FT-1-tasks/TK-39-api-tests-cors.md) | Functional tests for CORS | TK-35, TK-31 | M | Draft | [#62](https://github.com/vietvuh/hello-software-testing/issues/62) |
 | [TK-40](FT-1-tasks/TK-40-api-tests-cors-several-origins.md) | Functional test for several allowed origins | TK-39 | M | Draft | [#63](https://github.com/vietvuh/hello-software-testing/issues/63) |

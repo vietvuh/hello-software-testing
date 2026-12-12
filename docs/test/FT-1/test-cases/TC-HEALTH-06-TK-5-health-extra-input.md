@@ -6,7 +6,7 @@
 | Task / AC | [TK-5](../../../epics-and-stories/EP-1-initialize-project-structure/FT-1-tasks/TK-5-health-endpoint-and-unit-test.md), "Health check" |
 | Type | Positive |
 | Priority | Low |
-| Automated test | Not yet (Playwright `@api`) |
+| Automated test | `playwright/tests/api/public/health.spec.ts`, test title `TC-HEALTH-06 health check ignores extra client input: <row> @api` |
 
 - **Preconditions:** the backend is running; base URL `http://localhost:8000`.
 - **Test data:** `GET /backend/v0/health?verbose=1`; `GET /backend/v0/health` with

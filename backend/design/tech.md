@@ -78,7 +78,7 @@ error does not quote the file, because it may hold secrets.
 | `make api-lint` | Redocly lint of `api/openapi.yaml` (needs Node) |
 | `make api-docs` | Regenerate `api/README.md` from the spec with `cmd/apidocs` |
 | `make api-check` | `api-lint`, then fail if `api/README.md` differs from regenerated output (prints "run 'make api-docs'"); leaves the working tree unchanged |
-| `make docker-build` | Build the image locally (added by TK-7) |
+| `make docker-build` | Build the image locally as `hello-be:latest`. `IMAGE_TAG` (default `latest`) and `IMAGE_NAME` (default `hello-be`) set the tag and name; an invalid tag fails before the build. Needs a Docker daemon and is not part of `make ci` |
 
 ## CI pipeline
 
