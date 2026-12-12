@@ -349,12 +349,12 @@ TK-51** (spec task 6).
 
 | ID | Task | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-46](FT-6-tasks/TK-46-compose-file-and-env.md) | Compose file, `.env.example` and host ports | FT-1, FT-2 | M | Draft | — |
-| [TK-47](FT-6-tasks/TK-47-local-frontend-config.md) | Local frontend `config.json` and template | TK-46 | S | Draft | — |
-| [TK-48](FT-6-tasks/TK-48-published-images-override.md) | Override to run the published images | TK-46 | S | Draft | — |
-| [TK-49](FT-6-tasks/TK-49-run-locally-docs.md) | "Run locally" documentation | TK-46, TK-47, TK-48 | S | Draft | — |
-| [TK-50](FT-6-tasks/TK-50-backend-health-probe.md) | Backend health probe sub-command (backend task, blocks TK-51) | TK-5, TK-7 | S | Draft | — |
-| [TK-51](FT-6-tasks/TK-51-compose-health-check-and-start-order.md) | Compose health check and start order | TK-46, TK-50 | S | Draft (blocked by TK-50) | — |
+| [TK-46](FT-6-tasks/TK-46-compose-file-and-env.md) | Compose file, `.env.example` and host ports | FT-1, FT-2 | M | Draft | [#72](https://github.com/vietvuh/hello-software-testing/issues/72) |
+| [TK-47](FT-6-tasks/TK-47-local-frontend-config.md) | Local frontend `config.json` and template | TK-46 | S | Draft | [#73](https://github.com/vietvuh/hello-software-testing/issues/73) |
+| [TK-48](FT-6-tasks/TK-48-published-images-override.md) | Override to run the published images | TK-46 | S | Draft | [#74](https://github.com/vietvuh/hello-software-testing/issues/74) |
+| [TK-49](FT-6-tasks/TK-49-run-locally-docs.md) | "Run locally" documentation | TK-46, TK-47, TK-48 | S | Draft | [#75](https://github.com/vietvuh/hello-software-testing/issues/75) |
+| [TK-50](FT-6-tasks/TK-50-backend-health-probe.md) | Backend health probe sub-command (backend task, blocks TK-51) | TK-5, TK-7 | S | Draft | [#76](https://github.com/vietvuh/hello-software-testing/issues/76) |
+| [TK-51](FT-6-tasks/TK-51-compose-health-check-and-start-order.md) | Compose health check and start order | TK-46, TK-50 | S | Draft (blocked by TK-50) | [#77](https://github.com/vietvuh/hello-software-testing/issues/77) |
 
 Suggested order: TK-46 → TK-47, TK-48 → TK-49. TK-50 in parallel, then TK-51.
 

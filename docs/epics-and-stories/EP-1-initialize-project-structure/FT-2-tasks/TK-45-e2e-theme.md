@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#71](https://github.com/vietvuh/hello-software-testing/issues/71) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
 | Status | Done |
 | Requirements | REQ-NFR-04, REQ-TST-04 ([docs/requirements](../../../requirements/README.md)) |

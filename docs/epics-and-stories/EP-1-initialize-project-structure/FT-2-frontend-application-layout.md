@@ -119,11 +119,11 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 | [TK-21](FT-2-tasks/TK-21-frontend-required-check.md) | Make frontend-pr a required check on main (repo admin) | TK-20, TK-9 | S | Draft | [#42](https://github.com/vietvuh/hello-software-testing/issues/42) |
 | [TK-22](FT-2-tasks/TK-22-frontend-build-workflow.md) | frontend-build workflow (publish image on merge) | TK-19 | M | Draft | [#43](https://github.com/vietvuh/hello-software-testing/issues/43) |
 | [TK-23](FT-2-tasks/TK-23-dependabot.md) | Dependency updates (Dependabot) | TK-12, TK-19 | S | Draft | [#44](https://github.com/vietvuh/hello-software-testing/issues/44) |
-| [TK-41](FT-2-tasks/TK-41-e2e-ui-foundation.md) | E2E foundation: UI fixtures, config stub and page objects | TK-33, TK-17 | S | Done | — |
-| [TK-42](FT-2-tasks/TK-42-e2e-config-loading.md) | E2E tests: loading config.json | TK-41, TK-15 | M | Done | — |
-| [TK-43](FT-2-tasks/TK-43-e2e-config-errors.md) | E2E tests: missing or invalid config.json | TK-41, TK-15 | S | Done | — |
-| [TK-44](FT-2-tasks/TK-44-e2e-app-shell-routes.md) | E2E tests: app shell and routes | TK-41, TK-17 | S | Done | — |
-| [TK-45](FT-2-tasks/TK-45-e2e-theme.md) | E2E tests: light and dark theme | TK-41, TK-16 | S | Done | — |
+| [TK-41](FT-2-tasks/TK-41-e2e-ui-foundation.md) | E2E foundation: UI fixtures, config stub and page objects | TK-33, TK-17 | S | Done | [#67](https://github.com/vietvuh/hello-software-testing/issues/67) |
+| [TK-42](FT-2-tasks/TK-42-e2e-config-loading.md) | E2E tests: loading config.json | TK-41, TK-15 | M | Done | [#68](https://github.com/vietvuh/hello-software-testing/issues/68) |
+| [TK-43](FT-2-tasks/TK-43-e2e-config-errors.md) | E2E tests: missing or invalid config.json | TK-41, TK-15 | S | Done | [#69](https://github.com/vietvuh/hello-software-testing/issues/69) |
+| [TK-44](FT-2-tasks/TK-44-e2e-app-shell-routes.md) | E2E tests: app shell and routes | TK-41, TK-17 | S | Done | [#70](https://github.com/vietvuh/hello-software-testing/issues/70) |
+| [TK-45](FT-2-tasks/TK-45-e2e-theme.md) | E2E tests: light and dark theme | TK-41, TK-16 | S | Done | [#71](https://github.com/vietvuh/hello-software-testing/issues/71) |
 
 Suggested order: TK-11 → TK-12 → TK-13, TK-14, TK-16 in parallel → TK-15 → TK-17, TK-18 →
 TK-19 → TK-20 → TK-21, TK-22, TK-23. The E2E tasks follow the code they test: TK-41 after

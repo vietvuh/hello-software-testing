@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#77](https://github.com/vietvuh/hello-software-testing/issues/77) |
 | Feature | [FT-6](../FT-6-local-environment-docker-compose.md) |
 | Status | Draft (blocked by TK-50) |
 | Requirements | REQ-DEL-05, REQ-APP-08 ([docs/requirements](../../../requirements/README.md)) |
