@@ -1,0 +1,302 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Compare `TC-HEALTH-04` with the API contract": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061088644
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061099056
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061127098
+      }
+    ],
+    "2.1 Create `playwright/src/api/clients/base.client.ts`": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061089036
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061130362
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061167279
+      }
+    ],
+    "2.2 Create `playwright/src/api/clients/health.client.ts`": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061089344
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061170661
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061215230
+      }
+    ],
+    "3.1 Create `playwright/src/fixtures/api.fixture.ts`": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061089643
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061218739
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061248086
+      }
+    ],
+    "4.1 Create `playwright/tests/api/public/health.spec.ts`": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061089952
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061251417
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061291238
+      }
+    ],
+    "5. Checkpoint": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061090307
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061295299
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061326718
+      }
+    ],
+    "6.1 Verify \"Health test passes\" against a running backend (V2, V5, V6)": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061090567
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061330241
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061417448
+      }
+    ],
+    "6.2 Verify \"Backend not running\" and the other target (V3, V4)": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061090838
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061420918
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061555510
+      }
+    ],
+    "6.3 Verify the test can fail (V7)": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061091131
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061558818
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061599572
+      }
+    ],
+    "6.4 Verify the code content (V8, V9, V10, V13)": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061091455
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061603415
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061637494
+      }
+    ],
+    "7. Checkpoint": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061091738
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061641468
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061645319
+      }
+    ],
+    "8.1 Update the mapping and the case file": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061092167
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061649453
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061704581
+      }
+    ],
+    "8.2 Update `playwright/design/tech.md`, `design.md` and `playwright/README.md`": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061092488
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061650208
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061705656
+      }
+    ],
+    "8.3 Update the TK_35_Document and the FT-14 feature file": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061092803
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061650804
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061706265
+      }
+    ],
+    "9. Final check": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061093131
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061710042
+      },
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061751888
+      }
+    ],
+    "1. Confirm the contract before writing the test": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061127391
+      }
+    ],
+    "2. Build the API clients": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061215577
+      }
+    ],
+    "3. Build the API fixture": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061248447
+      }
+    ],
+    "4. Write the health test": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061291628
+      }
+    ],
+    "6. Verify the test (design checks V2 to V10)": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061637879
+      }
+    ],
+    "8. Update traceability, documents and the backlog": [
+      {
+        "executionId": "d7b35d17-b122-433e-bca5-5b2da5d8ae3a",
+        "chatSessionId": "sess_d8bfa9f8-5f1d-415a-922d-e1658b1d362d",
+        "timestamp": 1797061706624
+      }
+    ]
+  }
+}

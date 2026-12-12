@@ -1,0 +1,324 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `playwright/package.json`, `.nvmrc` and install dependencies": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058423661
+      },
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058435794
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058782733
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058815177
+      }
+    ],
+    "1.2 Create `playwright/tsconfig.json`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058424083
+      },
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058436630
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058815993
+      }
+    ],
+    "2.1 Create `src/auth/auth.paths.ts`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058424405
+      },
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058437187
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058816684
+      }
+    ],
+    "2.2 Create `src/config/env.ts`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058424817
+      },
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058437976
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058817303
+      }
+    ],
+    "2.3 Create `.env.example`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058425104
+      },
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058438471
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058817823
+      }
+    ],
+    "3.1 Create `playwright.config.ts` with the five projects": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058425577
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058853249
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058889173
+      }
+    ],
+    "4.1 Create `playwright/.gitignore`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058425923
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058725817
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058782134
+      }
+    ],
+    "4.2 Create the folders with `.gitkeep`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058426317
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058825738
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058849200
+      }
+    ],
+    "5.1 Verify install and type check (V1, V2)": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058426684
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058898047
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058979249
+      }
+    ],
+    "5.2 Verify the configuration and the empty-suite behaviour (V3, V7)": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058427017
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058981192
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059032608
+      }
+    ],
+    "5.3 Verify environment defaults (V4)": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058427405
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058898612
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058979969
+      }
+    ],
+    "5.4 Verify git behaviour and layout (V5, V6)": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058427755
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058899178
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058980722
+      }
+    ],
+    "6. Checkpoint": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058428122
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059037725
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059068522
+      }
+    ],
+    "7.1 Update `playwright/design/tech.md`, `design.md` and `playwright/README.md`": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058428446
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059068905
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059115719
+      }
+    ],
+    "7.2 Update the TK_33_Document and the FT-14 feature file": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058428874
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059069369
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059116249
+      }
+    ],
+    "8. Final check": [
+      {
+        "executionId": "c654238a-c480-4f75-9b7c-714931488515",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058429244
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059120534
+      },
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059148984
+      }
+    ],
+    "1. Create the package and TypeScript configuration": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058816304
+      }
+    ],
+    "2. Create the shared configuration code": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058818227
+      }
+    ],
+    "4. Create the folder layout and ignore rules": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058849517
+      }
+    ],
+    "3. Create the Playwright configuration": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797058889523
+      }
+    ],
+    "5. Verify the scaffold": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059033058
+      }
+    ],
+    "7. Update documents and the backlog": [
+      {
+        "executionId": "6d7e9ca8-937f-404f-97eb-1cc2002fe918",
+        "chatSessionId": "sess_15723879-4931-40b7-91df-640697065a0c",
+        "timestamp": 1797059116654
+      }
+    ]
+  }
+}

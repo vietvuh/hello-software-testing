@@ -19,10 +19,10 @@ choice is between "cleverer automation" and "a clearer example", choose the clea
 
 ## Two suites
 
-| Suite | Tests | How | Browser | Tag |
-| --- | --- | --- | --- | --- |
-| **Functional (API)** | The backend | Calls the REST API over HTTP | No | `@api` |
-| **E2E (UI)** | The frontend with the real backend and Auth0 | Runs user journeys through the web app | Yes | `@e2e` |
+| Suite                | Tests                                        | How                                    | Browser | Tag    |
+| -------------------- | -------------------------------------------- | -------------------------------------- | ------- | ------ |
+| **Functional (API)** | The backend                                  | Calls the REST API over HTTP           | No      | `@api` |
+| **E2E (UI)**         | The frontend with the real backend and Auth0 | Runs user journeys through the web app | Yes     | `@e2e` |
 
 Each suite has two groups:
 
@@ -48,12 +48,12 @@ Each suite has two groups:
 
 ## Out of scope
 
-| Not covered by Playwright | Covered by |
-| --- | --- |
-| Unit tests of Go handlers, middleware and React components | `go test` in `backend/`, Vitest in `frontend/` |
-| Negative token cases that need a forged token (expired, wrong audience or issuer, bad signature) | Backend unit tests with local keys |
-| Performance tests | Grafana k6 in `test/grafana-k6/` |
-| Load or security testing against a deployed environment | Not planned; run only against local or test environments |
+| Not covered by Playwright                                                                        | Covered by                                               |
+| ------------------------------------------------------------------------------------------------ | -------------------------------------------------------- |
+| Unit tests of Go handlers, middleware and React components                                       | `go test` in `backend/`, Vitest in `frontend/`           |
+| Negative token cases that need a forged token (expired, wrong audience or issuer, bad signature) | Backend unit tests with local keys                       |
+| Performance tests                                                                                | Grafana k6 in `test/grafana-k6/`                         |
+| Load or security testing against a deployed environment                                          | Not planned; run only against local or test environments |
 
 ## Users
 
@@ -71,5 +71,5 @@ Each suite has two groups:
 
 ## Requirements covered
 
-REQ-TST-03, REQ-TST-04, REQ-TST-07, REQ-TST-08, REQ-TST-09 and REQ-DEL-10, see
+REQ-TST-03, REQ-TST-04, REQ-TST-07, REQ-TST-08, REQ-TST-09, REQ-DEL-10 and REQ-PRC-01, see
 [docs/requirements/](../../docs/requirements/README.md).

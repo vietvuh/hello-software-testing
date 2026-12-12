@@ -3,10 +3,10 @@
 The link between the test cases designed in [`docs/test/`](../../docs/test/) and the
 Playwright tests that automate them.
 
-| Folder | Maps | To |
-| --- | --- | --- |
+| Folder                              | Maps                                | To                      |
+| ----------------------------------- | ----------------------------------- | ----------------------- |
 | [functional/](functional/README.md) | Functional API test cases (backend) | `playwright/tests/api/` |
-| [e2e/](e2e/README.md) | End-to-end test cases (frontend) | `playwright/tests/e2e/` |
+| [e2e/](e2e/README.md)               | End-to-end test cases (frontend)    | `playwright/tests/e2e/` |
 
 ```text
 Story (AC) -> docs/test/<FT-id>/test-cases/TC-*.md -> mapping row here -> tests/**.spec.ts
@@ -20,21 +20,21 @@ listed: Playwright does not run them.
 
 ## Columns
 
-| Column | Meaning |
-| --- | --- |
-| Test case | ID, linked to the case file |
-| Behaviour | Short title |
-| Priority | From the case file |
+| Column    | Meaning                                                           |
+| --------- | ----------------------------------------------------------------- |
+| Test case | ID, linked to the case file                                       |
+| Behaviour | Short title                                                       |
+| Priority  | From the case file                                                |
 | Spec file | Path under `playwright/`; planned until the status is `Automated` |
-| Task | The task that automates the case |
-| Status | See below |
+| Task      | The task that automates the case                                  |
+| Status    | See below                                                         |
 
-| Status | Meaning |
-| --- | --- |
-| `Not yet` | Designed, no test written |
-| `Automated` | A test with this ID in its title exists and runs |
-| `Blocked` | The case is blocked on an open question in its test design |
-| `Manual` | Deliberately not automated; say why in the row |
+| Status      | Meaning                                                    |
+| ----------- | ---------------------------------------------------------- |
+| `Not yet`   | Designed, no test written                                  |
+| `Automated` | A test with this ID in its title exists and runs           |
+| `Blocked`   | The case is blocked on an open question in its test design |
+| `Manual`    | Deliberately not automated; say why in the row             |
 
 ## Rules
 
