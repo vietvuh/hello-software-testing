@@ -139,15 +139,17 @@ Follows the test pyramid from the talk.
 | Layer | Tool | Location | Examples |
 | --- | --- | --- | --- |
 | Unit | `go test`, frontend test runner | next to code | Handlers, JWT middleware cases, error handler, components |
-| Functional API | Playwright `request` | `test/playwright/` `@api` | Every row of the API contract tables, incl. 401 and 404 cases |
-| E2E | Playwright browser | `test/playwright/` `@e2e` | Visitor sees welcome; login → greeting → profile → logout |
+| Functional API | Playwright `request` | `playwright/tests/api/` `@api` | Every row of the API contract tables, incl. 401 and 404 cases |
+| E2E | Playwright browser | `playwright/tests/e2e/` `@e2e` | Visitor sees welcome; login → greeting → profile → logout |
 | Performance | k6 | `test/grafana-k6/` | Load on `/hello` and `/greeting` with p95 and error-rate thresholds |
 
+- Playwright project layout, authentication and how to add a test:
+  [playwright/design/design.md](../../playwright/design/design.md).
 - Signed-in tests use a dedicated Auth0 test tenant and test user, credentials in GitHub
-  Actions secrets. E2E tests log in through Universal Login once and reuse the session
-  (Playwright `storageState` only holds the Auth0 cookie; app tokens stay in memory).
-  API tests and k6 get access tokens from Auth0 directly (e.g. a test-only
-  password-grant or M2M client in the test tenant). Pick the exact method in the Playwright feature spec.
+  Actions secrets. One Playwright `setup` project logs in through Universal Login: E2E tests
+  reuse the session (`storageState` holds cookies only; app tokens stay in memory) and API
+  tests reuse the access token captured from that login (DEC-25, proposed). k6 gets tokens
+  from Auth0 directly (TK-29).
 - Negative token cases (expired, wrong audience, wrong issuer, bad signature) are best
   covered in backend unit tests with locally generated keys and a stub JWKS.
 - Test design techniques to show: equivalence partitioning on tokens (valid, invalid,
@@ -159,4 +161,4 @@ Follows the test pyramid from the talk.
 1. IdP: decided, Auth0 with its user pool issues tokens; the backend only verifies the JWT.
 2. Spelling in spec: `heath` read as `health`; "Welcome" is decided (DEC-11).
 3. Login URL: `/#/login` (hash routing, matching `/#/profile`) rather than `/login`.
-4. How CI tests obtain Auth0 tokens for a signed-in user (Playwright feature spec).
+4. How CI tests obtain Auth0 tokens for a signed-in user: proposed in DEC-25 (OQ-07).

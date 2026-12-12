@@ -16,7 +16,7 @@ inclusion: always
 | Registry | GitHub Packages: `ghcr.io/vietvuh/hello-software-testing/be` and `/fe` | Tags: commit SHA and `latest` |
 | Local run | Docker Compose | `docker-compose.yml` at repo root |
 | CI | GitHub Actions | `.github/workflows/` |
-| Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
+| Functional + E2E tests | Playwright (TypeScript) | `playwright/`; source of truth [playwright/design/](../../playwright/design/) (`product.md`, `tech.md`, `design.md`), also loaded via `playwright.md` steering |
 | Performance tests | Grafana k6 (JavaScript) | `test/grafana-k6/` |
 | Static analysis | golangci-lint v2.15.0 + govulncheck v1.10.0 (backend), ESLint (frontend) | Gate PRs; backend versions pinned in `backend/Makefile` and `backend/go.mod` |
 | Frontend design | [frontend/design/](../../frontend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the frontend; also loaded via `frontend.md` steering |
@@ -59,10 +59,10 @@ cd frontend && npm ci && npm test && npm run lint && npm start
 docker compose up --build
 
 # Tests (app must be running)
-cd test/playwright && npm ci && npx playwright test            # all
-npx playwright test --grep @api                                # functional API tests
-npx playwright test --grep @e2e                                # E2E UI tests
-k6 run test/grafana-k6/hello-load.js                           # performance
+cd playwright && npm ci && npm test                            # all
+npm run test:api                                               # functional API tests
+npm run test:e2e                                               # E2E UI tests
+cd .. && k6 run test/grafana-k6/hello-load.js                           # performance
 ```
 
 ## CI workflows

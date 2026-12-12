@@ -59,7 +59,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
 | Packaging | Docker images, published to GitHub Packages (ghcr.io) |
 | Local run | Docker Compose: frontend on port 5173, backend on port 8000 |
 | CI | GitHub Actions |
-| Functional and E2E tests | Playwright |
+| Functional and E2E tests | Playwright, see [playwright/](playwright/README.md) |
 | Performance tests | Grafana k6 |
 
 ## Repository layout
@@ -78,8 +78,8 @@ docs/
   test/                  test plans and test cases, traced to features and AC
 backend/                 Go + Echo service: README, design/ (product, tech, design), api/, Dockerfile
 frontend/                React + Material UI app: README, design/ (product, tech, design), Dockerfile
+playwright/              functional (API) and E2E tests: README, design/, test-cases/
 test/
-  playwright/            functional (API) and E2E tests
   grafana-k6/            performance tests
   README.md              purpose of the test folder
 docker-compose.yml       runs frontend (5173) and backend (8000) locally

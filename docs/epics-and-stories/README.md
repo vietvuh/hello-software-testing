@@ -60,7 +60,7 @@ issue in this repo and an item in the
 
 | ID | Epic | Description | Features | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [EP-1](EP-1-initialize-project-structure/README.md) | Initialize project structure | Set up the backend (Go + Echo) and frontend (React + Material UI) projects, their API spec, CI checks and Docker image builds, and the Auth0 application, so every later feature starts from a working, tested, deployable skeleton. | FT-1, FT-2, FT-3 | In progress | [#4](https://github.com/vietvuh/hello-software-testing/issues/4) |
+| [EP-1](EP-1-initialize-project-structure/README.md) | Initialize project structure | Set up the backend (Go + Echo) and frontend (React + Material UI) projects, their API spec, CI checks and Docker image builds, the Auth0 application, and the Playwright test project, so every later feature starts from a working, tested, deployable skeleton. | FT-1, FT-2, FT-3, FT-14 | In progress | [#4](https://github.com/vietvuh/hello-software-testing/issues/4) |
 | [EP-2](EP-2-landing-page/README.md) | Landing page | Give every visitor a landing page with a top bar and a Login button, showing the welcome message served by the backend Welcome API. After login, it greets the user by name and the top bar shows Profile and Logout. | FT-4, FT-5, FT-12 | Draft | [#5](https://github.com/vietvuh/hello-software-testing/issues/5) |
 | [EP-3](EP-3-environment-and-deployment/README.md) | Environment and deployment | Provide the environments the app runs in. For now local only: Docker Compose runs frontend and backend, and the Playwright and k6 tests run locally against it. | FT-6, FT-7 | Draft | [#6](https://github.com/vietvuh/hello-software-testing/issues/6) |
 | [EP-4](EP-4-authentication-and-authorization/README.md) | Authentication and authorization | Users sign in through Auth0 (Authorization Code flow with PKCE, tokens in memory), are signed in again automatically while their Auth0 session lasts, and the backend verifies every private API token with Auth0. | FT-8, FT-9, FT-13 | Draft | [#7](https://github.com/vietvuh/hello-software-testing/issues/7) |
@@ -83,8 +83,9 @@ issue in this repo and an item in the
 | [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Draft | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
 | [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | Draft | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 | [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | Draft | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
+| [FT-14](EP-1-initialize-project-structure/FT-14-playwright-project-layout.md) | Playwright project initialization and layout | EP-1 | In progress | — |
 
 ## Not yet defined
 
 Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
-as epics later: Playwright functional and E2E suites, k6 performance tests, and non-local environments (later features of EP-3).
+as epics later: Playwright functional and E2E suites (the project itself is set up by FT-14), k6 performance tests, and non-local environments (later features of EP-3).

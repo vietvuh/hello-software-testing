@@ -23,8 +23,8 @@ Playwright API tests and k6 need a real user access token without a browser. Per
   (`AUTH0_TEST_CLIENT_ID`, `AUTH0_TEST_CLIENT_SECRET`) and in local `.env`.
 - Default Directory set to `Username-Password-Authentication` (tenant setting) if needed.
 
-This is the proposed answer to OQ-07; E2E browser tests still log in through Universal
-Login.
+E2E browser tests log in through Universal Login. DEC-25 (proposed) has the Playwright API
+tests reuse the token from that login too (OQ-07), which would leave this client for k6.
 
 ## Acceptance criteria
 

@@ -14,6 +14,10 @@ ID rules in [AGENTS.md](../../AGENTS.md) still apply.
 | Backend | Functional API tests only: black-box, over HTTP | Playwright `request`, tag `@api` |
 | Frontend | End-to-end tests only: through the browser | Playwright browser, tag `@e2e` |
 
+Automate the cases as described in
+[playwright/design/design.md](../../playwright/design/design.md) and record each one in
+[playwright/test-cases/](../../playwright/test-cases/README.md).
+
 Unit test code stays next to the code under test and gets no test design. Its case
 documents, when written, go in the feature's `unit-tests/` folder. Performance tests (k6)
 are planned separately.

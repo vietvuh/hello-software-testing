@@ -55,6 +55,7 @@ add it here first, then create or update the epics and features that cover it.
 | S15 | 2026-12-06 | Answers: `backendUrl`, `config.json` in `frontend/public/` injected at runtime, Node 26 LTS |
 | S16 | 2026-12-11 | Frontend port changes from 3000 to 5173 |
 | S17 | 2026-12-12 | The frontend is on a different host, so the backend must support CORS and preflight, configurable by environment variables and `.env` file |
+| S18 | 2026-12-12 | Playwright suite in a root `playwright/` folder with its own design documents (steering), a test case mapping and a README; browser login with the Authorization Code flow for signed-in tests |
 | R1 | 2026-12-06 | [Auth0 Getting Started](../references/Auth0-Getting-Started.md) (design reference for Auth0 setup) |
 | R2 | 2026-12-06 | [Backend tech stack and layout](../references/backend-techstack-and-layout.md) (design reference for FT-1) |
 | R3 | 2026-12-06 | [Frontend tech stack and layout](../references/frontend-techstack-and-layout.md) (design reference for FT-2) |
@@ -72,6 +73,6 @@ add it here first, then create or update the epics and features that cover it.
 | CORS for a frontend on another origin | FT-1 (TK-31), FT-5 | — |
 | Project structure, CI, images | EP-1 (FT-1, FT-2) | — |
 | Local environment and running tests locally | EP-3 (FT-6, FT-7) | — |
-| Test design, Playwright, k6 suites | EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |
+| Test design, Playwright, k6 suites | EP-1 (FT-14 Playwright project setup, REQ-TST-08, 09), EP-3 (FT-7 local runner only) | REQ-TST-02 to 05, 07, REQ-NFR-03 |
 
 Full per-requirement coverage is in each file's **Covered by** column.

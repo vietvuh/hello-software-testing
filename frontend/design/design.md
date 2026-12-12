@@ -80,7 +80,7 @@ elevated cards). Light/dark follows the system with a toggle.
 - Component tests with `renderWithProviders()` and MSW handlers for `/config.json`,
   `/backend/v0/hello` and `/backend/v0/greeting`; Auth0 state stubbed at the provider.
 - Test behaviour through roles and text, not implementation details.
-- Full flows (real backend, real Auth0 test user) are Playwright E2E in `test/playwright/`.
+- Full flows (real backend, real Auth0 test user) are Playwright E2E in `playwright/`.
 
 Full config file contents (Prettier, EditorConfig, ESLint plugins, nginx and Dockerfile
 outline) are in the original input:

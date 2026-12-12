@@ -25,7 +25,8 @@ performance tests on their machine against the local Compose stack, with one com
    binary or the `grafana/k6` image through the Compose `test` profile.
 4. Auth0 test-user credentials for signed-in tests come from the untracked `.env`.
 5. Reports kept locally (Playwright HTML report and traces, k6 summary).
-6. `test/README.md` explains the folder and how to run each suite locally.
+6. `test/README.md` (k6) and [playwright/README.md](../../../playwright/README.md) explain how
+   to run each suite locally.
 
 Out of scope: writing the test cases themselves (Playwright and k6 features), running the
 suites in CI, non-local targets.
@@ -68,8 +69,8 @@ Scenario: Stack not running
 
 ## Dependencies
 
-- FT-6 (local stack). Test suites come from the Playwright and k6 features (not yet
-  defined: REQ-TST-03 to 05).
+- FT-6 (local stack). FT-14 sets up the Playwright project; the test suites come from the
+  Playwright and k6 features (not yet defined: REQ-TST-03 to 05).
 
 ## Open questions
 
