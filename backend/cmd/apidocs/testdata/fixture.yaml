@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: Fixture API
+  version: 1.2.3
+  description: Small spec used to test the generator.
+servers:
+  - url: http://localhost:9000
+tags:
+  - name: Public
+  - name: Private
+paths:
+  /v0/secret:
+    get:
+      operationId: getSecret
+      summary: Return a secret.
+      tags: [Private]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: verbose
+          in: query
+          required: false
+          description: Add | extra detail.
+          schema:
+            type: string
+      responses:
+        "200":
+          description: The secret.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+              example:
+                message: Hello Jane
+        "401":
+          description: Token problem.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                missing:
+                  summary: No token
+                  value:
+                    error-code: ERR_MISSING
+                    error-message: Token is missing
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /v0/open:
+    get:
+      operationId: getOpen
+      summary: Return a public message.
+      description: Needs no credentials.
+      tags: [Public]
+      responses:
+        "200":
+          description: The message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+              example:
+                message: Welcome
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Message:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+    Error:
+      type: object
+      description: Shared error body.
+      required: [error-code, error-message]
+      properties:
+        error-code:
+          type: string
+          description: Machine-readable code.
+          enum: [ERR_MISSING, ERR_NOT_FOUND]
+        error-message:
+          type: string
+          description: Human-readable text.
+  responses:
+    NotFound:
+      description: Unknown path.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error-code: ERR_NOT_FOUND
+            error-message: Page not Found

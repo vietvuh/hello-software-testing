@@ -16,7 +16,7 @@ performance tests on their machine against the local Compose stack, with one com
 ## Scope
 
 1. Test configuration points at the local stack by default: frontend base URL
-   `http://localhost:3000`, backend base URL `http://localhost:8000`, overridable by
+   `http://localhost:5173`, backend base URL `http://localhost:8000`, overridable by
    environment variables.
 2. Playwright: one command for `@api` tests and one for `@e2e` tests, either from the host
    (`npx playwright test`) or in a container (official Playwright image) through a Compose
@@ -25,7 +25,8 @@ performance tests on their machine against the local Compose stack, with one com
    binary or the `grafana/k6` image through the Compose `test` profile.
 4. Auth0 test-user credentials for signed-in tests come from the untracked `.env`.
 5. Reports kept locally (Playwright HTML report and traces, k6 summary).
-6. `test/README.md` explains the folder and how to run each suite locally.
+6. `test/README.md` (k6) and [playwright/README.md](../../../playwright/README.md) explain how
+   to run each suite locally.
 
 Out of scope: writing the test cases themselves (Playwright and k6 features), running the
 suites in CI, non-local targets.
@@ -41,7 +42,7 @@ Scenario: Run API tests locally
 Scenario: Run E2E tests locally
   Given the Compose stack is running
   When I run the documented Playwright E2E command
-  Then the @e2e tests run against http://localhost:3000 and a report with traces is produced
+  Then the @e2e tests run against http://localhost:5173 and a report with traces is produced
 
 Scenario: Run k6 locally
   Given the Compose stack is running
@@ -68,8 +69,8 @@ Scenario: Stack not running
 
 ## Dependencies
 
-- FT-6 (local stack). Test suites come from the Playwright and k6 features (not yet
-  defined: REQ-TST-03 to 05).
+- FT-6 (local stack). FT-14 sets up the Playwright project; the test suites come from the
+  Playwright and k6 features (not yet defined: REQ-TST-03 to 05).
 
 ## Open questions
 

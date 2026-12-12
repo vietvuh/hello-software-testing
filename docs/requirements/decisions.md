@@ -21,13 +21,20 @@
 | DEC-17 | 2026-12-06 | `config.json` defaults live in `frontend/public/config.json` (React/Vite convention); Docker Compose or a Kubernetes ConfigMap injects the real file at runtime. Replaces the original "config folder". | Agreed | REQ-APP-12 |
 | DEC-18 | 2026-12-06 | Frontend uses Node.js 26 LTS (local, CI, Docker build stage). | Agreed | REQ-CON-02, FT-2 |
 | DEC-19 | 2026-12-06 | Follow React Router's hash URL format: `/#/login` and `/#/profile` (not `/#/login`). No extra redirect from the old form. | Agreed | REQ-APP-15, 17, 22 |
+| DEC-20 | 2026-12-11 | The frontend runs on port 5173 (Vite's default) instead of 3000, for both the dev server and the container. | Agreed | REQ-DEL-05, FT-2, FT-3, FT-6, FT-7 |
+| DEC-21 | 2026-12-12 | `OPTIONS` on a known path under `/backend/*` returns `204 No Content`, because browsers need it for the CORS preflight. It is the exception to the unsupported-method rule; A plain `OPTIONS` (not a preflight) on an unknown path still returns `404 ERR_NOT_FOUND`. Amended 2026-12-12: preflights are covered by DEC-23. | Agreed | REQ-APP-09, TK-4 |
+| DEC-22 | 2026-12-12 | The frontend is on a different origin from the backend, so the backend supports CORS with preflight, and the allowed origins are configurable by environment variable and `.env` file. | Agreed | REQ-APP-24, TK-31 |
+| DEC-23 | 2026-12-12 | CORS details: the backend reads `backend/.env` itself at start-up; a real environment variable wins over the file; a missing file is not an error; a preflight gets `204` on any path under `/backend/*`, and only allowed origins get the `Access-Control-Allow-*` headers. | Agreed | REQ-APP-24, 09, TK-31 |
+| DEC-24 | 2026-12-12 | The Playwright project lives in `playwright/` at the repository root, not `test/playwright/`; `test/` keeps the k6 tests. | Agreed | REQ-TST-03, 04, 08, 09, REQ-PRC-01, FT-7 |
+| DEC-25 | 2026-12-12 | Signed-in Playwright tests log in once through the browser (Authorization Code + PKCE): E2E tests reuse the session, API tests reuse the captured access token. The password-grant test client (TK-29) is then needed for k6 only. | Proposed | REQ-TST-07, OQ-07, TK-29 |
+| DEC-26 | 2026-12-12 | `CORS_ALLOWED_ORIGINS` accepts only exact origins (`scheme://host[:port]`). `*`, other wildcards and malformed entries stop the backend at start-up. | Agreed | REQ-APP-24, TK-31, OQ-22 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
 | OQ-01 | Spelling in the original spec. | `heath` → `health`; `frontend-build` builds the frontend image; the second "backend cd flows" heading means frontend CI flows. ("Welcome" is decided, DEC-11.) | REQ-APP-08, REQ-DEL-09 |
 | OQ-02 | Should the backend also serve the OpenAPI spec over HTTP (folder is decided: `backend/api/`, DEC-12)? | Not for now. If served, that path is exempt from the 404 rule. | REQ-APP-10, 09 |
 | OQ-06 | Behaviour when the name environment variable for `/hello` is not set. | Not decided. | REQ-APP-01 |
-| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Proposed in FT-3 TK-29: a separate test-only client with the password-realm grant for API tests and k6; E2E logs in through Universal Login with test users (TK-28). | REQ-TST-07 |
+| OQ-07 | How CI tests get Auth0 tokens for a signed-in user. | Playwright: browser login in a `setup` project, for API and E2E tests (DEC-25, proposed). k6: the test-only password-realm client (FT-3 TK-29) with test users (TK-28). | REQ-TST-07 |
 | OQ-08 | Should the tentative talk date stay in the public outline? | Kept for now. | REQ-PRC-07 |
 | OQ-09 | Run local tests from the host (Node, k6 installed) or in containers via a Compose `test` profile? | Support both; containers as default. | REQ-DEL-10 |
 | OQ-10 | Login button label on the login page: "Login" or "Login with Auth0"? | "Login". | REQ-APP-15 |
@@ -35,3 +42,4 @@
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
 | OQ-21 | Auth0 tenant name and region (sets `AUTH0_DOMAIN`). | Not decided. | REQ-APP-06 |
+| OQ-22 | May `CORS_ALLOWED_ORIGINS` be the wildcard `*`? | Answered: no, it is rejected at start-up (DEC-26). | REQ-APP-24 |

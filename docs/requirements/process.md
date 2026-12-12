@@ -2,7 +2,7 @@
 
 | ID | Requirement | Source | Status | Covered by |
 | --- | --- | --- | --- | --- |
-| REQ-PRC-01 | The repo follows the agreed layout: `.kiro/specs`, `.kiro/steering` (product, tech, design), `.github/workflows`, `docs/` (epics-and-stories, design, test), `backend/`, `frontend/`, `test/` (playwright, grafana-k6), Docker Compose file at the root. | S1 | Agreed | README, AGENTS.md; folders created by their features |
+| REQ-PRC-01 | The repo follows the agreed layout: `.kiro/specs`, `.kiro/steering` (product, tech, design), `.github/workflows`, `docs/` (epics-and-stories, design, test), `backend/`, `frontend/`, `playwright/` (moved out of `test/`, DEC-24), `test/` (grafana-k6), Docker Compose file at the root. | S1, S18 | Agreed | README, AGENTS.md; folders created by their features |
 | REQ-PRC-02 | `README.md` introduces the purpose of the course and the repository. | S1 | Agreed | Done (README.md) |
 | REQ-PRC-03 | `AGENTS.md` defines the layout, rules and purpose of the project. | S1 | Agreed | Done (AGENTS.md) |
 | REQ-PRC-04 | Kiro steering files `product.md`, `tech.md`, `design.md` describe the product, stack and design. | S1 | Agreed | Done (`.kiro/steering/`) |

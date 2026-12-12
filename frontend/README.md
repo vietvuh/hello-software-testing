@@ -37,7 +37,7 @@ request when the frontend changes.
 | pnpm | from `packageManager`, via Corepack | Installing dependencies |
 | Docker | recent | Container build and run |
 | A running backend | `http://localhost:8000` | Data on the landing page ([backend/README.md](../backend/README.md)) |
-| An Auth0 SPA application | callback, logout URL and web origin `http://localhost:3000` | Login ([Auth0 guide](../docs/references/Auth0-Getting-Started.md), FT-3) |
+| An Auth0 SPA application | callback, logout URL and web origin `http://localhost:5173` | Login ([Auth0 guide](../docs/references/Auth0-Getting-Started.md), FT-3) |
 
 ### 1. Install
 
@@ -61,19 +61,19 @@ Kubernetes this file is replaced at runtime by a mounted file or ConfigMap:
       "domain": "your-tenant.us.auth0.com",
       "clientId": "your-spa-client-id",
       "audience": "https://hello-software-testing-api",
-      "redirectUri": "http://localhost:3000/",
+      "redirectUri": "http://localhost:5173/",
       "scope": "openid profile email offline_access"
     }
   }
 }
 ```
 
-The backend must allow the frontend origin: `CORS_ALLOWED_ORIGINS=http://localhost:3000`.
+The backend must allow the frontend origin: `CORS_ALLOWED_ORIGINS=http://localhost:5173`.
 
 ### 3. Develop
 
 ```bash
-pnpm dev               # http://localhost:3000, hot reload
+pnpm dev               # http://localhost:5173, hot reload
 pnpm test              # tests in watch mode
 ```
 
@@ -89,7 +89,7 @@ The pre-commit hook (Husky + lint-staged) formats and lints staged files automat
 
 ```bash
 docker build -t hello-fe .
-docker run --rm -p 3000:3000 \
+docker run --rm -p 5173:5173 \
   -v "$PWD/public/config.json:/usr/share/nginx/html/config.json:ro" hello-fe
 ```
 
@@ -99,22 +99,22 @@ root (EP-3, FT-6).
 
 ### 6. Try it
 
-1. Open http://localhost:3000: the welcome message from the backend appears.
+1. Open http://localhost:5173: the welcome message from the backend appears.
 2. Click **Login**, sign in with an Auth0 test user: you return to `/` with "Hello <name>".
 3. Click **Profile**: your name, email and picture.
-4. Open a new tab on http://localhost:3000: you are signed in again without clicking (silent
+4. Open a new tab on http://localhost:5173: you are signed in again without clicking (silent
    login, FT-13).
-5. **Logout**, then open http://localhost:3000/#/profile: you are sent to the Login page.
+5. **Logout**, then open http://localhost:5173/#/profile: you are sent to the Login page.
 
 ### Troubleshooting
 
 | Symptom | Likely cause |
 | --- | --- |
 | "Configuration error" screen | `config.json` missing or invalid (check the browser console for the Zod message) |
-| Welcome message does not load | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:3000` |
-| Auth0 says "Callback URL mismatch" | Add `http://localhost:3000` to the Auth0 application's allowed URLs |
+| Welcome message does not load | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:5173` |
+| Auth0 says "Callback URL mismatch" | Add `http://localhost:5173` to the Auth0 application's allowed URLs |
 | Silent login never works | Browser blocks third-party cookies; see FT-13 mitigations |
-| Port 3000 busy | Stop the other process, or change the port in `vite.config.ts` and Auth0 settings |
+| Port 5173 busy | Stop the other process, or change the port in `vite.config.ts` and Auth0 settings |
 
 ## Related
 

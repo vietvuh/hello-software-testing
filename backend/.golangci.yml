@@ -1,0 +1,23 @@
+version: "2"
+linters:
+  enable:
+    - govet
+    - staticcheck
+    - errcheck
+    - ineffassign
+    - unused
+    - errorlint
+    - bodyclose
+    - noctx
+    - contextcheck
+    - gosec
+    - revive
+    - misspell
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/vietvuh/hello-software-testing/backend

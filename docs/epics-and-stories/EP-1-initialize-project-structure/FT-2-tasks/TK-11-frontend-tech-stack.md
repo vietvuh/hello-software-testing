@@ -28,7 +28,7 @@ Scenario: Versions are pinned
 Scenario: Local guide works
   Given a fresh clone on Windows, macOS or Linux with the listed prerequisites
   When I follow every step of "Build and run locally" in frontend/README.md
-  Then each command succeeds and the app opens on http://localhost:3000
+  Then each command succeeds and the app opens on http://localhost:5173
   And any step that differs from the real code is corrected in the README
 
 Scenario: Steering is consistent

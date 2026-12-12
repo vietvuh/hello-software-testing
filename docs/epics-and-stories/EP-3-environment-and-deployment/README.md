@@ -14,7 +14,7 @@ automated tests (Playwright and k6) against it, without a shared environment.
 
 ## Scope
 
-- In: a **local** environment only. Docker Compose running frontend (port 3000) and backend
+- In: a **local** environment only. Docker Compose running frontend (port 5173) and backend
   (port 8000), local configuration, and running the Playwright and k6 suites locally
   against that stack.
 - Out (for now): shared test, staging or production environments, cloud deployment,
@@ -30,13 +30,13 @@ automated tests (Playwright and k6) against it, without a shared environment.
 
 ## Risks and non-functional needs
 
-- Auth0 must allow `http://localhost:3000` as callback, logout URL and web origin (FT-3).
+- Auth0 must allow `http://localhost:5173` as callback, logout URL and web origin (FT-3).
 - Secrets for the local stack (Auth0 test-user password) stay in an untracked `.env`.
 - Load tests run only against the local stack, never against a shared or external service.
 
 ## Test strategy
 
-- Smoke check after `docker compose up`: frontend on 3000, backend `/backend/v0/health` on
+- Smoke check after `docker compose up`: frontend on 5173, backend `/backend/v0/health` on
   8000.
 - The test suites themselves are defined by their own features; this epic makes them
   runnable locally with one command each.

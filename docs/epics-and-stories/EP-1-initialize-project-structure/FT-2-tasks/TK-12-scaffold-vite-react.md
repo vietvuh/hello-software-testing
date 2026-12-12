@@ -19,7 +19,7 @@ Create the project in `frontend/` following
   `verbatimModuleSyntax`; `tsconfig.node.json`).
 - pnpm via Corepack (`packageManager`), `.nvmrc` = 26, `engines.node >= 26`,
   `.npmrc` with `engine-strict=true`, lockfile committed.
-- Vite dev server on **port 3000**, path alias `@/` → `src/`.
+- Vite dev server on **port 5173**, path alias `@/` → `src/`.
 - Folder skeleton: `src/{app,config,auth,theme,api,layouts,components,features,pages,hooks,utils,types,assets,test}`.
 - Scripts: `dev`, `build`, `preview`, `lint`, `lint:fix`, `typecheck`, `format`,
   `format:check`, `test`, `test:ci`.
@@ -29,7 +29,7 @@ Create the project in `frontend/` following
 ```gherkin
 Scenario: Dev server
   When I run "pnpm install" and "pnpm dev" in frontend/
-  Then the app is served on http://localhost:3000
+  Then the app is served on http://localhost:5173
 
 Scenario: Production build
   When I run "pnpm build"

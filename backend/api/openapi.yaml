@@ -1,0 +1,149 @@
+openapi: 3.1.0
+info:
+  title: Hello Software Testing Backend API
+  version: 0.1.0
+  description: |
+    Backend API of the hello-software-testing teaching example.
+    All routes live under `/backend/v0`. All bodies are JSON.
+
+    Any unknown path or unsupported HTTP method under `/backend/*` returns
+    `404 Not Found` with the shared `NotFound` response
+    (`ERR_NOT_FOUND`, "Page not Found").
+
+    Exception: `OPTIONS` on a known path returns `204 No Content` with no body, for the
+    CORS preflight.
+
+    CORS: a preflight gets `204` on any path. Only origins listed in
+    `CORS_ALLOWED_ORIGINS` get the `Access-Control-Allow-*` headers.
+servers:
+  - url: http://localhost:8000
+tags:
+  - name: Public
+    description: Operations that need no credentials.
+  - name: Private
+    description: Operations that need a valid Auth0 access token.
+  - name: Operations
+    description: Operational endpoints such as health checks.
+paths:
+  /backend/v0/hello:
+    get:
+      operationId: getHello
+      tags: [Public]
+      summary: Return the welcome message.
+      description: Public endpoint. Returns a welcome message containing the application name.
+      responses:
+        "200":
+          description: Welcome message.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+              example:
+                message: Welcome to Hello Software Testing
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /backend/v0/greeting:
+    get:
+      operationId: getGreeting
+      tags: [Private]
+      summary: Return a greeting for the signed-in user.
+      description: |
+        Private endpoint. Requires `Authorization: Bearer <token>` with a valid Auth0 access token.
+
+        Responds with `ERR_ILLEGAL_TOKEN` when the token is bad: bad signature, expired,
+        wrong issuer, wrong audience, malformed, or wrong scheme.
+
+        Responds with `ERR_TOKEN_REQUIRED` when the token is missing: no
+        `Authorization` header, or an empty bearer.
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: Greeting with the user name taken from the token.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Message"
+              example:
+                message: Hello Jane Doe
+        "401":
+          description: Token is missing or illegal.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              examples:
+                tokenRequired:
+                  summary: No header or empty bearer.
+                  value:
+                    error-code: ERR_TOKEN_REQUIRED
+                    error-message: Token is missing
+                illegalToken:
+                  summary: Bad signature, expired, wrong issuer or audience, malformed, or wrong scheme.
+                  value:
+                    error-code: ERR_ILLEGAL_TOKEN
+                    error-message: Token is illegal
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /backend/v0/health:
+    get:
+      operationId: getHealth
+      tags: [Operations]
+      summary: Report whether the service is up.
+      description: Public endpoint. Returns 200 while the service is up.
+      responses:
+        "200":
+          description: Service is up.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: UP
+        "404":
+          $ref: "#/components/responses/NotFound"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Message:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          description: Human-readable message.
+    Health:
+      type: object
+      required: [status]
+      properties:
+        status:
+          type: string
+          description: Service status.
+    Error:
+      type: object
+      required: [error-code, error-message]
+      properties:
+        error-code:
+          type: string
+          description: Machine-readable error code.
+          enum:
+            - ERR_TOKEN_REQUIRED
+            - ERR_ILLEGAL_TOKEN
+            - ERR_NOT_FOUND
+        error-message:
+          type: string
+          description: Human-readable error message.
+  responses:
+    NotFound:
+      description: Unknown path or unsupported HTTP method under `/backend/*`.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            error-code: ERR_NOT_FOUND
+            error-message: Page not Found

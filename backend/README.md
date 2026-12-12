@@ -3,8 +3,12 @@
 The backend service of the `hello-software-testing` example app: a small Go + Echo REST API
 under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-issued JWTs.
 
-> Status: design. The code is built by [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
-> (tasks TK-1 to TK-10). Until then, this folder holds the design only.
+> Status: design plus tooling. TK-1 added `go.mod`, `Makefile` and `.env.example`. The server code is built by
+> [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
+> (TK-3 to TK-10), so `make run`, `make build`, the Docker steps and the curl examples
+> do not work yet. Only `make tidy` works now. `make lint`, `make test`, `make vuln` and
+> `make ci` need Go packages from TK-3. The pinned tools themselves were verified to run
+> (`go tool govulncheck -version`, `go tool mockgen -version`, golangci-lint v2.15.0 via `go run`).
 
 ## Start here
 
@@ -13,7 +17,7 @@ under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-i
 | [design/product.md](design/product.md) | What the backend does as a service: responsibilities, consumers, dependencies, API overview |
 | [design/tech.md](design/tech.md) | Tech stack, tools, configuration, commands, CI pipeline |
 | [design/design.md](design/design.md) | Project layout, package roles, design rules, error handling, auth, testing |
-| [api/README.md](api/README.md) | Readable API spec, generated from [api/openapi.yaml](api/openapi.yaml) (created by TK-2) |
+| [api/README.md](api/README.md) | Readable API spec, generated from [api/openapi.yaml](api/openapi.yaml) (TK-2); `make api-check` fails when it is stale |
 
 `backend/design/` is the **source of truth** for the backend. When the backend changes, update
 these files in the same pull request.
@@ -37,13 +41,15 @@ Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and t
 
 | Tool | Version | Needed for |
 | --- | --- | --- |
-| Go | the version in `go.mod` (1.27+) | Build, run, test |
+| Go | 1.25 or newer to start; `go.mod` pins 1.27.5 and Go downloads it automatically (`GOTOOLCHAIN=auto`, the default) | Build, run, test |
 | GNU Make | any recent | `make` targets (on Windows use WSL or Git Bash, or run the plain commands below) |
-| golangci-lint | v2 (version pinned in the Makefile) | `make lint`, `make fmt` |
 | Docker | recent Docker Desktop or Engine | Container build and run |
 | curl | any | Trying the API |
+| Node.js with `npx` | any current LTS | `make api-lint` and `make api-check` (runs Redocly CLI 2.90.0 through `npx`; the first run downloads it) |
 
-govulncheck and mockgen need no install: they run through `go tool`.
+govulncheck and mockgen need no install: they run through `go tool`. golangci-lint v2.15.0
+needs no install either: the Makefile runs it with `go run` at the pinned version (the first
+run downloads it, which takes a minute).
 
 ### 1. Configure
 
@@ -58,10 +64,13 @@ Edit `.env`:
 | --- | --- | --- |
 | `PORT` | `8000` | Optional, default 8000 |
 | `APP_NAME` | `Hello Testing` | Shown in the `/hello` message |
-| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000` | The frontend origin |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | The frontend origin(s), comma separated, each `scheme://host[:port]`; no `*` or trailing slash |
 | `AUTH0_DOMAIN` | `your-tenant.us.auth0.com` | From your Auth0 tenant ([setup guide](../docs/references/Auth0-Getting-Started.md)) |
 | `AUTH0_AUDIENCE` | `https://hello-software-testing-api` | The identifier of your Auth0 API |
 | `LOG_LEVEL` | `info` | Optional |
+
+The backend reads `.env` from the directory it is started in, so start it from `backend/`. A
+variable already set in the environment wins over the file, and the file is optional.
 
 `.env` is git-ignored. Never commit real values.
 
@@ -76,19 +85,20 @@ Or step by step:
 | Make target | Plain command |
 | --- | --- |
 | `make tidy` | `go mod tidy -diff` |
-| `make fmt` | `golangci-lint fmt` |
-| `make lint` | `golangci-lint run` |
+| `make fmt` | `go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 fmt` |
+| `make lint` | `go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run` |
 | `make test` | `go test -race -coverprofile=coverage.out ./...` |
 | `make vuln` | `go tool govulncheck ./...` |
 | `make build` | `CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o bin/backend ./cmd/backend` |
-| `make api-lint` / `make api-docs` | Lint `api/openapi.yaml` / regenerate `api/README.md` |
+| `make api-lint` | `npx --yes @redocly/cli@2.90.0 lint --config api/redocly.yaml api/openapi.yaml` |
+| `make api-docs` | `go run ./cmd/apidocs -in api/openapi.yaml -out api/README.md` |
+| `make api-check` | `api-lint`, then compare `api/README.md` with regenerated output |
 
 See test coverage: `go tool cover -html=coverage.out`.
 
 ### 3. Run with Go
 
 ```bash
-set -a; . ./.env; set +a     # load .env into the shell (PowerShell: set each variable with $env:NAME="value")
 go run ./cmd/backend         # or ./bin/backend after make build
 ```
 
@@ -143,7 +153,7 @@ is not available.
 
 | Symptom | Likely cause |
 | --- | --- |
-| Exits at start with a config error | A required variable is missing or invalid in `.env` |
+| Exits at start with a config error | A variable is invalid, in the environment or in `.env`; the message names it, or says `.env` cannot be read or parsed |
 | `bind: address already in use` | Port 8000 is taken; set `PORT` or stop the other process |
 | `/greeting` always `ERR_ILLEGAL_TOKEN` | `AUTH0_DOMAIN` or `AUTH0_AUDIENCE` does not match the token's `iss` / `aud`, or the token expired |
 | Browser call blocked by CORS | `CORS_ALLOWED_ORIGINS` does not include the frontend origin |

@@ -3,8 +3,8 @@
 | Field | Value |
 | --- | --- |
 | Issue | [#4](https://github.com/vietvuh/hello-software-testing/issues/4) |
-| Status | Draft |
-| Requirements | REQ-APP-10, 12, 20; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 03, 06 ([docs/requirements](../../requirements/README.md)) |
+| Status | In progress |
+| Requirements | REQ-APP-10, 12, 20, 24; REQ-DEL-01 to 04, 06 to 09; REQ-NFR-02, 04; REQ-CON-01 to 04, 06; REQ-TST-03, 04, 08, 09 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal
@@ -12,22 +12,25 @@
 Every later feature starts from a working skeleton: a Go + Echo backend and a React +
 Material UI frontend that build, pass unit tests and lint in CI on every pull request,
 publish Docker images to GitHub Packages on merge to `main`, and can log users in through
-an Auth0 application.
+an Auth0 application. A Playwright project with an agreed layout is ready for functional and
+E2E tests.
 
 ## Scope
 
 - In: backend and frontend tech stack definitions, project layouts, OpenAPI spec for all
-  listed APIs, PR checks and image builds for each app, Auth0 tenant setup.
-- Out: business features (landing page content, greeting, profile), Docker Compose,
-  Playwright and k6 suites. These come in later epics.
+  listed APIs, PR checks and image builds for each app, Auth0 tenant setup, Playwright
+  project layout with one sample API test, and FT-1's functional API tests.
+- Out: business features (landing page content, greeting, profile), Docker Compose, the
+  other Playwright test suites and k6. These come in later epics.
 
 ## Features
 
 | ID | Feature | Status | Issue |
 | --- | --- | --- | --- |
-| [FT-1](FT-1-backend-application-layout.md) | Backend application layout | Draft | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
+| [FT-1](FT-1-backend-application-layout.md) | Backend application layout | In progress | [#9](https://github.com/vietvuh/hello-software-testing/issues/9) |
 | [FT-2](FT-2-frontend-application-layout.md) | Frontend application layout | Draft | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
-| [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | Draft | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
+| [FT-3](FT-3-auth0-application-setup.md) | Auth0 application setup | In progress | [#11](https://github.com/vietvuh/hello-software-testing/issues/11) |
+| [FT-14](FT-14-playwright-project-layout.md) | Playwright project initialization and layout | In progress | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |
 
 ## Risks and non-functional needs
 

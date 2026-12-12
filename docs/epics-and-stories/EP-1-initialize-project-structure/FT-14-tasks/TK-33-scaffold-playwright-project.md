@@ -1,0 +1,45 @@
+# TK-33 Scaffold the Playwright + TypeScript project
+
+| Field | Value |
+| --- | --- |
+| Issue | [#56](https://github.com/vietvuh/hello-software-testing/issues/56) |
+| Feature | [FT-14](../FT-14-playwright-project-layout.md) |
+| Status | Draft |
+| Requirements | REQ-TST-03, REQ-TST-04, REQ-CON-04 |
+| Depends on | TK-32 |
+| Estimate | M |
+
+## Description
+
+Create the project in `playwright/` as described in
+[tech.md](../../../../playwright/design/tech.md) and
+[design.md](../../../../playwright/design/design.md):
+
+- `package.json` with the scripts, committed `package-lock.json`, `.nvmrc` (Node 26 LTS).
+- `tsconfig.json` (strict) and `playwright.config.ts` with the five projects.
+- `src/config/env.ts`, `.env.example`, and a `.gitignore` covering `node_modules/`, `.auth/`,
+  `.env`, `test-results/`, `playwright-report/`, `results/`.
+- The `src/` and `tests/` folder layout.
+
+## Acceptance criteria
+
+```gherkin
+Scenario: Install and list
+  Given a fresh clone and Node 26
+  When I run "npm ci" and "npx playwright test --list" in playwright/
+  Then both succeed and the configuration loads
+
+Scenario: Defaults point at the local stack
+  Given no .env file
+  Then the base URLs are http://localhost:5173 and http://localhost:8000
+
+Scenario: Secrets and output stay out of git
+  Given .env, .auth/tokens.json and a test report exist in playwright/
+  When I run "git status"
+  Then none of them is listed
+```
+
+## Definition of done
+
+- [ ] Code and docs merged through a PR with green CI
+- [ ] Acceptance criteria checked

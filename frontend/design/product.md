@@ -9,7 +9,7 @@ The frontend is the **web UI service**: a React single-page application (SPA) se
 static files by nginx in its own container.
 
 ```text
-Browser ──GET static files, /config.json──▶ frontend (nginx :3000)
+Browser ──GET static files, /config.json──▶ frontend (nginx :5173)
    │
    ├──redirect / silent login (Auth Code + PKCE)──▶ Auth0
    └──HTTP/JSON, Bearer access token──────────────▶ backend (:8000) /backend/v0/*

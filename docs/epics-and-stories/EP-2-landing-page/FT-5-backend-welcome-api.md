@@ -5,7 +5,7 @@
 | Issue | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
 | Epic | EP-2 |
 | Status | Draft |
-| Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`) ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-01, 09 (unsupported methods on `/hello`), 24 (CORS) ([docs/requirements](../../requirements/README.md)) |
 | Area | backend |
 
 ## Description
@@ -39,7 +39,7 @@ Scenario: Unsupported method
   And the body is {"error-code": "ERR_NOT_FOUND", "error-message": "Page not Found"}
 
 Scenario: Browser call from the frontend origin
-  Given a request with Origin http://localhost:3000
+  Given a request with Origin http://localhost:5173
   When it calls GET /backend/v0/hello
   Then the response allows that origin (CORS)
 ```

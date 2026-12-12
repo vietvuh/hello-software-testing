@@ -37,6 +37,6 @@ Scenario: No build for other changes
   Then frontend-build does not run
 
 Scenario: Published image works
-  When I run the published image with a mounted config.json on port 3000
+  When I run the published image with a mounted config.json on port 5173
   Then the app loads and uses the mounted config
 ```

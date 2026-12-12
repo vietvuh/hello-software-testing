@@ -15,7 +15,7 @@ developer's machine, configured for local use.
 
 ## Scope
 
-1. `docker-compose.yml` with services `frontend` (host port 3000) and `backend` (host port
+1. `docker-compose.yml` with services `frontend` (host port 5173) and `backend` (host port
    8000), on a shared network.
 2. Images built from `frontend/` and `backend/` by default; an override (e.g.
    `docker-compose.ghcr.yml` or an env var) to run the published
@@ -36,12 +36,12 @@ Out of scope: non-local environments, TLS, reverse proxy.
 Scenario: Start the app locally
   Given Docker is installed and .env is created from .env.example
   When I run "docker compose up --build" at the repo root
-  Then the frontend answers on http://localhost:3000
+  Then the frontend answers on http://localhost:5173
   And GET http://localhost:8000/backend/v0/health returns 200
 
 Scenario: Frontend talks to the local backend
   Given the stack is running
-  When I open http://localhost:3000/
+  When I open http://localhost:5173/
   Then the landing page shows the welcome message from the local backend
 
 Scenario: Run the published images
@@ -50,7 +50,7 @@ Scenario: Run the published images
   Then the same checks pass without building locally
 
 Scenario: Ports can be changed
-  Given port 3000 or 8000 is busy
+  Given port 5173 or 8000 is busy
   When I set the documented port variables
   Then the stack starts on the new ports
 ```

@@ -8,7 +8,7 @@ inclusion: always
 
 | Area | Choice | Notes |
 | --- | --- | --- |
-| Backend | Go (latest stable, 1.27+), Echo v5 | Module in `backend/` |
+| Backend | Go 1.27.5, Echo v5 (v5.4.7) | Module in `backend/`; exact versions in `backend/go.mod` and `backend/design/tech.md` |
 | Frontend | React 19, TypeScript, Material UI (MUI) v7+ with M3 theme, Node 26 LTS | App in `frontend/`, served as static files |
 | Identity provider | Auth0 (OIDC) | SPA application + API in one Auth0 tenant; Authorization Code + PKCE via `@auth0/auth0-react` |
 | Token validation | Go JWT + JWKS library (e.g. `lestrrat-go/jwx` or Auth0's `go-jwt-middleware`) | RS256, keys from the tenant JWKS |
@@ -16,9 +16,9 @@ inclusion: always
 | Registry | GitHub Packages: `ghcr.io/vietvuh/hello-software-testing/be` and `/fe` | Tags: commit SHA and `latest` |
 | Local run | Docker Compose | `docker-compose.yml` at repo root |
 | CI | GitHub Actions | `.github/workflows/` |
-| Functional + E2E tests | Playwright (TypeScript) | `test/playwright/` |
+| Functional + E2E tests | Playwright (TypeScript) | `playwright/`; source of truth [playwright/design/](../../playwright/design/) (`product.md`, `tech.md`, `design.md`), also loaded via `playwright.md` steering |
 | Performance tests | Grafana k6 (JavaScript) | `test/grafana-k6/` |
-| Static analysis | golangci-lint v2 + govulncheck (backend), ESLint (frontend) | Gate PRs |
+| Static analysis | golangci-lint v2.15.0 + govulncheck v1.10.0 (backend), ESLint (frontend) | Gate PRs; backend versions pinned in `backend/Makefile` and `backend/go.mod` |
 | Frontend design | [frontend/design/](../../frontend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the frontend; also loaded via `frontend.md` steering |
 | Backend design | [backend/design/](../../backend/design/) (`product.md`, `tech.md`, `design.md`) | Source of truth for the backend; also loaded via `backend.md` steering |
 
@@ -26,9 +26,9 @@ inclusion: always
 
 | Service | URL |
 | --- | --- |
-| Frontend | `http://localhost:3000` |
+| Frontend | `http://localhost:5173` |
 | Backend | `http://localhost:8000/backend/v0` |
-| Frontend config | `http://localhost:3000/config.json` |
+| Frontend config | `http://localhost:5173/config.json` |
 
 ## Configuration
 
@@ -40,7 +40,7 @@ Backend (environment variables, placeholders in `backend/.env.example`):
 | `PORT` | Listen port, default `8000` |
 | `AUTH0_DOMAIN` | Auth0 tenant domain, e.g. `your-tenant.eu.auth0.com`; issuer and JWKS URL derive from it |
 | `AUTH0_AUDIENCE` | Identifier of the Auth0 API the access token must be issued for |
-| `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:3000` |
+| `CORS_ALLOWED_ORIGINS` | Frontend origin(s), default `http://localhost:5173` |
 
 Frontend: `frontend/public/config.json` (defaults), served as `/config.json` and
 overridable at deploy time (e.g. a Compose volume mount). Public values only; shape in
@@ -50,7 +50,7 @@ overridable at deploy time (e.g. a Compose volume mount). Public values only; sh
 
 ```bash
 # Backend
-cd backend && go test ./... && golangci-lint run && go run .
+cd backend && make ci && go run ./cmd/backend
 
 # Frontend
 cd frontend && npm ci && npm test && npm run lint && npm start
@@ -59,10 +59,10 @@ cd frontend && npm ci && npm test && npm run lint && npm start
 docker compose up --build
 
 # Tests (app must be running)
-cd test/playwright && npm ci && npx playwright test            # all
-npx playwright test --grep @api                                # functional API tests
-npx playwright test --grep @e2e                                # E2E UI tests
-k6 run test/grafana-k6/hello-load.js                           # performance
+cd playwright && npm ci && npm test                            # all
+npm run test:api                                               # functional API tests
+npm run test:e2e                                               # E2E UI tests
+cd .. && k6 run test/grafana-k6/hello-load.js                           # performance
 ```
 
 ## CI workflows

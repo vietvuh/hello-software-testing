@@ -1,0 +1,465 @@
+# Playwright: design
+
+Project layout, authentication, shared code and the steps for adding a test. Purpose is in
+[product.md](product.md), stack and configuration in [tech.md](tech.md).
+
+The suite is not scaffolded yet. The code here is the pattern to follow when it is built;
+adjust selectors to what the app and the Auth0 pages really render.
+
+## Table of contents
+
+- [Project layout](#project-layout)
+- [Layout rules](#layout-rules)
+- [Authentication](#authentication)
+- [Shared code](#shared-code)
+- [Writing tests](#writing-tests)
+- [Adding a test case](#adding-a-test-case)
+- [Limitations](#limitations)
+
+## Project layout
+
+```text
+playwright/
+├── README.md                       # purpose, how to build and run
+├── design/                         # product.md, tech.md, design.md (these files)
+├── test-cases/                     # map: docs/test case -> spec file -> status
+│   ├── README.md
+│   ├── functional/README.md        # functional (API) cases -> tests/api/
+│   └── e2e/README.md               # end-to-end cases -> tests/e2e/
+├── playwright.config.ts            # projects: setup, api-public, api-auth, e2e-public, e2e-auth
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+├── eslint.config.mjs
+├── .prettierrc
+├── .editorconfig
+├── .nvmrc
+├── .env.example
+├── .gitignore                      # node_modules/, .auth/, .env, test-results/, playwright-report/, results/
+│
+├── src/                            # shared code, no tests here
+│   ├── config/
+│   │   └── env.ts                  # typed, lazily validated environment variables
+│   ├── auth/
+│   │   ├── auth.paths.ts           # paths of .auth/user.json and .auth/tokens.json
+│   │   └── token.store.ts          # save, load and expiry check for the captured token
+│   ├── api/
+│   │   ├── clients/                # one client per resource
+│   │   │   ├── base.client.ts
+│   │   │   ├── health.client.ts
+│   │   │   ├── hello.client.ts
+│   │   │   └── greeting.client.ts
+│   │   ├── schemas/                # response contracts (zod), optional
+│   │   └── builders/               # request and test data builders, when a request has a body
+│   ├── ui/
+│   │   ├── pages/                  # Page Objects
+│   │   │   ├── auth0-login.page.ts # Auth0 Universal Login
+│   │   │   ├── landing.page.ts
+│   │   │   ├── login.page.ts       # the app's /#/login
+│   │   │   └── profile.page.ts
+│   │   └── components/             # reusable widgets
+│   │       └── top-bar.ts
+│   └── fixtures/
+│       ├── api.fixture.ts          # publicApi, authApi, accessToken, typed clients
+│       └── ui.fixture.ts           # page objects
+│
+├── tests/
+│   ├── setup/
+│   │   └── auth.setup.ts           # browser login -> .auth/user.json + .auth/tokens.json
+│   ├── api/                        # FUNCTIONAL tests (tag @api)
+│   │   ├── public/                 # no token
+│   │   │   ├── health.spec.ts
+│   │   │   └── not-found.spec.ts
+│   │   └── secured/                # with a JWT
+│   │       └── greeting.spec.ts
+│   └── e2e/                        # END-TO-END tests (tag @e2e)
+│       ├── public/                 # anonymous visitor
+│       │   └── landing.spec.ts
+│       └── secured/                # signed-in user
+│           └── profile.spec.ts
+│
+├── test-data/                      # static JSON payloads and files
+└── .auth/                          # generated at runtime, never committed
+    ├── user.json                   # browser storageState
+    └── tokens.json                 # access_token, expires_at
+```
+
+## Layout rules
+
+| Put this | Here |
+| --- | --- |
+| A test | `tests/api/` or `tests/e2e/`, one spec file per resource or page |
+| Anything two specs share | `src/` |
+| A locator | A Page Object in `src/ui/`, not in the spec |
+| An API path or request shape | A client in `src/api/clients/` |
+| The test case to spec mapping | `test-cases/` |
+| The test case itself (steps, data, expected result) | `docs/test/<FT-id>/test-cases/`, never here |
+
+**The folder decides whether a test needs credentials.** Only the `api-auth` and `e2e-auth`
+projects depend on `setup`, so running public tests never triggers a login. A test that
+checks the `401` for a missing or illegal token needs no credentials and goes in `public/`.
+
+## Authentication
+
+Both secured suites use the OAuth 2.0 Authorization Code flow with PKCE against Auth0, the
+same way a user does (DEC-25, proposed). The `setup` project logs in **once** per run.
+
+```text
+tests/setup/auth.setup.ts (browser)
+  1. open APP_BASE_URL/#/login and click Login  -> SPA redirects to Auth0 /authorize
+  2. fill user name and password on Universal Login
+  3. Auth0 redirects back with ?code=...
+  4. SPA POSTs code + PKCE verifier to /oauth/token   <- setup captures this response
+  5. save .auth/tokens.json  (access_token, expires_at)  -> used by api-auth
+  6. save .auth/user.json    (storageState)              -> used by e2e-auth
+```
+
+The setup reads the `/oauth/token` **network response**, so it works although the app keeps
+tokens only in memory.
+
+What this means for E2E tests:
+
+- `user.json` holds cookies (the Auth0 session and the SDK's "is authenticated" hint), no
+  tokens. The app signs in again by itself through **silent login** (FT-13), so `e2e-auth`
+  needs FT-13 to work.
+- Silent login runs on the landing and login pages only. A secured test starts at `/`, waits
+  until the top bar shows **Logout**, then navigates by clicking. `page.goto` reloads the app
+  and drops the tokens.
+- If the browser blocks the cookies silent login needs, use the mitigation in
+  [design.md](../../.kiro/steering/design.md). Never switch the app to `localStorage` to
+  make a test pass: tokens stay in memory (REQ-NFR-01).
+
+The suite does not refresh tokens. Refresh token rotation is on, so parallel workers reusing
+one refresh token would trigger Auth0's reuse detection. Keep the test tenant's access token
+lifetime longer than a full run; when a token has expired, run again.
+
+## Shared code
+
+### `src/config/env.ts`
+
+```ts
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Missing environment variable: ${name}`);
+  return value;
+}
+
+// Getters: a value is checked only when used, so public tests run without credentials.
+export const env = {
+  get appBaseUrl() { return process.env.APP_BASE_URL ?? 'http://localhost:5173'; },
+  get apiBaseUrl() { return process.env.API_BASE_URL ?? 'http://localhost:8000'; },
+  get tokenUrl()   { return `https://${required('AUTH0_DOMAIN')}/oauth/token`; },
+  get clientId()   { return required('AUTH0_CLIENT_ID'); },
+  get username()   { return required('AUTH0_TEST_USERNAME'); },
+  get password()   { return required('AUTH0_TEST_PASSWORD'); },
+};
+```
+
+### `src/auth/auth.paths.ts` and `token.store.ts`
+
+```ts
+export const STORAGE_STATE = '.auth/user.json';
+export const TOKENS_FILE = '.auth/tokens.json';
+```
+
+```ts
+import fs from 'node:fs';
+import path from 'node:path';
+import { TOKENS_FILE } from './auth.paths';
+
+export interface TokenResponse {
+  access_token: string;
+  expires_in: number; // seconds
+}
+
+export interface StoredTokens {
+  access_token: string;
+  expires_at: number; // epoch ms
+}
+
+export function saveTokens(raw: TokenResponse): void {
+  const tokens: StoredTokens = {
+    access_token: raw.access_token,
+    expires_at: Date.now() + raw.expires_in * 1000,
+  };
+  fs.mkdirSync(path.dirname(TOKENS_FILE), { recursive: true });
+  fs.writeFileSync(TOKENS_FILE, JSON.stringify(tokens, null, 2));
+}
+
+export function loadAccessToken(skewMs = 60_000): string {
+  if (!fs.existsSync(TOKENS_FILE)) {
+    throw new Error(`${TOKENS_FILE} not found. Run a project that depends on "setup".`);
+  }
+  const tokens = JSON.parse(fs.readFileSync(TOKENS_FILE, 'utf-8')) as StoredTokens;
+  if (Date.now() > tokens.expires_at - skewMs) {
+    throw new Error('Access token expired. Run the tests again to log in afresh.');
+  }
+  return tokens.access_token;
+}
+```
+
+### `tests/setup/auth.setup.ts`
+
+```ts
+import { test as setup, expect } from '@playwright/test';
+import { env } from '../../src/config/env';
+import { STORAGE_STATE } from '../../src/auth/auth.paths';
+import { saveTokens, type TokenResponse } from '../../src/auth/token.store';
+import { Auth0LoginPage } from '../../src/ui/pages/auth0-login.page';
+import { LoginPage } from '../../src/ui/pages/login.page';
+
+setup('log in through the Authorization Code flow', async ({ page }) => {
+  // Start listening BEFORE triggering the login
+  const tokenResponse = page.waitForResponse(
+    (res) => res.url() === env.tokenUrl && res.request().method() === 'POST' && res.ok(),
+  );
+
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.startLogin();
+  await new Auth0LoginPage(page).login(env.username, env.password);
+
+  // Back in the app and signed in
+  await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
+
+  saveTokens((await (await tokenResponse).json()) as TokenResponse);
+  await page.context().storageState({ path: STORAGE_STATE });
+});
+```
+
+### Page Objects
+
+```ts
+import type { Page } from '@playwright/test';
+
+export class LoginPage {
+  constructor(private readonly page: Page) {}
+
+  async goto(): Promise<void> {
+    await this.page.goto('/#/login');
+  }
+
+  async startLogin(): Promise<void> {
+    // The top bar has a Login button too, so look inside the page content.
+    await this.page.getByRole('main').getByRole('button', { name: 'Login' }).click();
+  }
+}
+```
+
+```ts
+import type { Page } from '@playwright/test';
+
+export class Auth0LoginPage {
+  constructor(private readonly page: Page) {}
+
+  async login(username: string, password: string): Promise<void> {
+    // Auth0 owns this page, so ids are used; adjust to the tenant's template.
+    await this.page.locator('#username').fill(username);
+    await this.page.locator('#password').fill(password);
+    await this.page.getByRole('button', { name: 'Continue', exact: true }).click();
+  }
+}
+```
+
+### `src/api/clients/`
+
+```ts
+import type { APIRequestContext } from '@playwright/test';
+
+export abstract class BaseClient {
+  constructor(protected readonly api: APIRequestContext) {}
+}
+```
+
+```ts
+import { BaseClient } from './base.client';
+
+export class GreetingClient extends BaseClient {
+  get() {
+    return this.api.get('/backend/v0/greeting');
+  }
+}
+```
+
+### `src/fixtures/api.fixture.ts`
+
+```ts
+import { test as base, expect, type APIRequestContext } from '@playwright/test';
+import { env } from '../config/env';
+import { loadAccessToken } from '../auth/token.store';
+import { GreetingClient } from '../api/clients/greeting.client';
+
+type TestFixtures = {
+  publicApi: APIRequestContext; // no Authorization header
+  authApi: APIRequestContext; // Authorization: Bearer <JWT>
+  greetingClient: GreetingClient; // built on authApi
+};
+
+type WorkerFixtures = {
+  accessToken: string; // read once per worker, only if a test needs it
+};
+
+export const test = base.extend<TestFixtures, WorkerFixtures>({
+  accessToken: [
+    async ({}, use) => {
+      await use(loadAccessToken());
+    },
+    { scope: 'worker' },
+  ],
+
+  publicApi: async ({ playwright }, use) => {
+    const context = await playwright.request.newContext({ baseURL: env.apiBaseUrl });
+    await use(context);
+    await context.dispose();
+  },
+
+  authApi: async ({ playwright, accessToken }, use) => {
+    const context = await playwright.request.newContext({
+      baseURL: env.apiBaseUrl,
+      extraHTTPHeaders: { Authorization: `Bearer ${accessToken}` },
+    });
+    await use(context);
+    await context.dispose();
+  },
+
+  greetingClient: async ({ authApi }, use) => {
+    await use(new GreetingClient(authApi));
+  },
+});
+
+export { expect };
+```
+
+Fixtures load lazily: a test that uses only `publicApi` never reads `tokens.json`.
+
+### `src/fixtures/ui.fixture.ts`
+
+```ts
+import { test as base, expect } from '@playwright/test';
+import { LandingPage } from '../ui/pages/landing.page';
+import { LoginPage } from '../ui/pages/login.page';
+import { ProfilePage } from '../ui/pages/profile.page';
+
+type Pages = { landingPage: LandingPage; loginPage: LoginPage; profilePage: ProfilePage };
+
+export const test = base.extend<Pages>({
+  landingPage: async ({ page }, use) => {
+    await use(new LandingPage(page));
+  },
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+  profilePage: async ({ page }, use) => {
+    await use(new ProfilePage(page));
+  },
+});
+
+export { expect };
+```
+
+## Writing tests
+
+Every test title starts with its test case ID and ends with its suite tag. The examples with
+a `TC-GREET` or `TC-LAND` ID use placeholders: those test cases are not written yet.
+
+### Functional, public
+
+```ts
+// tests/api/public/health.spec.ts
+import { test, expect } from '../../../src/fixtures/api.fixture';
+
+test('TC-HEALTH-04 health check returns 200 UP @api', async ({ publicApi }) => {
+  const response = await publicApi.get('/backend/v0/health');
+
+  expect(response.status()).toBe(200);
+  expect(response.headers()['content-type']).toContain('application/json');
+  expect(await response.json()).toStrictEqual({ status: 'UP' });
+});
+```
+
+### Functional, secured
+
+```ts
+// tests/api/secured/greeting.spec.ts
+import { test, expect } from '../../../src/fixtures/api.fixture';
+
+test('TC-GREET-01 valid token returns a greeting @api', async ({ greetingClient }) => {
+  const response = await greetingClient.get();
+
+  expect(response.status()).toBe(200);
+  expect(await response.json()).toStrictEqual({ message: 'Hello Test Student' });
+});
+```
+
+### E2E, public
+
+```ts
+// tests/e2e/public/landing.spec.ts
+import { test, expect } from '../../../src/fixtures/ui.fixture';
+
+test('TC-LAND-01 visitor opening the profile page is sent to login @e2e', async ({ page }) => {
+  await page.goto('/#/profile');
+
+  await expect(page).toHaveURL(/\/#\/login$/);
+});
+```
+
+### E2E, secured
+
+```ts
+// tests/e2e/secured/profile.spec.ts
+import { test, expect } from '../../../src/fixtures/ui.fixture';
+
+test('TC-LAND-02 signed-in user can open the profile page @e2e', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible(); // silent login done
+
+  await page.getByRole('link', { name: 'Profile' }).click();
+
+  await expect(page.getByText('test.student@example.com')).toBeVisible();
+});
+```
+
+A test in a `secured/` folder that needs an anonymous browser overrides the session:
+
+```ts
+test.use({ storageState: { cookies: [], origins: [] } });
+```
+
+## Adding a test case
+
+Design comes first: no test case, no automated test.
+
+1. **Story and AC.** Find the story or task and its Given/When/Then Acceptance Criteria in
+   `docs/epics-and-stories/`. No testable AC means stop and raise it.
+2. **Design.** Extend `docs/test/<FT-id>/test-design.md` and add one case file in
+   `docs/test/<FT-id>/test-cases/`, following
+   [testing.md](../../.kiro/steering/testing.md).
+3. **Map.** Add the case to [functional](../test-cases/functional/README.md) or
+   [e2e](../test-cases/e2e/README.md) with status `Not yet` and the planned spec file.
+4. **Choose the folder.** Backend behaviour goes to `tests/api/`, behaviour seen in the
+   browser to `tests/e2e/`. Then `public/` or `secured/` by whether it needs credentials.
+5. **Automate.** Reuse or add a client or Page Object in `src/`. Title the test
+   `TC-<AREA>-<nn> <behaviour> @api` (or `@e2e`). One case is one `test`; a case with several
+   data rows may loop inside `test.describe`, keeping the ID in each title.
+6. **Run.** `npm run check`, then the suite, for example
+   `npx playwright test --project=api-public -g TC-HEALTH-04`.
+7. **Update the status** in the same pull request: the mapping row to `Automated`, and the
+   case file's `Automated test` field to the spec file.
+
+Test quality rules:
+
+- Tests are independent and can run in any order and in parallel. Each sets up its own data.
+- Use web-first assertions (`await expect(locator)...`), never fixed sleeps.
+- Use role and accessible-name locators (`getByRole`, `getByLabel`, `getByText`).
+- Expected values come from the spec, not from what the app does today.
+
+## Limitations
+
+- **API tests with a token need the frontend running**, because the token comes from a
+  browser login. Public API tests need only the backend.
+- **Backend-for-frontend apps** exchange the code on the server, so this capture would find
+  nothing. This app is a SPA; if that changes, choose another token source.
+- **Stack not running.** FT-7 requires a fast, clear failure. Add a reachability check when
+  that feature is built.
+- **CI** workflows for Playwright are not built yet.

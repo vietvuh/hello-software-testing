@@ -10,7 +10,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 | Runtime | Node.js 26 LTS, pinned in `.nvmrc` and `engines` (DEC-18) | Same locally, in CI and in the Docker build |
 | Language | TypeScript, strict | Type safety |
 | UI library | React 19 | Requirement (REQ-CON-02) |
-| Build tool and dev server | Vite (dev server on port 3000) | Fast, simple, React + TS support |
+| Build tool and dev server | Vite (dev server on port 5173) | Fast, simple, React + TS support |
 | Components | MUI (Material UI) v7+ with a Material 3 theme | Mature React Material library; M3 roles, type scale and shapes via `createTheme` (REQ-NFR-04) |
 | Routing | React Router, hash routes (`/`, `/#/login`, `/#/profile`) | DEC-03 |
 | Authentication | `@auth0/auth0-react` (`cacheLocation: "memory"`, `useRefreshTokens: true`) | Auth Code + PKCE, silent login (FT-8, FT-13) |
@@ -25,7 +25,7 @@ Source of truth for the frontend's technology choices. Decisions are in
 | Format | Prettier (LF, 2 spaces, single quotes, width 100) + `.editorconfig` + root `.gitattributes` | REQ-CON-07 |
 | Git hooks | Husky (`frontend/.husky`) + lint-staged | Lint and format staged files |
 | Dependency hygiene | Dependabot for `frontend/`, Docker and Actions; `pnpm audit --prod` in CI | Keep current |
-| Container | Multi-stage Docker: `node:26-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **3000** | Small, non-root |
+| Container | Multi-stage Docker: `node:26-alpine` build, `nginxinc/nginx-unprivileged:stable-alpine` runtime listening on **5173** | Small, non-root |
 | CI | GitHub Actions: `frontend-pr`, `frontend-build` | REQ-DEL-08, 09 |
 | Registry | `ghcr.io/vietvuh/hello-software-testing/fe` | REQ-DEL-02 |
 
@@ -39,7 +39,7 @@ Source of truth for the frontend's technology choices. Decisions are in
       "domain": "<tenant>.auth0.com",
       "clientId": "<auth0 spa client id>",
       "audience": "<auth0 api identifier>",
-      "redirectUri": "http://localhost:3000/",
+      "redirectUri": "http://localhost:5173/",
       "scope": "openid profile email offline_access"
     }
   }
@@ -55,7 +55,7 @@ ConfigMap mounts, an environment-specific file over
 
 | Script | Does |
 | --- | --- |
-| `pnpm dev` | Vite dev server on http://localhost:3000 |
+| `pnpm dev` | Vite dev server on http://localhost:5173 |
 | `pnpm build` | `tsc -b && vite build` to `dist/` |
 | `pnpm preview` | Serve the build locally |
 | `pnpm lint` / `pnpm lint:fix` | ESLint |

@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#47](https://github.com/vietvuh/hello-software-testing/issues/47) |
 | Feature | [FT-3](../FT-3-auth0-application-setup.md) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-15, REQ-APP-20, REQ-APP-23, REQ-NFR-01 |
 | Depends on | TK-24, TK-25 |
 | Owner | **Viet** (Auth0 dashboard) |
@@ -17,10 +17,10 @@ no secret is used):
 
 | Setting | Value | Why |
 | --- | --- | --- |
-| Allowed Callback URLs | `http://localhost:3000/` | Return from login (FT-8) |
-| Allowed Logout URLs | `http://localhost:3000/` | Return from logout |
-| Allowed Web Origins | `http://localhost:3000` | Required for silent login and token renewal from the browser (FT-13) |
-| Allowed Origins (CORS) | `http://localhost:3000` | Browser calls to Auth0 |
+| Allowed Callback URLs | `http://localhost:5173/` | Return from login (FT-8) |
+| Allowed Logout URLs | `http://localhost:5173/` | Return from logout |
+| Allowed Web Origins | `http://localhost:5173` | Required for silent login and token renewal from the browser (FT-13) |
+| Allowed Origins (CORS) | `http://localhost:5173` | Browser calls to Auth0 |
 | Grant types | Authorization Code, Refresh Token (Implicit and Password **off**) | Auth Code + PKCE only |
 | Refresh Token Rotation | On, with reuse detection; inactivity and absolute lifetimes set (e.g. 1 day / 7 days) | Safe refresh tokens in the browser |
 | Connections | `Username-Password-Authentication` only | Our user pool |
@@ -33,9 +33,9 @@ The Client ID becomes `idp.auth0.clientId` in `config.json` (public value).
 Scenario: Login redirects back to the app
   Given a browser request to https://<AUTH0_DOMAIN>/authorize with this client_id,
     response_type=code, a PKCE S256 code_challenge, the API audience and
-    redirect_uri http://localhost:3000/
+    redirect_uri http://localhost:5173/
   When a test user signs in
-  Then Auth0 redirects to http://localhost:3000/ with a code and the same state
+  Then Auth0 redirects to http://localhost:5173/ with a code and the same state
 
 Scenario: Unregistered callback is rejected
   Given the same request with redirect_uri http://evil.example/
@@ -47,6 +47,6 @@ Scenario: Code exchange without a secret
 
 Scenario: Silent check is allowed
   Given a valid Auth0 session in the browser
-  When /authorize is called with prompt=none from http://localhost:3000
+  When /authorize is called with prompt=none from http://localhost:5173
   Then Auth0 returns a code without showing a page
 ```

@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#5](https://github.com/vietvuh/hello-software-testing/issues/5) |
 | Status | Draft |
-| Requirements | REQ-APP-01, 03, 09 (partly), 11, 13, 14, 16, 17 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-01, 03, 09 (partly), 11, 13, 14, 16, 17, 24 ([docs/requirements](../../requirements/README.md)) |
 | Owner | Viet (PO) |
 
 ## Goal
