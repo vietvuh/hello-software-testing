@@ -88,4 +88,4 @@ issue in this repo and an item in the
 ## Not yet defined
 
 Known from the product spec ([product.md](../../.kiro/steering/product.md)), to be added
-as epics later: Playwright functional and E2E suites (the project itself is set up by FT-14; FT-1's functional tests are TK-36 to TK-40), k6 performance tests, and non-local environments (later features of EP-3).
+as epics later: Playwright functional and E2E suites (the project itself is set up by FT-14; FT-1's functional tests are TK-36 to TK-40, FT-2's E2E tests TK-41 to TK-45), k6 performance tests, and non-local environments (later features of EP-3).

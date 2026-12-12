@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#38](https://github.com/vietvuh/hello-software-testing/issues/38) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-11 |
 | Depends on | TK-15, TK-16 |
 | Estimate | M |
@@ -45,3 +45,13 @@ Scenario: Render error
 ```
 
 URLs follow React Router's hash format, `/#/login` and `/#/profile` (DEC-19).
+
+## Test cases
+
+End-to-end cases ([test design](../../../test/FT-2/test-design.md)):
+
+- [TC-SHELL-01](../../../test/FT-2/test-cases/TC-SHELL-01-TK-17-known-routes.md)
+- [TC-SHELL-02](../../../test/FT-2/test-cases/TC-SHELL-02-TK-17-unknown-route.md)
+- [TC-SHELL-03](../../../test/FT-2/test-cases/TC-SHELL-03-TK-17-top-bar-on-every-page.md)
+- [TC-SHELL-04](../../../test/FT-2/test-cases/TC-SHELL-04-TK-17-login-navigates.md)
+- [TC-SHELL-05](../../../test/FT-2/test-cases/TC-SHELL-05-TK-17-back-forward-reload.md)

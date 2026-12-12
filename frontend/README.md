@@ -3,44 +3,45 @@
 The web UI of the `hello-software-testing` example app: a React 19 + Material UI (Material 3
 theme) single-page app, served by nginx, that logs users in with Auth0 and calls the backend.
 
-> Status: scaffolded ([FT-2](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-2-frontend-application-layout.md),
-> TK-11 and TK-12). The Vite + React + TypeScript project installs, type-checks, builds and
-> serves on port 5173 with a placeholder page. Config loading, lint, format, tests, theme,
-> routes, Docker and login arrive with later FT-2 tasks and later features; steps that need
-> them are marked "works after TK-<n>".
+> Status: in progress ([FT-2](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-2-frontend-application-layout.md),
+> TK-11 to TK-18 done). The Vite + React + TypeScript project installs, type-checks, builds,
+> formats, lints, tests and loads `/config.json` at start-up. It has a Material 3 theme with a
+> light/dark toggle, an app shell with a top bar, hash routes with placeholder pages, and an
+> API client with a TanStack Query client. Docker and login arrive with later FT-2 tasks and
+> later features; steps that need them are marked "works after <id>".
 
 ## Start here
 
-| Document | What it covers |
-| --- | --- |
+| Document                               | What it covers                                                             |
+| -------------------------------------- | -------------------------------------------------------------------------- |
 | [design/product.md](design/product.md) | What the frontend does as a service: responsibilities, pages, dependencies |
-| [design/tech.md](design/tech.md) | Tech stack, `config.json`, scripts, CI pipeline |
-| [design/design.md](design/design.md) | Project layout, conventions, start-up and auth flow, theme, testing |
+| [design/tech.md](design/tech.md)       | Tech stack, `config.json`, scripts, CI pipeline                            |
+| [design/design.md](design/design.md)   | Project layout, conventions, start-up and auth flow, theme, testing        |
 
 `frontend/design/` is the **source of truth** for the frontend. Update it in the same pull
 request when the frontend changes.
 
 ## Pages
 
-| Page | URL | Visitor | Signed in |
-| --- | --- | --- | --- |
-| Landing | `/` | Welcome message, **Login** button | "Hello <name>", **Profile** and **Logout** |
-| Login | `/#/login` | **Login** button (Auth0) | Sent to `/` |
-| Profile | `/#/profile` | Redirected to `/#/login` | User information from the ID token |
+| Page    | URL          | Visitor                           | Signed in                                  |
+| ------- | ------------ | --------------------------------- | ------------------------------------------ |
+| Landing | `/`          | Welcome message, **Login** button | "Hello <name>", **Profile** and **Logout** |
+| Login   | `/#/login`   | **Login** button (Auth0)          | Sent to `/`                                |
+| Profile | `/#/profile` | Redirected to `/#/login`          | User information from the ID token         |
 
 ## Build and run locally
 
-> Install, develop (`pnpm dev`, `pnpm build`, `pnpm typecheck`) were walked on the scaffold
-> (Node 26.15.0, pnpm 12.29.0). Steps marked "works after TK-<n>" need a later task.
+> Install, develop, format, lint, test and build were walked with Node 26.15.0 and pnpm
+> 12.29.0. Steps marked "works after <id>" need a later task or feature.
 
 ### Prerequisites
 
-| Tool | Version | Needed for |
-| --- | --- | --- |
-| Node.js | from `.nvmrc` (26 LTS) | Build, dev server, tests |
-| pnpm | from `packageManager`, via Corepack | Installing dependencies |
-| Docker | recent | Container build and run |
-| A running backend | `http://localhost:8000` | Data on the landing page ([backend/README.md](../backend/README.md)) |
+| Tool                     | Version                                                     | Needed for                                                               |
+| ------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Node.js                  | from `.nvmrc` (26 LTS)                                      | Build, dev server, tests                                                 |
+| pnpm                     | from `packageManager`, via Corepack                         | Installing dependencies                                                  |
+| Docker                   | recent                                                      | Container build and run                                                  |
+| A running backend        | `http://localhost:8000`                                     | Data on the landing page ([backend/README.md](../backend/README.md))     |
 | An Auth0 SPA application | callback, logout URL and web origin `http://localhost:5173` | Login ([Auth0 guide](../docs/references/Auth0-Getting-Started.md), FT-3) |
 
 ### 1. Install
@@ -58,10 +59,19 @@ pnpm install --frozen-lockfile   # exact versions from pnpm-lock.yaml
 and `save-exact` in `.npmrc`, so `pnpm-workspace.yaml` sets `engineStrict` and `saveExact`
 (the `.npmrc` copies stay for npm and older pnpm). Problems: see Troubleshooting.
 
-### 2. Configure (works after TK-15)
+### 2. Configure
 
-`public/config.json` does not exist yet and the app does not read it until TK-15. Then edit it (local defaults, public values only, never a secret). In Docker Compose or
-Kubernetes this file is replaced at runtime by a mounted file or ConfigMap:
+`public/config.json` is git-ignored (local values). Create it from the committed template,
+then edit the placeholders (public values only, never a secret):
+
+```bash
+cp public/config.json.tmp public/config.json
+```
+
+The app downloads `/config.json` before it renders. If the file is missing or invalid, the
+page shows a "Configuration error" screen instead of the app. Changes to the file are picked
+up by reloading the page; no rebuild is needed. In Docker Compose or Kubernetes this file is
+replaced at runtime by a mounted file or ConfigMap:
 
 ```json
 {
@@ -83,9 +93,12 @@ The backend must allow the frontend origin: `CORS_ALLOWED_ORIGINS=http://localho
 ### 3. Develop
 
 ```bash
-pnpm dev               # http://localhost:5173, hot reload (a placeholder heading until TK-17+)
+pnpm dev               # http://localhost:5173, hot reload (placeholder pages: Welcome, Login, Profile)
 pnpm preview           # serve the production build on 5173 (run pnpm build first)
-pnpm test              # works after TK-14: tests in watch mode
+pnpm test              # Vitest in watch mode
+pnpm test:ci           # single run with coverage (text, lcov, json-summary); fails below 80/80/80/70
+pnpm format            # Prettier write; pnpm format:check only checks
+pnpm lint              # ESLint; pnpm lint:fix applies fixes
 ```
 
 The dev server uses `strictPort`: if 5173 is busy it exits with an error instead of picking
@@ -93,10 +106,8 @@ another port.
 
 ### 4. Check before a pull request (same as CI)
 
-Works today:
-
 ```bash
-pnpm typecheck && pnpm build
+pnpm format:check && pnpm lint --max-warnings=0 && pnpm typecheck && pnpm test:ci && pnpm build
 ```
 
 Pin check (fails on `^` or `~` in `package.json`, a `.nvmrc` other than `26`, a
@@ -107,15 +118,31 @@ differs from its pin):
 pnpm check:pins
 ```
 
-The full CI check works after TK-13 (format, lint) and TK-14 (tests). Until then those
-scripts print the task that provides them and exit 1:
+The pre-commit hook (Husky + lint-staged) runs `eslint --fix` and Prettier on staged files.
+`pnpm install` enables it through `scripts/prepare.mjs` when `../.git` exists and does
+nothing otherwise (CI, Docker).
 
-```bash
-pnpm format:check && pnpm lint --max-warnings=0 && pnpm typecheck && pnpm test:ci && pnpm build
-```
+#### Code map
 
-The pre-commit hook (Husky + lint-staged) formats and lints staged files automatically
-(works after TK-13).
+| Folder         | What it holds                                                                            |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| `src/app/`     | `bootstrap.tsx`, `App.tsx`, `providers.tsx` (Config, Theme, Query, Router), `router.tsx` |
+| `src/theme/`   | Material 3 tokens, `createTheme`, component overrides, bundled Roboto                    |
+| `src/layouts/` | `AppLayout` with top bar, color scheme toggle and `<main>`                               |
+| `src/pages/`   | Placeholder pages (heading only)                                                         |
+| `src/api/`     | `client.ts` (fetch wrapper), `ApiError`, `queryClient.ts` (retry and cache defaults)     |
+| `src/auth/`    | Placeholder: FT-8 adds `Auth0Provider` here                                              |
+
+The theme follows the system light or dark preference and the toggle in the top bar
+switches it; the choice is not stored. A 401 from the backend is a normal `ApiError`; signing
+out on 401 comes with FT-12.
+
+#### Tests
+
+Vitest with jsdom, Testing Library and MSW. `src/test/setup.ts` starts the MSW server with
+unhandled requests set to error, so a test never reaches the network. Handlers for
+`/config.json`, `/backend/v0/hello` and `/backend/v0/greeting` are in
+`src/test/mocks/handlers.ts`. Render with `renderWithProviders()` from `src/test/utils.tsx` (option `route`, and `fullApp: true` for the real route tree).
 
 ### 5. Run the production build in Docker (works after TK-19)
 
@@ -145,19 +172,18 @@ rest works after the features named below.
 
 ### Troubleshooting
 
-| Symptom | Likely cause and fix |
-| --- | --- |
-| `pnpm: command not found`, or `corepack: command not found` | Node 26 has no bundled Corepack. Run `npm i -g corepack`, then `corepack enable`, under `nvm use 26` |
-| `pnpm install` hangs with no output | Corepack waits for a download prompt. `export COREPACK_ENABLE_DOWNLOAD_PROMPT=0` and rerun |
-| pnpm fails with a Corepack signature, key or cache error | Stale `~/.cache/node/corepack` entry. Use a fresh cache: `COREPACK_HOME=$(mktemp -d) pnpm install`, or delete that folder |
-| `pnpm install` only warns about the Node version, or fails with an engine error | Wrong Node. Run `nvm use` in `frontend/` (needs 26). On Node below 26 the install must fail; if it only warns, check that `pnpm-workspace.yaml` has `engineStrict: true` (pnpm 12 ignores `engine-strict` in `.npmrc`) |
-| `pnpm add` writes `^` ranges | `saveExact` is missing from `pnpm-workspace.yaml`; pnpm 12 ignores `save-exact` in `.npmrc`. Pins must stay exact |
-| `pnpm lint`, `format:check`, `test` exit 1 with "added by TK-n" | Expected: stub scripts until TK-13 and TK-14 |
-| `pnpm dev` exits with "Port 5173 is already in use" | `strictPort` is on. Stop the other process; Auth0 and CORS settings expect 5173 |
-| "Configuration error" screen (works after TK-15) | `config.json` missing or invalid (check the browser console for the Zod message) |
-| Welcome message does not load (works after FT-4) | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:5173` |
-| Auth0 says "Callback URL mismatch" (works after FT-8) | Add `http://localhost:5173` to the Auth0 application's allowed URLs |
-| Silent login never works (works after FT-13) | Browser blocks third-party cookies; see FT-13 mitigations |
+| Symptom                                                                         | Likely cause and fix                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm: command not found`, or `corepack: command not found`                     | Node 26 has no bundled Corepack. Run `npm i -g corepack`, then `corepack enable`, under `nvm use 26`                                                                                                                          |
+| `pnpm install` hangs with no output                                             | Corepack waits for a download prompt. `export COREPACK_ENABLE_DOWNLOAD_PROMPT=0` and rerun                                                                                                                                    |
+| pnpm fails with a Corepack signature, key or cache error                        | Stale `~/.cache/node/corepack` entry. Use a fresh cache: `COREPACK_HOME=$(mktemp -d) pnpm install`, or delete that folder                                                                                                     |
+| `pnpm install` only warns about the Node version, or fails with an engine error | Wrong Node. Run `nvm use` in `frontend/` (needs 26). On Node below 26 the install must fail; if it only warns, check that `pnpm-workspace.yaml` has `engineStrict: true` (pnpm 12 ignores `engine-strict` in `.npmrc`)        |
+| `pnpm add` writes `^` ranges                                                    | `saveExact` is missing from `pnpm-workspace.yaml`; pnpm 12 ignores `save-exact` in `.npmrc`. Pins must stay exact                                                                                                             |
+| `pnpm dev` exits with "Port 5173 is already in use"                             | `strictPort` is on. Stop the other process; Auth0 and CORS settings expect 5173                                                                                                                                               |
+| "Configuration error" screen                                                    | `public/config.json` missing or invalid: the screen names the problem. Missing file under `pnpm dev` shows "is not valid JSON" (the dev server answers with `index.html`); run `cp public/config.json.tmp public/config.json` |
+| Welcome message does not load (works after FT-4)                                | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:5173`                                                                                                                                         |
+| Auth0 says "Callback URL mismatch" (works after FT-8)                           | Add `http://localhost:5173` to the Auth0 application's allowed URLs                                                                                                                                                           |
+| Silent login never works (works after FT-13)                                    | Browser blocks third-party cookies; see FT-13 mitigations                                                                                                                                                                     |
 
 ## Related
 

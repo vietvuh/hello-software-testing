@@ -1,3 +1,7 @@
-export function App() {
-  return <h1>hello-software-testing</h1>;
+import { Providers } from './providers';
+
+import type { AppConfig } from '@/config/schema';
+
+export function App({ config }: { config: AppConfig }) {
+  return <Providers config={config} />;
 }

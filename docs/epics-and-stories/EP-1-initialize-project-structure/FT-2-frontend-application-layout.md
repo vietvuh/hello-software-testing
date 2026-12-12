@@ -5,7 +5,7 @@
 | Issue | [#10](https://github.com/vietvuh/hello-software-testing/issues/10) |
 | Epic | EP-1 |
 | Status | In progress |
-| Requirements | REQ-APP-11, 12; REQ-DEL-01 to 04, 08, 09; REQ-NFR-02, 04; REQ-CON-02 ([docs/requirements](../../requirements/README.md)) |
+| Requirements | REQ-APP-11, 12; REQ-DEL-01 to 04, 08, 09; REQ-NFR-02, 04; REQ-CON-02; REQ-TST-04 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, CI |
 | Design reference | [frontend/design/](../../../frontend/design/) (maintained); original input [frontend-techstack-and-layout.md](../../references/frontend-techstack-and-layout.md) |
 
@@ -108,25 +108,32 @@ Purely technical feature, so it breaks down directly into tasks (no user stories
 | --- | --- | --- | --- | --- | --- |
 | [TK-11](FT-2-tasks/TK-11-frontend-tech-stack.md) | Confirm and pin the frontend tech stack; verify the README guide | — | S | Done | [#32](https://github.com/vietvuh/hello-software-testing/issues/32) |
 | [TK-12](FT-2-tasks/TK-12-scaffold-vite-react.md) | Scaffold the Vite + React + TypeScript app | TK-11 | M | Done | [#33](https://github.com/vietvuh/hello-software-testing/issues/33) |
-| [TK-13](FT-2-tasks/TK-13-format-lint-hooks.md) | Formatting, lint and Git hooks | TK-12 | M | Draft | [#34](https://github.com/vietvuh/hello-software-testing/issues/34) |
-| [TK-14](FT-2-tasks/TK-14-unit-test-setup.md) | Unit and component test setup | TK-12 | M | Draft | [#35](https://github.com/vietvuh/hello-software-testing/issues/35) |
-| [TK-15](FT-2-tasks/TK-15-runtime-config.md) | Load runtime configuration from /config.json | TK-12, TK-14 | M | Draft | [#36](https://github.com/vietvuh/hello-software-testing/issues/36) |
-| [TK-16](FT-2-tasks/TK-16-material3-theme.md) | Material 3 theme with MUI | TK-12 | M | Draft | [#37](https://github.com/vietvuh/hello-software-testing/issues/37) |
-| [TK-17](FT-2-tasks/TK-17-app-shell-and-routes.md) | App shell, providers and hash routes | TK-15, TK-16 | M | Draft | [#38](https://github.com/vietvuh/hello-software-testing/issues/38) |
-| [TK-18](FT-2-tasks/TK-18-api-client.md) | API client and query client | TK-15 | S | Draft | [#39](https://github.com/vietvuh/hello-software-testing/issues/39) |
+| [TK-13](FT-2-tasks/TK-13-format-lint-hooks.md) | Formatting, lint and Git hooks | TK-12 | M | Done | [#34](https://github.com/vietvuh/hello-software-testing/issues/34) |
+| [TK-14](FT-2-tasks/TK-14-unit-test-setup.md) | Unit and component test setup | TK-12 | M | Done | [#35](https://github.com/vietvuh/hello-software-testing/issues/35) |
+| [TK-15](FT-2-tasks/TK-15-runtime-config.md) | Load runtime configuration from /config.json | TK-12, TK-14 | M | Done | [#36](https://github.com/vietvuh/hello-software-testing/issues/36) |
+| [TK-16](FT-2-tasks/TK-16-material3-theme.md) | Material 3 theme with MUI | TK-12 | M | Done | [#37](https://github.com/vietvuh/hello-software-testing/issues/37) |
+| [TK-17](FT-2-tasks/TK-17-app-shell-and-routes.md) | App shell, providers and hash routes | TK-15, TK-16 | M | Done | [#38](https://github.com/vietvuh/hello-software-testing/issues/38) |
+| [TK-18](FT-2-tasks/TK-18-api-client.md) | API client and query client | TK-15 | S | Done | [#39](https://github.com/vietvuh/hello-software-testing/issues/39) |
 | [TK-19](FT-2-tasks/TK-19-dockerfile-nginx.md) | Frontend Dockerfile and nginx config | TK-15, TK-17 | M | Draft | [#40](https://github.com/vietvuh/hello-software-testing/issues/40) |
 | [TK-20](FT-2-tasks/TK-20-frontend-pr-workflow.md) | frontend-pr workflow (checks on PRs) | TK-13, TK-14 | M | Draft | [#41](https://github.com/vietvuh/hello-software-testing/issues/41) |
 | [TK-21](FT-2-tasks/TK-21-frontend-required-check.md) | Make frontend-pr a required check on main (repo admin) | TK-20, TK-9 | S | Draft | [#42](https://github.com/vietvuh/hello-software-testing/issues/42) |
 | [TK-22](FT-2-tasks/TK-22-frontend-build-workflow.md) | frontend-build workflow (publish image on merge) | TK-19 | M | Draft | [#43](https://github.com/vietvuh/hello-software-testing/issues/43) |
 | [TK-23](FT-2-tasks/TK-23-dependabot.md) | Dependency updates (Dependabot) | TK-12, TK-19 | S | Draft | [#44](https://github.com/vietvuh/hello-software-testing/issues/44) |
+| [TK-41](FT-2-tasks/TK-41-e2e-ui-foundation.md) | E2E foundation: UI fixtures, config stub and page objects | TK-33, TK-17 | S | Draft | — |
+| [TK-42](FT-2-tasks/TK-42-e2e-config-loading.md) | E2E tests: loading config.json | TK-41, TK-15 | M | Draft | — |
+| [TK-43](FT-2-tasks/TK-43-e2e-config-errors.md) | E2E tests: missing or invalid config.json | TK-41, TK-15 | S | Draft | — |
+| [TK-44](FT-2-tasks/TK-44-e2e-app-shell-routes.md) | E2E tests: app shell and routes | TK-41, TK-17 | S | Draft | — |
+| [TK-45](FT-2-tasks/TK-45-e2e-theme.md) | E2E tests: light and dark theme | TK-41, TK-16 | S | Draft | — |
 
 Suggested order: TK-11 → TK-12 → TK-13, TK-14, TK-16 in parallel → TK-15 → TK-17, TK-18 →
-TK-19 → TK-20 → TK-21, TK-22, TK-23.
+TK-19 → TK-20 → TK-21, TK-22, TK-23. The E2E tasks follow the code they test: TK-41 after
+TK-17, then TK-42 to TK-45 in parallel.
 
 ## Test focus
 
 - Config loading: valid, missing, malformed (equivalence partitioning).
 - Path filters and image tags, as in FT-1.
+- E2E: [test design](../../test/FT-2/test-design.md) and its test cases (TK-41 to TK-45).
 
 ## Dependencies
 

@@ -19,7 +19,7 @@ E2E tests.
 
 - In: backend and frontend tech stack definitions, project layouts, OpenAPI spec for all
   listed APIs, PR checks and image builds for each app, Auth0 tenant setup, Playwright
-  project layout with one sample API test, and FT-1's functional API tests.
+  project layout with one sample API test, FT-1's functional API tests and FT-2's E2E tests.
 - Out: business features (landing page content, greeting, profile), Docker Compose, the
   other Playwright test suites and k6. These come in later epics.
 

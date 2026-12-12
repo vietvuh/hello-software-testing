@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#37](https://github.com/vietvuh/hello-software-testing/issues/37) |
 | Feature | [FT-2](../FT-2-frontend-application-layout.md) |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-NFR-04 |
 | Depends on | TK-12 |
 | Estimate | M |
@@ -39,3 +39,10 @@ Scenario: Dark mode
 Scenario: Contrast
   Then text on primary, surface and error colors meets WCAG AA contrast in both schemes
 ```
+
+## Test cases
+
+End-to-end cases ([test design](../../../test/FT-2/test-design.md)):
+
+- [TC-THEME-01](../../../test/FT-2/test-cases/TC-THEME-01-TK-16-follows-system-preference.md)
+- [TC-THEME-02](../../../test/FT-2/test-cases/TC-THEME-02-TK-16-toggle-switches-scheme.md)

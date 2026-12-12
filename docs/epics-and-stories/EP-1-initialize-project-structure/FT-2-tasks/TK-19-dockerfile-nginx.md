@@ -1,13 +1,13 @@
 # TK-19 Frontend Dockerfile and nginx config
 
-| Field | Value |
-| --- | --- |
-| Issue | [#40](https://github.com/vietvuh/hello-software-testing/issues/40) |
-| Feature | [FT-2](../FT-2-frontend-application-layout.md) |
-| Status | Draft |
-| Requirements | REQ-DEL-01, REQ-APP-12 |
-| Depends on | TK-15, TK-17 |
-| Estimate | M |
+| Field        | Value                                                              |
+| ------------ | ------------------------------------------------------------------ |
+| Issue        | [#40](https://github.com/vietvuh/hello-software-testing/issues/40) |
+| Feature      | [FT-2](../FT-2-frontend-application-layout.md)                     |
+| Status       | Draft                                                              |
+| Requirements | REQ-DEL-01, REQ-APP-12                                             |
+| Depends on   | TK-15, TK-17                                                       |
+| Estimate     | M                                                                  |
 
 ## Description
 
@@ -17,7 +17,11 @@
 - `frontend/docker/nginx.conf`: `listen 5173`; `try_files $uri /index.html`; long
   cache for hashed `/assets/*`; `Cache-Control: no-store` for `index.html` and
   `config.json`; gzip; basic security headers.
-- `.dockerignore` (`node_modules`, `dist`, `coverage`, `.git`).
+- `.dockerignore` (`node_modules`, `dist`, `coverage`, `.git`, `public/config.json`).
+  Note (from TK-15): `public/config.json` is a git-ignored local file that Vite copies
+  into `dist/`; it must be excluded so a developer's local config never ends up in the
+  image. Also make nginx return a real 404 for a missing `/config.json` (an exact
+  `location = /config.json` without the SPA fallback), so the app shows the 404 hint.
 - `config.json` replaced at runtime by mounting a file at
   `/usr/share/nginx/html/config.json` (Compose bind mount, Kubernetes ConfigMap).
 

@@ -1,0 +1,390 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Install MUI, Emotion and Roboto": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074594800
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074607669
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074729270
+      }
+    ],
+    "1.2 Add theme tokens, theme and component overrides": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074595153
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074733398
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074873161
+      }
+    ],
+    "1.3 Add `AppThemeProvider` and the jsdom `matchMedia` stub": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074595466
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074876656
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074996112
+      }
+    ],
+    "1.4 Write unit tests for the tokens and theme": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074595860
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074999639
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075225938
+      }
+    ],
+    "2. Checkpoint: theme works": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074596163
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075229453
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075277732
+      }
+    ],
+    "3.1 Install TanStack Query and add `ApiError`": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074596521
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075281410
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075336565
+      }
+    ],
+    "3.2 Implement the API client": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074596861
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075337079
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075426155
+      }
+    ],
+    "3.3 Write MSW tests for the API client": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074597232
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075429581
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075531073
+      }
+    ],
+    "3.4 Implement the query client": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074597554
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075430280
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075531523
+      }
+    ],
+    "3.5 Write tests for the query client": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074597938
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075535031
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075617743
+      }
+    ],
+    "4. Checkpoint: API client works": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074598243
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075618497
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075665009
+      }
+    ],
+    "5.1 Install React Router and add the shared components": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074598608
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075665728
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075736190
+      }
+    ],
+    "5.2 Add the pages, layout and top bar": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074598923
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075736773
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075842511
+      }
+    ],
+    "5.3 Add the router, Providers and Auth placeholder, and wire the app": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074599237
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075843262
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076015092
+      }
+    ],
+    "5.4 Extend the test helper": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074599565
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076015627
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076144744
+      }
+    ],
+    "5.5 Write component tests for the shell": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074599793
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076145298
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076349399
+      }
+    ],
+    "6. Checkpoint: shell works": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074600107
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076350082
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076422361
+      }
+    ],
+    "7.1 Update the frontend documentation": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074600454
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076422745
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076496683
+      }
+    ],
+    "7.2 Run the full check chain on a clean copy": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074600800
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076496982
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076623254
+      }
+    ],
+    "7.3 Update backlog status for TK-16, TK-17 and TK-18": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074601113
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076623959
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076663100
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797074601400
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076663887
+      },
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076757932
+      }
+    ],
+    "1. TK-16: Material 3 theme": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075226196
+      }
+    ],
+    "3. TK-18: API client and query client": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797075618041
+      }
+    ],
+    "5. TK-17: App shell, providers and hash routes": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076349747
+      }
+    ],
+    "7. Documentation, verification and backlog status": [
+      {
+        "executionId": "9c0585bc-e2f6-4f11-bc51-83d36e35c392",
+        "chatSessionId": "sess_fc6fac46-7fc6-41b0-abb1-8fa3d07c8558",
+        "timestamp": 1797076663493
+      }
+    ]
+  }
+}

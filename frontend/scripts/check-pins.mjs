@@ -32,7 +32,12 @@ const rows = (text) =>
   text
     .split('\n')
     .filter((line) => line.startsWith('|'))
-    .map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()))
+    .map((line) =>
+      line
+        .split('|')
+        .slice(1, -1)
+        .map((cell) => cell.trim()),
+    )
     .filter((cells) => !cells.every((cell) => /^-+$/.test(cell)))
     .slice(1); // drop header
 
@@ -55,7 +60,9 @@ for (const [name, version] of Object.entries(installed)) {
   if (pinnedByPackage[name] === undefined) {
     errors.push(`design/tech.md: no pinned version for installed package ${name}`);
   } else if (pinnedByPackage[name] !== version) {
-    errors.push(`${name}: package.json has ${version}, design/tech.md pins ${pinnedByPackage[name]}`);
+    errors.push(
+      `${name}: package.json has ${version}, design/tech.md pins ${pinnedByPackage[name]}`,
+    );
   }
 }
 
