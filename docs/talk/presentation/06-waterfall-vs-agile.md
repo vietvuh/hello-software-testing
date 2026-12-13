@@ -14,4 +14,4 @@ Scrum:      [ refine ─ test ─ design ─ test ─ code ─ test ─ review �
 
 ---
 
-[← Previous](02-example-project.md) · [Agenda](AGENDA.md) · [Next →](04-testing-at-every-stage.md) · 3/19
+[← Previous](05-example-business.md) · [Agenda](AGENDA.md) · [Next →](07-testing-at-every-stage.md) · 6/22

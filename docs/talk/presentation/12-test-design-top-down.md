@@ -12,4 +12,4 @@ Accept a token only if it is signed by **our** tenant, for **our** API, and **no
 
 ---
 
-[← Previous](08-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](10-design-techniques.md) · 9/19
+[← Previous](11-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](13-design-techniques.md) · 12/22

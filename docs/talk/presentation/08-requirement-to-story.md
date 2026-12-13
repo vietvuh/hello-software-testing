@@ -25,4 +25,4 @@ Scenario: Valid Auth0 token
 
 ---
 
-[← Previous](04-testing-at-every-stage.md) · [Agenda](AGENDA.md) · [Next →](06-design-before-code.md) · 5/19
+[← Previous](07-testing-at-every-stage.md) · [Agenda](AGENDA.md) · [Next →](09-design-before-code.md) · 8/22

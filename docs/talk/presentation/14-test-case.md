@@ -18,4 +18,4 @@ result, priority. Someone else can run it without asking you.
 
 ---
 
-[← Previous](10-design-techniques.md) · [Agenda](AGENDA.md) · [Next →](12-execution-and-patterns.md) · 11/19
+[← Previous](13-design-techniques.md) · [Agenda](AGENDA.md) · [Next →](15-execution-and-patterns.md) · 14/22

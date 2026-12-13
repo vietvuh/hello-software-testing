@@ -4,8 +4,8 @@
 
 | # | Segment | Minutes |
 | --- | --- | --- |
-| 0 | Intro: who I am, what our team builds, a production-bug story | 3 |
-| 1 | Testing in the Agile delivery flow | 15 |
+| 0 | Why do we test? A go-live story, and our example app | 7 |
+| 1 | Testing in the Agile delivery flow | 11 |
 | 2 | Test design and test cases (+ test patterns) | 12 |
 | 3 | Automation testing with Playwright and k6, short demo | 10 |
 | 4 | Wrap-up, discussion and Q&A | 20 |
@@ -13,36 +13,39 @@
 
 If a part runs long, cut its examples, never the discussion block.
 
-## 0. Intro (3 min)
+## 0. Why do we test? (7 min)
 
-1. [A bug that reaches production](01-intro-production-bug.md)
-2. [Our running example: a "hello" app](02-example-project.md)
+1. [Go-live day: the building that could not get in](01-story-blocked-building.md)
+2. [Impact and root cause](02-story-impact-and-root-cause.md)
+3. [What is software testing, and why do we need it?](03-what-and-why.md)
+4. [The example for this course](04-example-overview.md)
+5. [What the example does](05-example-business.md)
 
-## 1. Testing in the Agile delivery flow (15 min)
+## 1. Testing in the Agile delivery flow (11 min)
 
-3. [Testing in the Agile delivery flow](03-waterfall-vs-agile.md)
-4. [Testing at every stage of a sprint](04-testing-at-every-stage.md)
-5. [From requirement to testable story](05-requirement-to-story.md)
-6. [Design is testable too](06-design-before-code.md)
-7. [Coding: unit tests belong to developers](07-unit-tests.md)
-8. [Test pyramid and traceability](08-pyramid-and-traceability.md)
+6. [Testing in the Agile delivery flow](06-waterfall-vs-agile.md)
+7. [Testing at every stage of a sprint](07-testing-at-every-stage.md)
+8. [From requirement to testable story](08-requirement-to-story.md)
+9. [Design is testable too](09-design-before-code.md)
+10. [Coding: unit tests belong to developers](10-unit-tests.md)
+11. [Test pyramid and traceability](11-pyramid-and-traceability.md)
 
 ## 2. Test design and test cases (12 min)
 
-9. [Test design, top-down](09-test-design-top-down.md)
-10. [Choosing cases: use techniques, do not guess](10-design-techniques.md)
-11. [Writing a test case, bottom-up from the AC](11-test-case.md)
-12. [Executing tests, and patterns that last](12-execution-and-patterns.md)
+12. [Test design, top-down](12-test-design-top-down.md)
+13. [Choosing cases: use techniques, do not guess](13-design-techniques.md)
+14. [Writing a test case, bottom-up from the AC](14-test-case.md)
+15. [Executing tests, and patterns that last](15-execution-and-patterns.md)
 
 ## 3. Automation testing (10 min)
 
-13. [Automation. Two tools, two questions](13-playwright.md)
-14. [E2E: what the user sees](14-playwright-e2e.md)
-15. [Performance with k6](15-performance-k6.md)
-16. [Live demo, then the CI gate](16-demo-and-ci.md)
+16. [Automation. Two tools, two questions](16-playwright.md)
+17. [E2E: what the user sees](17-playwright-e2e.md)
+18. [Performance with k6](18-performance-k6.md)
+19. [Live demo, then the CI gate](19-demo-and-ci.md)
 
 ## 4. Wrap-up, discussion and Q&A (20 min)
 
-17. [Your turn (6 minutes)](17-discussion-exercise.md)
-18. [Five takeaways](18-takeaways.md)
-19. [Career angle and Q&A](19-career-and-qa.md)
+20. [Your turn (6 minutes)](20-discussion-exercise.md)
+21. [Five takeaways](21-takeaways.md)
+22. [Career angle and Q&A](22-career-and-qa.md)

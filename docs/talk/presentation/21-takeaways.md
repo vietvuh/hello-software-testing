@@ -8,4 +8,4 @@
 
 ---
 
-[← Previous](17-discussion-exercise.md) · [Agenda](AGENDA.md) · [Next →](19-career-and-qa.md) · 18/19
+[← Previous](20-discussion-exercise.md) · [Agenda](AGENDA.md) · [Next →](22-career-and-qa.md) · 21/22

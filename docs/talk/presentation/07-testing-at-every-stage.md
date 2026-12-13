@@ -13,4 +13,4 @@ Next: one feature of our app, stage by stage.
 
 ---
 
-[← Previous](03-waterfall-vs-agile.md) · [Agenda](AGENDA.md) · [Next →](05-requirement-to-story.md) · 4/19
+[← Previous](06-waterfall-vs-agile.md) · [Agenda](AGENDA.md) · [Next →](08-requirement-to-story.md) · 7/22

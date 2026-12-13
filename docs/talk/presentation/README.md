@@ -46,16 +46,16 @@ then look at Playwright for functional and E2E testing and k6 for performance.
 ## Course map
 
 Start with the [agenda](AGENDA.md), or go straight to the
-[first slide](01-intro-production-bug.md). Each page is one slide, with links to the previous
+[first slide](01-story-blocked-building.md). Each page is one slide, with links to the previous
 and next one.
 
 | Part | Slides |
 | --- | --- |
-| Intro | [1](01-intro-production-bug.md), [2](02-example-project.md) |
-| 1. Testing in the Agile delivery flow | [3](03-waterfall-vs-agile.md) to [8](08-pyramid-and-traceability.md) |
-| 2. Test design and test cases | [9](09-test-design-top-down.md) to [12](12-execution-and-patterns.md) |
-| 3. Automation: Playwright and k6 | [13](13-playwright.md) to [16](16-demo-and-ci.md) |
-| Wrap-up, discussion and Q&A | [17](17-discussion-exercise.md) to [19](19-career-and-qa.md) |
+| 0. Why do we test? | [1](01-story-blocked-building.md) to [5](05-example-business.md) |
+| 1. Testing in the Agile delivery flow | [6](06-waterfall-vs-agile.md) to [11](11-pyramid-and-traceability.md) |
+| 2. Test design and test cases | [12](12-test-design-top-down.md) to [15](15-execution-and-patterns.md) |
+| 3. Automation: Playwright and k6 | [16](16-playwright.md) to [19](19-demo-and-ci.md) |
+| Wrap-up, discussion and Q&A | [20](20-discussion-exercise.md) to [22](22-career-and-qa.md) |
 
 ## Source material
 

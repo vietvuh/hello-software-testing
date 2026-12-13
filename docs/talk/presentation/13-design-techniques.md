@@ -21,4 +21,4 @@
 
 ---
 
-[← Previous](09-test-design-top-down.md) · [Agenda](AGENDA.md) · [Next →](11-test-case.md) · 10/19
+[← Previous](12-test-design-top-down.md) · [Agenda](AGENDA.md) · [Next →](14-test-case.md) · 13/22
