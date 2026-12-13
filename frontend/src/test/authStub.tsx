@@ -13,6 +13,7 @@ export const signedIn: AuthStubValue = {
   user: Object.assign(new User(), { sub: 'test|user' }),
   getAccessTokenSilently: (() =>
     Promise.resolve('test-access-token')) as Auth0ContextInterface['getAccessTokenSilently'],
+  getIdTokenClaims: () => Promise.resolve(undefined),
 };
 
 export function AuthStubProvider({

@@ -25,8 +25,8 @@ getIdTokenClaims() ──▶ exp ──────────▶   "Session ex
 ## Markup
 
 - Name: `h2`.
-- Rows: `<dl>` with `<dt id>` and `<dd aria-labelledby>`, so a test finds a value by role
-  `definition` and its label.
+- Rows: `<dl>` with `<dt id>` and, inside `<dd>`, a `role="group"` labelled by the `dt`, so a test
+  finds a value by role `group` and its label. A `dd` itself gets no accessible name in browsers.
 - Avatar: `<Avatar role="img" aria-label="Profile picture" src={pictureUrl} alt="">`. MUI falls
   back to its children (initials, else its person icon) when the image fails.
 - Expiry: `Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' })`.
