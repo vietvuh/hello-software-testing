@@ -21,4 +21,4 @@ Scenario: Enrol in a full course
 
 ---
 
-[← Previous](26-demo-and-ci.md) · [Agenda](AGENDA.md) · [Next →](28-takeaways.md) · 27/29
+[← Previous](24-demo-and-ci.md) · [Agenda](AGENDA.md) · [Next →](26-takeaways.md) · 25/27

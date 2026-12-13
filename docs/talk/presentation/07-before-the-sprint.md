@@ -10,8 +10,11 @@
 | Feature design, then test design | Dev team | UI, flows, API spec; what to test |
 | Backlog | Dev team | Implementation tasks, test cases, test tasks |
 
+**Design is testable too:** reviewing the UI, flows and API spec finds problems before any code
+exists. We come back to this in Part 2.
+
 The testing work is **in the backlog before the sprint starts**.
 
 ---
 
-[← Previous](06-testing-in-daily-work.md) · [Agenda](AGENDA.md) · [Next →](08-shared-understanding.md) · 7/29
+[← Previous](06-testing-in-daily-work.md) · [Agenda](AGENDA.md) · [Next →](08-shared-understanding.md) · 7/27

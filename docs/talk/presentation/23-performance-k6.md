@@ -34,4 +34,4 @@ export default function () {
 
 ---
 
-[← Previous](24-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](26-demo-and-ci.md) · 25/29
+[← Previous](22-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](24-demo-and-ci.md) · 23/27

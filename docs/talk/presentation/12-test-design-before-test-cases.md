@@ -1,4 +1,4 @@
-# Test design first, test cases second
+# Part 2: Test design first, test cases second
 
 The test design comes from the **feature requirements**, even though nothing is built yet.
 
@@ -15,4 +15,4 @@ The design answers **what** to test and **why**. The test cases answer **how**.
 
 ---
 
-[← Previous](08-shared-understanding.md) · [Agenda](AGENDA.md) · [Next →](10-example-marketplace-order.md) · 9/29
+[← Previous](11-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](13-design-before-code.md) · 12/27

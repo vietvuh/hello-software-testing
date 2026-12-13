@@ -23,4 +23,4 @@ Merge to main ─> build Docker image ─> push to ghcr.io
 
 ---
 
-[← Previous](25-performance-k6.md) · [Agenda](AGENDA.md) · [Next →](27-discussion-exercise.md) · 26/29
+[← Previous](23-performance-k6.md) · [Agenda](AGENDA.md) · [Next →](25-discussion-exercise.md) · 24/27

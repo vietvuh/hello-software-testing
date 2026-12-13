@@ -16,4 +16,4 @@ AC: a visitor or signed-in user sees the right top bar
 
 ---
 
-[← Previous](10-example-marketplace-order.md) · [Agenda](AGENDA.md) · [Next →](12-in-the-sprint.md) · 11/29
+[← Previous](08-shared-understanding.md) · [Agenda](AGENDA.md) · [Next →](10-in-the-sprint.md) · 9/27

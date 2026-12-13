@@ -14,8 +14,11 @@ Scenario: Greeting for a signed-in user
 
 If two people read a story in two ways, one of them will build or test the **wrong thing**.
 
+**Test design first, test cases second:** the team first decides **what** to test from the
+feature requirements, then writes the cases. More in Part 2.
+
 **No testable AC, no sprint.**
 
 ---
 
-[← Previous](07-before-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](09-test-design-before-test-cases.md) · 8/29
+[← Previous](07-before-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](09-test-cases-before-code.md) · 8/27

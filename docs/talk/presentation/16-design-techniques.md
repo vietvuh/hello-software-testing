@@ -21,4 +21,4 @@
 
 ---
 
-[← Previous](17-test-design-top-down.md) · [Agenda](AGENDA.md) · [Next →](19-test-case.md) · 18/29
+[← Previous](15-example-marketplace-order.md) · [Agenda](AGENDA.md) · [Next →](17-test-case.md) · 16/27

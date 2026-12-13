@@ -14,4 +14,4 @@ Thank you. The example is yours to read: [repository README](../../../README.md)
 
 ---
 
-[← Previous](28-takeaways.md) · [Agenda](AGENDA.md) · 29/29
+[← Previous](26-takeaways.md) · [Agenda](AGENDA.md) · 27/27

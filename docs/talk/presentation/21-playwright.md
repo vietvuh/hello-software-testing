@@ -1,4 +1,4 @@
-# Part 3: Automation. Two tools, two questions
+# Automation. Two tools, two questions
 
 | | Playwright | k6 |
 | --- | --- | --- |
@@ -20,4 +20,4 @@ test('TC-GREET-02 a request without a token is rejected @api', async ({ greeting
 
 ---
 
-[← Previous](22-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](24-playwright-e2e.md) · 23/29
+[← Previous](20-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](22-playwright-e2e.md) · 21/27

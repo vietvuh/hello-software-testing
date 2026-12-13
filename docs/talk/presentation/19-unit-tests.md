@@ -1,4 +1,4 @@
-# Coding: unit tests belong to developers
+# Part 3: Coding: unit tests belong to developers
 
 Some rules can only be tested inside the code. Example: **expiry with clock skew**
 ([TC-JWT-02](../../test/FT-9/unit-tests/TC-JWT-02-TK-56-clock-skew.md), skew = 60 s).
@@ -16,4 +16,4 @@ Some rules can only be tested inside the code. Example: **expiry with clock skew
 
 ---
 
-[← Previous](20-execution-and-patterns.md) · [Agenda](AGENDA.md) · [Next →](22-pyramid-and-traceability.md) · 21/29
+[← Previous](18-execution-and-patterns.md) · [Agenda](AGENDA.md) · [Next →](20-pyramid-and-traceability.md) · 19/27

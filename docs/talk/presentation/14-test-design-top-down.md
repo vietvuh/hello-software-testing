@@ -1,4 +1,4 @@
-# Part 2: Test design, top-down
+# Test design, top-down
 
 | Input | What QA derives | In our project |
 | --- | --- | --- |
@@ -12,4 +12,4 @@ Accept a token only if it is signed by **our** tenant, for **our** API, and **no
 
 ---
 
-[← Previous](16-design-before-code.md) · [Agenda](AGENDA.md) · [Next →](18-design-techniques.md) · 17/29
+[← Previous](13-design-before-code.md) · [Agenda](AGENDA.md) · [Next →](15-example-marketplace-order.md) · 14/27
