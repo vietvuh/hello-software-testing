@@ -35,6 +35,7 @@ docs/epics-and-stories/
     README.md                       the epic
     FT-<n>-<slug>.md                one file per feature (stories added inside or as ST files)
     FT-<n>-tasks/TK-<n>-<slug>.md   one file per task when a feature is broken down
+    FT-<n>-<slug>/BUG-<n>-<slug>.md one file per bug of a feature; its evidence in assets/
 ```
 
 Rules: IDs are global, never reused, never renumbered. Add new items at the end. Mark

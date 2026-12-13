@@ -140,3 +140,9 @@ Firefox: the silent-login cases pass. WebKit has not been run.
 - OQ-13: which third-party-cookie mitigation to use (custom domain, top-level redirect, or
   both)?
 - OQ-26: how long should the hint cookie live, compared with the Auth0 session lifetime?
+
+## Bugs
+
+| ID | Bug | Status |
+| --- | --- | --- |
+| [BUG-1](FT-13-silent-login/BUG-1-secured-login-times-out.md) | Login on the real tenant sometimes does not return to the app | Open |
