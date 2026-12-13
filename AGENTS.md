@@ -43,7 +43,7 @@ Read these before changing anything:
 | `.kiro/specs/<feature>/` | Kiro feature specs: `requirements.md`, `design.md`, `tasks.md` |
 | `.kiro/steering/` | `product.md`, `tech.md`, `design.md`, `testing.md` (always-on), `backend.md` (loaded for `backend/**`), `frontend.md` (loaded for `frontend/**`), `playwright.md` (loaded for `playwright/**`) |
 | `.github/workflows/` | `backend-pr.yml`, `backend-build.yml`, `frontend-pr.yml`, `frontend-build.yml` |
-| `docs/talk/` | Guest talk outline, `presentation/` (slides as Markdown pages, start at its `README.md`), `assets/` |
+| `docs/talk/` | Guest talk outline, `presentation/` (slides as Markdown pages, start at its `README.md`), `slides/` (the PowerPoint deck, built from those pages by `build_pptx.py`), `assets/` |
 | `docs/references/` | Reference guides used as design input (`Auth0-Getting-Started.md`, `backend-techstack-and-layout.md`) |
 | `docs/requirements/` | Requirements (REQ-*), decisions and open questions |
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |

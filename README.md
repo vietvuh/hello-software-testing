@@ -10,6 +10,8 @@ The talk outline, with its agenda, learning goals, examples and demo plan, is in
 The talk runs 60 minutes: testing in the Agile delivery flow, test design and test cases,
 then automation with Playwright and k6. This repository is the demo it uses.
 The slides are Markdown pages in [docs/talk/presentation/](docs/talk/presentation/README.md).
+A PowerPoint copy is built from them into [docs/talk/slides/](docs/talk/slides/) with
+`python3 docs/talk/slides/build_pptx.py` (needs `python-pptx` and `Pillow`).
 
 ## Why this repository exists
 
@@ -71,7 +73,7 @@ design in [`.kiro/steering/design.md`](.kiro/steering/design.md).
   steering/              product.md, tech.md, design.md: project-wide context for agents
 .github/workflows/       CI: backend-pr, backend-build, frontend-pr, frontend-build
 docs/
-  talk/                  the guest talk outline, presentation/ (slide pages) and assets/
+  talk/                  the guest talk outline, presentation/ (slide pages), slides/ (PowerPoint) and assets/
   requirements/          requirements, decisions and open questions (before epics)
   references/            external guides used as design references (e.g. Auth0 setup)
   epics-and-stories/     epics, features, stories and tasks
