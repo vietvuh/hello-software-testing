@@ -16,4 +16,4 @@ Manual or automated, every test run ends in one result the whole team can read.
 
 ---
 
-[← Previous](2_11-why-manual-testing.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](3_0-automation-testing.md) · 2.12
+[← Previous](2_12-why-manual-testing.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](3_0-automation-testing.md) · 2.13

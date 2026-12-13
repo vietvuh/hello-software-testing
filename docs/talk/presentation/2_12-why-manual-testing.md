@@ -20,4 +20,4 @@ A person can:
 
 ---
 
-[← Previous](2_10-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_12-test-report.md) · 2.11
+[← Previous](2_11-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_13-test-report.md) · 2.12

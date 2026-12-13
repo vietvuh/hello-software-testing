@@ -22,4 +22,4 @@ The [test case list](../../../playwright/test-cases/e2e/README.md) shows which s
 
 ---
 
-[← Previous](2_9-test-case-structure.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_11-why-manual-testing.md) · 2.10
+[← Previous](2_10-test-case-structure.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_12-why-manual-testing.md) · 2.11

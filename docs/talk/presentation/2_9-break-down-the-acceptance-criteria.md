@@ -18,4 +18,4 @@ All cases: [docs/test/FT-4/test-cases](../../test/FT-4/test-cases/)
 
 ---
 
-[← Previous](2_7-test-cases-from-feature-and-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_9-test-case-structure.md) · 2.8
+[← Previous](2_8-normal-abnormal-boundary.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_10-test-case-structure.md) · 2.9

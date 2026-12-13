@@ -17,4 +17,4 @@ functional and E2E, performance and load), so the system stays stable as it grow
 
 ---
 
-[← Previous](2_12-test-report.md) · [Agenda](AGENDA.md) · [Next →](3_1-why-automate.md) · 3
+[← Previous](2_13-test-report.md) · [Agenda](AGENDA.md) · [Next →](3_1-why-automate.md) · 3

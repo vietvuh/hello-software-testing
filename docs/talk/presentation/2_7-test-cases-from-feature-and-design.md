@@ -17,4 +17,4 @@ Each **arrow** and each kind of backend answer needs a test case.
 
 ---
 
-[← Previous](2_6-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_8-break-down-the-acceptance-criteria.md) · 2.7
+[← Previous](2_6-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_8-normal-abnormal-boundary.md) · 2.7

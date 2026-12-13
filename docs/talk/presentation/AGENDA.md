@@ -44,14 +44,15 @@ If a part runs long, cut its examples, never the discussion block.
 ### Test cases
 
 - 2.7 [Test cases: start from the feature and its design](2_7-test-cases-from-feature-and-design.md)
-- 2.8 [Break the Acceptance Criteria into test cases](2_8-break-down-the-acceptance-criteria.md)
-- 2.9 [The structure of a test case](2_9-test-case-structure.md)
+- 2.8 [Normal, abnormal and boundary cases](2_8-normal-abnormal-boundary.md)
+- 2.9 [Break the Acceptance Criteria into test cases](2_9-break-down-the-acceptance-criteria.md)
+- 2.10 [The structure of a test case](2_10-test-case-structure.md)
 
 ### Testing methods: automated and manual
 
-- 2.10 [From test case to automated test](2_10-from-test-case-to-automation.md)
-- 2.11 [Why manual testing still matters](2_11-why-manual-testing.md)
-- 2.12 [The output of testing: the test report](2_12-test-report.md)
+- 2.11 [From test case to automated test](2_11-from-test-case-to-automation.md)
+- 2.12 [Why manual testing still matters](2_12-why-manual-testing.md)
+- 2.13 [The output of testing: the test report](2_13-test-report.md)
 
 ## [3. Automation testing](3_0-automation-testing.md) (10 min)
 
