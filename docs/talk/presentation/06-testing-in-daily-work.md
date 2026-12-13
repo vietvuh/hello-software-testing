@@ -1,0 +1,19 @@
+# Part 1: How testing fits into real development work
+
+**Question:** in a real project, **when** does testing happen, and **who** does it?
+
+This session follows **Agile with Scrum**.
+
+```text
+Prepare the sprint  ─>  Work in the sprint  ─>  After the sprint
+   understand,            code, test,             keep looking,
+   design tests           log bugs                add test cases
+        ▲                                               │
+        └──────────────── back to the backlog ◄─────────┘
+```
+
+**Testing is part of all three**, not a step at the end.
+
+---
+
+[← Previous](05-example-business.md) · [Agenda](AGENDA.md) · [Next →](07-before-the-sprint.md) · 6/29

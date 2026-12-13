@@ -52,10 +52,10 @@ and next one.
 | Part | Slides |
 | --- | --- |
 | 0. Why do we test? | [1](01-story-blocked-building.md) to [5](05-example-business.md) |
-| 1. Testing in the Agile delivery flow | [6](06-waterfall-vs-agile.md) to [11](11-pyramid-and-traceability.md) |
-| 2. Test design and test cases | [12](12-test-design-top-down.md) to [15](15-execution-and-patterns.md) |
-| 3. Automation: Playwright and k6 | [16](16-playwright.md) to [19](19-demo-and-ci.md) |
-| Wrap-up, discussion and Q&A | [20](20-discussion-exercise.md) to [22](22-career-and-qa.md) |
+| 1. Testing in the Agile delivery flow | [6](06-testing-in-daily-work.md) to [15](15-after-the-sprint.md) |
+| 2. Test design and test cases | [16](16-design-before-code.md) to [20](20-execution-and-patterns.md) |
+| 3. Automation: Playwright and k6 | [21](21-unit-tests.md) to [26](26-demo-and-ci.md) |
+| Wrap-up, discussion and Q&A | [27](27-discussion-exercise.md) to [29](29-career-and-qa.md) |
 
 ## Source material
 

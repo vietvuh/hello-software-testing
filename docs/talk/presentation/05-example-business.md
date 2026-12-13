@@ -14,4 +14,4 @@
 
 ---
 
-[← Previous](04-example-overview.md) · [Agenda](AGENDA.md) · [Next →](06-waterfall-vs-agile.md) · 5/22
+[← Previous](04-example-overview.md) · [Agenda](AGENDA.md) · [Next →](06-testing-in-daily-work.md) · 5/29
