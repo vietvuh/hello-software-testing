@@ -23,4 +23,4 @@ feature requirements, then writes the cases. More in Part 2.
 
 ---
 
-[← Previous](07-before-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](09-test-cases-before-code.md) · 8/32
+[← Previous](07-before-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](09-test-cases-before-code.md) · 8/33

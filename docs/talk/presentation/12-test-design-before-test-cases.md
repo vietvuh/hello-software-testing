@@ -17,4 +17,4 @@ The design answers **what** to test and **why**. The test cases answer **how**.
 
 ---
 
-[← Previous](11-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](13-why-test-design-profile-page.md) · 12/32
+[← Previous](11-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](13-why-test-design-profile-page.md) · 12/33

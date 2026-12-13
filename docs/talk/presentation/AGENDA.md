@@ -51,19 +51,20 @@ If a part runs long, cut its examples, never the discussion block.
 
 21. [From test case to automated test](21-from-test-case-to-automation.md)
 22. [Why manual testing still matters](22-why-manual-testing.md)
+23. [The output of testing: the test report](23-test-report.md)
 
 ## 3. Automation testing (10 min)
 
-23. [Coding: unit tests belong to developers](23-unit-tests.md)
-24. [Test pyramid and traceability](24-pyramid-and-traceability.md)
-25. [Automation. Two tools, two questions](25-playwright.md)
-26. [E2E: what the user sees](26-playwright-e2e.md)
-27. [Test code patterns that last](27-test-code-patterns.md)
-28. [Performance with k6](28-performance-k6.md)
-29. [Live demo, then the CI gate](29-demo-and-ci.md)
+24. [Coding: unit tests belong to developers](24-unit-tests.md)
+25. [Test pyramid and traceability](25-pyramid-and-traceability.md)
+26. [Automation. Two tools, two questions](26-playwright.md)
+27. [E2E: what the user sees](27-playwright-e2e.md)
+28. [Test code patterns that last](28-test-code-patterns.md)
+29. [Performance with k6](29-performance-k6.md)
+30. [Live demo, then the CI gate](30-demo-and-ci.md)
 
 ## 4. Wrap-up, discussion and Q&A (20 min)
 
-30. [Your turn (6 minutes)](30-discussion-exercise.md)
-31. [Five takeaways](31-takeaways.md)
-32. [Career angle and Q&A](32-career-and-qa.md)
+31. [Your turn (6 minutes)](31-discussion-exercise.md)
+32. [Five takeaways](32-takeaways.md)
+33. [Career angle and Q&A](33-career-and-qa.md)

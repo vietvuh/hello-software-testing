@@ -10,4 +10,4 @@ Before the questions, here is what to take with you from this session.
 
 ---
 
-[← Previous](30-discussion-exercise.md) · [Agenda](AGENDA.md) · [Next →](32-career-and-qa.md) · 31/32
+[← Previous](31-discussion-exercise.md) · [Agenda](AGENDA.md) · [Next →](33-career-and-qa.md) · 32/33

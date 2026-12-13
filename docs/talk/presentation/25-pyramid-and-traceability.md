@@ -23,4 +23,4 @@ In microservices, API and contract tests usually pay off more than UI tests.
 
 ---
 
-[← Previous](23-unit-tests.md) · [Agenda](AGENDA.md) · [Next →](25-playwright.md) · 24/32
+[← Previous](24-unit-tests.md) · [Agenda](AGENDA.md) · [Next →](26-playwright.md) · 25/33

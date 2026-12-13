@@ -18,4 +18,4 @@ All cases: [docs/test/FT-4/test-cases](../../test/FT-4/test-cases/)
 
 ---
 
-[← Previous](18-test-cases-from-feature-and-design.md) · [Agenda](AGENDA.md) · [Next →](20-test-case-structure.md) · 19/32
+[← Previous](18-test-cases-from-feature-and-design.md) · [Agenda](AGENDA.md) · [Next →](20-test-case-structure.md) · 19/33

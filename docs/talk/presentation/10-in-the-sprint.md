@@ -13,4 +13,4 @@ Preparation is done and the sprint starts. This is what happens to each backlog 
 
 ---
 
-[← Previous](09-test-cases-before-code.md) · [Agenda](AGENDA.md) · [Next →](11-testing-does-not-stop.md) · 10/32
+[← Previous](09-test-cases-before-code.md) · [Agenda](AGENDA.md) · [Next →](11-testing-does-not-stop.md) · 10/33

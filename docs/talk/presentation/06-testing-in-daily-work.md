@@ -18,4 +18,4 @@ Prepare the sprint  ─>  Work in the sprint  ─>  After the sprint
 
 ---
 
-[← Previous](05-example-business.md) · [Agenda](AGENDA.md) · [Next →](07-before-the-sprint.md) · 6/32
+[← Previous](05-example-business.md) · [Agenda](AGENDA.md) · [Next →](07-before-the-sprint.md) · 6/33

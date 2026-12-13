@@ -36,4 +36,4 @@ export default function () {
 
 ---
 
-[← Previous](27-test-code-patterns.md) · [Agenda](AGENDA.md) · [Next →](29-demo-and-ci.md) · 28/32
+[← Previous](28-test-code-patterns.md) · [Agenda](AGENDA.md) · [Next →](30-demo-and-ci.md) · 29/33

@@ -17,4 +17,4 @@ Each **arrow** and each kind of backend answer needs a test case.
 
 ---
 
-[← Previous](17-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Next →](19-break-down-the-acceptance-criteria.md) · 18/32
+[← Previous](17-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Next →](19-break-down-the-acceptance-criteria.md) · 18/33

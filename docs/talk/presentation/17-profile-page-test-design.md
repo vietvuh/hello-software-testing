@@ -25,4 +25,4 @@ From [FT-11 test design](../../test/FT-11/test-design.md): group the token's pos
 
 ---
 
-[← Previous](16-test-design-template.md) · [Agenda](AGENDA.md) · [Next →](18-test-cases-from-feature-and-design.md) · 17/32
+[← Previous](16-test-design-template.md) · [Agenda](AGENDA.md) · [Next →](18-test-cases-from-feature-and-design.md) · 17/33

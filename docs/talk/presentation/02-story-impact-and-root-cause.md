@@ -25,4 +25,4 @@ The story did not end with blocked users. Here is what it cost, and why it happe
 
 ---
 
-[← Previous](01-story-blocked-building.md) · [Agenda](AGENDA.md) · [Next →](03-what-and-why.md) · 2/32
+[← Previous](01-story-blocked-building.md) · [Agenda](AGENDA.md) · [Next →](03-what-and-why.md) · 2/33

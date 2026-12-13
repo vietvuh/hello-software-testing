@@ -10,4 +10,4 @@ Automated tests are code too, so they need good habits to stay useful.
 
 ---
 
-[← Previous](26-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](28-performance-k6.md) · 27/32
+[← Previous](27-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](29-performance-k6.md) · 28/33
