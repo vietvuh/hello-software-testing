@@ -46,16 +46,16 @@ then look at Playwright for functional and E2E testing and k6 for performance.
 ## Course map
 
 Start with the [agenda](AGENDA.md), or go straight to the
-[first slide](01-story-blocked-building.md). Each page is one slide, with links to the previous
-and next one.
+[first section](0_0-why-do-we-test.md). Each section has a landing page that lists its slides. Each page
+links to the previous and next one.
 
-| Part | Slides |
+| Section | Slides |
 | --- | --- |
-| 0. Why do we test? | [1](01-story-blocked-building.md) to [5](05-example-business.md) |
-| 1. Testing in the Agile delivery flow | [6](06-testing-in-daily-work.md) to [11](11-testing-does-not-stop.md) |
-| 2. Test design and test cases | [12](12-test-design-before-test-cases.md) to [23](23-test-report.md) |
-| 3. Automation: Playwright and k6 | [24](24-unit-tests.md) to [30](30-demo-and-ci.md) |
-| Wrap-up, discussion and Q&A | [31](31-discussion-exercise.md) to [33](33-career-and-qa.md) |
+| [0. Why do we test?](0_0-why-do-we-test.md) | 0.1 to 0.5 |
+| [1. Testing in the Agile delivery flow](1_0-testing-in-agile-delivery.md) | 1.1 to 1.6 |
+| [2. Test design and test cases](2_0-test-design-and-test-cases.md) | 2.1 to 2.12 |
+| [3. Automation testing](3_0-automation-testing.md) | 3.1 to 3.7 |
+| [4. Wrap-up, discussion and Q&A](4_0-wrap-up.md) | 4.1 to 4.3 |
 
 ## Source material
 
