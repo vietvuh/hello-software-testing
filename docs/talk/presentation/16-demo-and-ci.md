@@ -1,0 +1,26 @@
+# Live demo, then the CI gate
+
+**Demo (about 5 minutes)**
+
+1. Start the app: `docker compose up --build`
+2. Run a Playwright E2E test headed, and watch it pass:
+
+   ```bash
+   cd playwright && npx playwright test -g TC-LAND-08 --project=e2e-public --headed
+   ```
+
+3. Break a locator, run again, open the report and the trace: `npm run report`
+4. Show the k6 summary (p95, error rate, thresholds) as a screenshot.
+
+**In CI** (the pipeline design for this project; workflows not committed yet)
+
+```text
+Pull request ─> unit tests + lint ─> Playwright ─> red? no merge
+Merge to main ─> build Docker image ─> push to ghcr.io
+```
+
+> Speaker note: record the demo beforehand as a backup. Take the k6 screenshot from a local run.
+
+---
+
+[← Previous](15-performance-k6.md) · [Agenda](AGENDA.md) · [Next →](17-discussion-exercise.md) · 16/19

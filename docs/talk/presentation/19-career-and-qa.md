@@ -1,0 +1,17 @@
+# Career angle and Q&A
+
+- **Roles:** QA engineer, SDET (software development engineer in test).
+- **Skills to build:** one programming language, Playwright, API testing, SQL, CI.
+- **Good developers test their own code.**
+
+**Questions to start with**
+
+- How much testing does a developer do compared with a QA engineer?
+- How do you decide what to automate?
+- Is AI changing how tests are written?
+
+Thank you. The example is yours to read: [repository README](../../../README.md).
+
+---
+
+[← Previous](18-takeaways.md) · [Agenda](AGENDA.md) · 19/19
