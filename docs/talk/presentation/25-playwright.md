@@ -1,5 +1,7 @@
 # Automation. Two tools, two questions
 
+For the upper levels, we use two tools. Each answers a different question.
+
 | | Playwright | k6 |
 | --- | --- | --- |
 | Question | "Does it work?" | "Does it still work under load?" |

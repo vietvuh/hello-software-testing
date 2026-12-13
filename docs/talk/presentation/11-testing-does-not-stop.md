@@ -1,5 +1,7 @@
 # Testing does not stop: bugs, new cases, and after the sprint
 
+A tested feature is not the end of testing. It goes on during and after the sprint.
+
 ```text
 Find  ─>  Record in backlog  ─>  Plan into a sprint  ─>  Fix  ─>  Test again
 ```

@@ -1,5 +1,7 @@
 # Part 3: Coding: unit tests belong to developers
 
+Now we move from how to design tests to how to automate them, starting closest to the code.
+
 Some rules can only be tested inside the code. Example: **expiry with clock skew**
 ([TC-JWT-02](../../test/FT-9/unit-tests/TC-JWT-02-TK-56-clock-skew.md), skew = 60 s).
 

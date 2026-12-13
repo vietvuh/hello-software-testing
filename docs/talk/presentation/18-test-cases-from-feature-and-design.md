@@ -1,5 +1,7 @@
 # Test cases: start from the feature and its design
 
+From the **feature specification** and the **test design**, we now define the **test cases**.
+
 **Feature** ([FT-4 landing page](../../epics-and-stories/EP-2-landing-page/FT-4-landing-page-top-bar-and-welcome.md)):
 a top bar with **Login**, and a welcome message from the backend.
 

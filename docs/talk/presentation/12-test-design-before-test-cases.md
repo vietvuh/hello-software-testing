@@ -1,5 +1,7 @@
 # Part 2: Test design first, test cases second
 
+In Part 1 we saw test design in the process. Now let's look at why it comes before test cases.
+
 The test design comes from the **feature requirements**, even though nothing is built yet.
 
 **Why not write test cases straight away?**

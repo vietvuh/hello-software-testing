@@ -1,5 +1,7 @@
 # Part 1: How testing fits into real development work
 
+We know why testing matters. Next: how it fits into the daily work of a development team.
+
 **Question:** in a real project, **when** does testing happen, and **who** does it?
 
 This session follows **Agile with Scrum**.

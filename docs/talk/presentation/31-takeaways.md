@@ -1,5 +1,7 @@
 # Five takeaways
 
+Before the questions, here is what to take with you from this session.
+
 1. Testing starts at the requirement, not after coding.
 2. No testable Acceptance Criteria, no Ready story.
 3. Design tests top-down from Epics; write cases bottom-up from AC.

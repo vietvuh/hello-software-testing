@@ -1,5 +1,7 @@
 # How do we write a test design?
 
+We have seen why we need a test design. Here are the steps to write one.
+
 One test design **per feature**, written from the requirements, before the code.
 
 | Step | Question to answer |

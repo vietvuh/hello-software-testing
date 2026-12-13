@@ -1,5 +1,7 @@
 # Before the sprint: from requirement to backlog
 
+Testing work starts before the sprint, while the requirements are turned into a backlog.
+
 <img src="../assets/SoftwareTesting-Agile.BeforeSprint.png" alt="The product owner's requirements go through business analysis and high level design, become epics, features and stories, then feature design and test design, and end in the backlog as implementation tasks, test cases and test tasks" width="960">
 
 | Step | Who | What comes out |

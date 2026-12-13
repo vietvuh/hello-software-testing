@@ -1,5 +1,7 @@
 # Design is testable too
 
+A test design is built on the feature design, and that design can be checked too. Here is the greeting API.
+
 Before coding, the team writes the **API contract** ([openapi.yaml](../../../backend/api/openapi.yaml)).
 
 | Request to `/greeting` | Status | Body |

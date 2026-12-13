@@ -1,5 +1,7 @@
 # What is software testing, and why do we need it?
 
+That story leads to the basic question of this session: what is testing, and why do it?
+
 **What:** checking that the software does what people need, and finding the risks **before**
 real users do.
 

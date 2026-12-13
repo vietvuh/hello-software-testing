@@ -1,5 +1,7 @@
 # Your turn (6 minutes)
 
+Now it is your turn to apply these ideas to a system you know: course enrolment.
+
 **Story:** *As a student, I want to enrol in a course so that it appears in my timetable.*
 
 ```gherkin

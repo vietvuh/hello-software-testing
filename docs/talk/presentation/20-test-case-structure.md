@@ -1,5 +1,7 @@
 # The structure of a test case
 
+We now have a list of test cases. Let's open one and see what is inside.
+
 [TC-LAND-01](../../test/FT-4/test-cases/TC-LAND-01-TK-54-visitor-sees-welcome.md):
 a visitor sees the top bar and the welcome message
 

@@ -1,5 +1,7 @@
 # Impact and root cause
 
+The story did not end with blocked users. Here is what it cost, and why it happened.
+
 ## Impact
 
 - The product was switched to **Maintenance** immediately, **on go-live day**.

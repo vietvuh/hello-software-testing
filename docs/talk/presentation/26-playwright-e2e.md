@@ -1,5 +1,7 @@
 # E2E: what the user sees
 
+An API test checks an answer. An end-to-end test checks what the user sees in the browser.
+
 [TC-LAND-08](../../test/FT-12/test-cases/TC-LAND-08-TK-62-greeting-shown.md): a signed-in
 user sees the greeting.
 

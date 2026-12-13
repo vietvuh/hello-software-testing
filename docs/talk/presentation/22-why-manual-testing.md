@@ -1,5 +1,7 @@
 # Why manual testing still matters
 
+Automation does not replace people. This is what a tester adds.
+
 An automated test checks **only what was designed**. It is fixed until someone changes it.
 
 A person can:

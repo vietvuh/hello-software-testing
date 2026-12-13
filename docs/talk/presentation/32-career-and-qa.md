@@ -1,5 +1,7 @@
 # Career angle and Q&A
 
+To finish, a few words on testing as a career, then your questions.
+
 - **Roles:** QA engineer, SDET (software development engineer in test).
 - **Skills to build:** one programming language, Playwright, API testing, SQL, CI.
 - **Good developers test their own code.**

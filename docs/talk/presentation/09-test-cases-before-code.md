@@ -1,6 +1,6 @@
 # Test cases are written before the code
 
-From the **AC** and the test design, the team writes test cases **before** development starts.
+Once the team agrees on the feature, it can plan the checks. From the **AC** and the test design, the team writes test cases **before** development starts.
 
 ```text
 AC: a visitor or signed-in user sees the right top bar

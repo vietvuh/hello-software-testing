@@ -1,5 +1,7 @@
 # Live demo, then the CI gate
 
+Let's watch the tests run, and see where they fit when code is merged.
+
 **Demo (about 5 minutes)**
 
 1. Start the app: `docker compose up --build`

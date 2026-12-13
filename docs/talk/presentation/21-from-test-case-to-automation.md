@@ -1,5 +1,7 @@
 # From test case to automated test
 
+Once a test case is written, we can run it by hand or turn it into code.
+
 Automate when three things are ready:
 
 1. The **test design** is clear.

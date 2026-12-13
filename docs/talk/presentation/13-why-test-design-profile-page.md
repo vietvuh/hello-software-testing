@@ -1,5 +1,7 @@
 # Why we need a test design: the Profile page
 
+Here is an example of why that order matters, using a page from our application.
+
 **The task looks easy:** "show the user's name and email on the Profile page."
 Its first Acceptance Criteria give three checks: the information is shown, a missing picture
 shows initials, and the raw token is not shown.

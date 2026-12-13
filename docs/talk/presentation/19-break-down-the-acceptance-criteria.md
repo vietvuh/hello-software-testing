@@ -1,5 +1,7 @@
 # Break the Acceptance Criteria into test cases
 
+With the feature and its states clear, we turn each Acceptance Criterion into test cases.
+
 | Acceptance criterion | Test cases | Type |
 | --- | --- | --- |
 | Visitor sees the welcome message | TC-LAND-01 | Positive |

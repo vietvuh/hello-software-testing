@@ -1,5 +1,7 @@
 # Performance with k6
 
+So far we checked that features work. Now we ask whether they still work when many users arrive.
+
 **Scenario:** everyone opens the app at 8:00 AM. Does `/hello` still answer quickly?
 
 > This script is an **illustration**: the k6 suite is not in the repository yet

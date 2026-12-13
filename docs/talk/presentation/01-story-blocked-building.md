@@ -1,5 +1,7 @@
 # Go-live day: the building that could not get in
 
+Let's start with a real production bug, to see why testing matters.
+
 **A true story from my own project, 2022**
 
 After **6 months** of development, we went live. The product had a protection against

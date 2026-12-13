@@ -1,5 +1,7 @@
 # A test design template
 
+To follow those steps in the same way for every feature, a team can use a template.
+
 ```text
 # Test design: <feature ID and name>
 Feature, tasks under test, requirements, test level

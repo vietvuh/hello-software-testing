@@ -1,5 +1,7 @@
 # What the example does
 
+Now that we have seen the parts, here is what a user can do with them.
+
 <img src="../assets/ExampleForTesting.png" alt="Landing page of Hello Software Testing with a welcome message and a Login button" width="640">
 
 | Page | Who | What happens |

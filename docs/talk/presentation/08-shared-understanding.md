@@ -1,5 +1,7 @@
 # First: the team agrees on the feature
 
+The first step of that preparation is not a test: it is a shared understanding.
+
 Before anyone writes code, the whole team must **understand** the feature and **agree** on it.
 
 Agreement is written as **Acceptance Criteria (AC)**. From our example app:

@@ -1,5 +1,7 @@
 # Test code patterns that last
 
+Automated tests are code too, so they need good habits to stay useful.
+
 - Arrange, Act, Assert (Given, When, Then)
 - Page Object Model
 - Fixtures and test data builders; independent, repeatable tests

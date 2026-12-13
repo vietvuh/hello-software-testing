@@ -1,5 +1,7 @@
 # In the sprint: code, test, record
 
+Preparation is done and the sprint starts. This is what happens to each backlog item.
+
 <img src="../assets/SoftwareTesting-Agile.OnSprint.png" alt="Backlog items are coded and tested; bugs that are found are recorded back into the backlog, and testing produces a test report" width="960">
 
 **The daily work**

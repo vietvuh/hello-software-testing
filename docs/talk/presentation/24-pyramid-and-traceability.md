@@ -1,5 +1,7 @@
 # Test pyramid and traceability
 
+Unit tests are one level of testing. This is how all the levels fit together.
+
 ```text
               /\
              /E2E\            few    browser journeys        (Playwright)
