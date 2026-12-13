@@ -65,7 +65,7 @@ issue in this repo and an item in the
 | [EP-2](EP-2-landing-page/README.md) | Landing page | Give every visitor a landing page with a top bar and a Login button, showing the welcome message served by the backend Welcome API. After login, it greets the user by name and the top bar shows Profile and Logout. | FT-4, FT-5, FT-12 | Done | [#5](https://github.com/vietvuh/hello-software-testing/issues/5) |
 | [EP-3](EP-3-environment-and-deployment/README.md) | Environment and deployment | Provide the environments the app runs in. For now local only: Docker Compose runs frontend and backend, and the Playwright and k6 tests run locally against it. | FT-6, FT-7 | Draft | [#6](https://github.com/vietvuh/hello-software-testing/issues/6) |
 | [EP-4](EP-4-authentication-and-authorization/README.md) | Authentication and authorization | Users sign in through Auth0 (Authorization Code flow with PKCE, tokens in memory), are signed in again automatically while their Auth0 session lasts, and the backend verifies every private API token with Auth0. | FT-8, FT-9, FT-13 | In progress | [#7](https://github.com/vietvuh/hello-software-testing/issues/7) |
-| [EP-5](EP-5-profile-page/README.md) | Profile page | Signed-in users see their user information from the Auth0 JWT on the Profile page; visitors who open it are redirected to the Login page. | FT-10, FT-11 | Draft | [#8](https://github.com/vietvuh/hello-software-testing/issues/8) |
+| [EP-5](EP-5-profile-page/README.md) | Profile page | Signed-in users see their user information from the Auth0 JWT on the Profile page; visitors who open it are redirected to the Login page. | FT-10, FT-11 | Done | [#8](https://github.com/vietvuh/hello-software-testing/issues/8) |
 
 ## Features
 
@@ -80,8 +80,8 @@ issue in this repo and an item in the
 | [FT-7](EP-3-environment-and-deployment/FT-7-run-tests-locally.md) | Run tests locally against the Compose stack | EP-3 | Draft | [#15](https://github.com/vietvuh/hello-software-testing/issues/15) |
 | [FT-8](EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | EP-4 | Done | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
 | [FT-9](EP-4-authentication-and-authorization/FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | EP-4 | Done | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
-| [FT-10](EP-5-profile-page/FT-10-profile-access-guard.md) | Profile access guard | EP-5 | Draft | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
-| [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Draft | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
+| [FT-10](EP-5-profile-page/FT-10-profile-access-guard.md) | Profile access guard | EP-5 | Done | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
+| [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Done | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
 | [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | Done | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 | [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | In progress | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
 | [FT-14](EP-1-initialize-project-structure/FT-14-playwright-project-layout.md) | Playwright project initialization and layout | EP-1 | In progress | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |

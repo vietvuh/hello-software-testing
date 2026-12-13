@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
 | Epic | EP-5 |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-18 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend |
 
@@ -60,8 +60,8 @@ Scenario: Token is not shown
 
 | ID | Task | Status |
 | --- | --- | --- |
-| [TK-66](FT-11-tasks/TK-66-profile-user-information.md) | Profile page: user information from the ID token (frontend) | In progress |
-| [TK-67](FT-11-tasks/TK-67-e2e-profile-user-information.md) | E2E tests with Playwright | In progress |
+| [TK-66](FT-11-tasks/TK-66-profile-user-information.md) | Profile page: user information from the ID token (frontend) | Done |
+| [TK-67](FT-11-tasks/TK-67-e2e-profile-user-information.md) | E2E tests with Playwright | Done |
 
 Test design: [docs/test/FT-11](../../test/FT-11/test-design.md).
 

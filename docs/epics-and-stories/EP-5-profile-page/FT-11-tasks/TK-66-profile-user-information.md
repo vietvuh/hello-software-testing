@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#99](https://github.com/vietvuh/hello-software-testing/issues/99) |
 | Feature | [FT-11](../FT-11-profile-user-information.md) |
-| Status | In progress |
+| Status | Done |
 | Requirements | REQ-APP-18 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-64 |
 | Estimate | M |

@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#98](https://github.com/vietvuh/hello-software-testing/issues/98) |
 | Feature | [FT-10](../FT-10-profile-access-guard.md) |
-| Status | In progress |
+| Status | Done |
 | Requirements | REQ-APP-22, REQ-TST-04, REQ-TST-07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-63, TK-64; for the secured cases also TK-27, TK-28 |
 | Estimate | M |

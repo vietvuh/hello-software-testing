@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
 | Epic | EP-5 |
-| Status | Draft |
+| Status | Done |
 | Requirements | REQ-APP-22 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, security |
 
@@ -61,8 +61,8 @@ Scenario: Return to Profile after login (proposed)
 
 | ID | Task | Status |
 | --- | --- | --- |
-| [TK-64](FT-10-tasks/TK-64-profile-access-guard.md) | Profile access guard and login from the landing page (frontend) | In progress |
-| [TK-65](FT-10-tasks/TK-65-e2e-profile-access-guard.md) | E2E tests with Playwright | In progress |
+| [TK-64](FT-10-tasks/TK-64-profile-access-guard.md) | Profile access guard and login from the landing page (frontend) | Done |
+| [TK-65](FT-10-tasks/TK-65-e2e-profile-access-guard.md) | E2E tests with Playwright | Done |
 
 Test design: [docs/test/FT-10](../../test/FT-10/test-design.md).
 

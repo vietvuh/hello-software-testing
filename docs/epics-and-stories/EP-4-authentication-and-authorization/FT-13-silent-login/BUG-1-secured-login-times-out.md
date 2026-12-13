@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#101](https://github.com/vietvuh/hello-software-testing/issues/101) |
 | Feature | [FT-13](../FT-13-silent-login.md); the login flow itself is [FT-8](../FT-8-frontend-login-with-auth0.md) |
 | Status | Open, cause not known |
 | Type | Intermittent failure; not yet confirmed as an application defect |
