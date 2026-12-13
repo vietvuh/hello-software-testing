@@ -25,7 +25,9 @@ Auth0 stub, the `returningVisitor` fixture, `ui/flows/` and the public and secur
 `silent-login.spec.ts`. Built in TK-63: the `greetingStub` and `signedIn` fixtures,
 `TopBar.profile()` and the public and secured `signed-in-landing.spec.ts`. Built in TK-65: the
 `ProfilePage` object, the `profilePage` fixture, `signInOnAuth0` in `ui/flows/` and the public and
-secured `profile-guard.spec.ts`. Still missing: the tests of the profile page content (TK-67).
+secured `profile-guard.spec.ts`. Built in TK-67: ID token claims in the Auth0 stub
+(`onTokenSuccess(claims)`, `signedIn(claims)`), the card locators of `ProfilePage` and the public and
+secured `profile.spec.ts`.
 
 ## Table of contents
 
@@ -123,15 +125,18 @@ playwright/
 │       │   ├── login.spec.ts       # Auth0 stubbed
 │       │   ├── silent-login.spec.ts  # Auth0 stubbed; also Firefox, WebKit
 │       │   ├── signed-in-landing.spec.ts  # Auth0 and /greeting stubbed
-│       │   └── profile-guard.spec.ts  # Auth0 stubbed
+│       │   ├── profile-guard.spec.ts  # Auth0 stubbed
+│       │   └── profile.spec.ts     # Auth0 stubbed, with ID token claims
 │       └── secured/                # signed-in user
 │           ├── login.spec.ts       # logs in through the app
 │           ├── silent-login.spec.ts  # also Firefox, WebKit
 │           ├── signed-in-landing.spec.ts
-│           └── profile-guard.spec.ts
+│           ├── profile-guard.spec.ts
+│           └── profile.spec.ts
 │
 ├── test-data/                      # static JSON payloads and files
-│   └── config/valid.json           # the valid config.json of the FT-2 test design
+│   ├── config/valid.json           # the valid config.json of the FT-2 test design
+│   └── images/pixel.png            # the profile picture of TC-PROF-03
 └── .auth/                          # generated at runtime, never committed
     ├── user.json                   # browser storageState
     └── tokens.json                 # access_token, expires_at
@@ -504,6 +509,12 @@ A test in a `secured/` folder that needs an anonymous browser overrides the sess
 ```ts
 test.use({ storageState: { cookies: [], origins: [] } });
 ```
+
+### Personal data in reports
+
+Secured specs turn off trace, video and screenshot, and compare the user's values as booleans so
+that no assertion prints them. `playwright.config.ts` also sets `PLAYWRIGHT_NO_COPY_PROMPT`:
+otherwise a failure writes a snapshot of the page to `error-context.md`.
 
 ## Adding a test case
 

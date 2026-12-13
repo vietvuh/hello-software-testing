@@ -8,7 +8,7 @@ import { ConfigErrorPage } from '../ui/pages/config-error.page';
 import { LandingPage } from '../ui/pages/landing.page';
 import { LoginPage } from '../ui/pages/login.page';
 import { ProfilePage } from '../ui/pages/profile.page';
-import { installAuth0Stub, type Auth0Stub } from './auth0.stub';
+import { installAuth0Stub, type Auth0Stub, type IdTokenClaims } from './auth0.stub';
 
 /** The shape of `/config.json`. Declared here, not imported from `frontend/`: black-box tests. */
 export interface FrontendConfig {
@@ -144,7 +144,7 @@ type UiFixtures = {
   /** Call before the first load: the browser then looks as if it had logged in before. */
   returningVisitor: () => Promise<void>;
   /** Call before the first load: the app then signs in silently with stub tokens. */
-  signedIn: () => Promise<void>;
+  signedIn: (claims?: IdTokenClaims) => Promise<void>;
   greetingStub: RouteStub;
   loginPage: LoginPage;
   profilePage: ProfilePage;
@@ -207,13 +207,13 @@ export const test = base.extend<UiFixtures>({
     await stub.release();
   },
   signedIn: async ({ returningVisitor, auth0Stub }, use) => {
-    await use(async () => {
+    await use(async (claims) => {
       await returningVisitor();
       auth0Stub.onSilentAuthorize((params) => ({
         state: params.get('state') ?? '',
         code: 'stub-code',
       }));
-      auth0Stub.onTokenSuccess();
+      auth0Stub.onTokenSuccess(claims);
     });
   },
   returningVisitor: async ({ context }, use) => {
