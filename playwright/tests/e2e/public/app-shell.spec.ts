@@ -9,7 +9,8 @@ test.describe('TC-SHELL-01 each known route shows its page inside the app layout
   const rows = [
     { route: '/', heading: welcomeMessage },
     { route: '/#/login', heading: 'Login' },
-    { route: '/#/profile', heading: 'Profile' },
+    // A visitor is sent on to the login page (FT-10).
+    { route: '/#/profile', heading: 'Login' },
   ];
 
   for (const { route, heading } of rows) {

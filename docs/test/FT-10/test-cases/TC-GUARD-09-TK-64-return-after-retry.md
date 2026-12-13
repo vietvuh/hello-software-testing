@@ -7,7 +7,7 @@
 | Related tasks | [TK-65](../../../epics-and-stories/EP-5-profile-page/FT-10-tasks/TK-65-e2e-profile-access-guard.md) (automation) |
 | Type | Negative |
 | Priority | Medium |
-| Automated test | Not yet: planned `playwright/tests/e2e/public/profile-guard.spec.ts` (`@e2e`) |
+| Automated test | `playwright/tests/e2e/public/profile-guard.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json`, `/hello`, `/greeting` and Auth0 are stubbed as in the [test design](../test-design.md#test-environment). No credentials are needed.
 
