@@ -17,4 +17,4 @@ The testing work is **in the backlog before the sprint starts**.
 
 ---
 
-[← Previous](06-testing-in-daily-work.md) · [Agenda](AGENDA.md) · [Next →](08-shared-understanding.md) · 7/33
+[← Previous](06-testing-in-daily-work.md) · [Agenda](AGENDA.md) · [Next →](08-shared-understanding.md) · 7/32

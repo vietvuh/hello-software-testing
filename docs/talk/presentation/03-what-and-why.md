@@ -15,4 +15,4 @@ Testing cannot prove there are **no** bugs. It lowers the risk, and tells you wh
 
 ---
 
-[← Previous](02-story-impact-and-root-cause.md) · [Agenda](AGENDA.md) · [Next →](04-example-overview.md) · 3/33
+[← Previous](02-story-impact-and-root-cause.md) · [Agenda](AGENDA.md) · [Next →](04-example-overview.md) · 3/32

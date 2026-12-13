@@ -26,4 +26,4 @@ Page guard (FT-10)     who is allowed to open the page
 
 ---
 
-[← Previous](12-test-design-before-test-cases.md) · [Agenda](AGENDA.md) · [Next →](14-design-before-code.md) · 13/33
+[← Previous](12-test-design-before-test-cases.md) · [Agenda](AGENDA.md) · [Next →](14-design-before-code.md) · 13/32

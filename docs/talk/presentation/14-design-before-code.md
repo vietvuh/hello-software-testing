@@ -14,4 +14,4 @@ Before coding, the team writes the **API contract** ([openapi.yaml](../../../bac
 
 ---
 
-[← Previous](13-why-test-design-profile-page.md) · [Agenda](AGENDA.md) · [Next →](15-how-to-write-a-test-design.md) · 14/33
+[← Previous](13-why-test-design-profile-page.md) · [Agenda](AGENDA.md) · [Next →](15-how-to-write-a-test-design.md) · 14/32

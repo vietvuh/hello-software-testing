@@ -19,4 +19,4 @@ users share one IP?"* could have changed the day.
 
 ---
 
-[← Previous](10-in-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](12-test-design-before-test-cases.md) · 11/33
+[← Previous](10-in-the-sprint.md) · [Agenda](AGENDA.md) · [Next →](12-test-design-before-test-cases.md) · 11/32

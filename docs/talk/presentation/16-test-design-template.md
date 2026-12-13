@@ -20,4 +20,4 @@ Real example: [landing page test design](../../test/FT-4/test-design.md)
 
 ---
 
-[← Previous](15-how-to-write-a-test-design.md) · [Agenda](AGENDA.md) · [Next →](17-choosing-test-cases.md) · 16/33
+[← Previous](15-how-to-write-a-test-design.md) · [Agenda](AGENDA.md) · [Next →](17-profile-page-test-design.md) · 16/32

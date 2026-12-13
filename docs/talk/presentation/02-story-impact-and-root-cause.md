@@ -23,4 +23,4 @@
 
 ---
 
-[← Previous](01-story-blocked-building.md) · [Agenda](AGENDA.md) · [Next →](03-what-and-why.md) · 2/33
+[← Previous](01-story-blocked-building.md) · [Agenda](AGENDA.md) · [Next →](03-what-and-why.md) · 2/32

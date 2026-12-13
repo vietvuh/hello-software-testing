@@ -15,6 +15,12 @@ From [FT-11 test design](../../test/FT-11/test-design.md): group the token's pos
 **Out of scope here:** who may open the page. That belongs to
 [FT-10](../../test/FT-10/test-design.md).
 
+**How we chose these cases**
+
+- **Group** similar inputs, one case each: picture present, missing, broken.
+- **Test the edges:** with a limit of, say, 100 requests, try 100 and 101.
+- **Follow the states:** after logout, is the data really gone?
+
 ---
 
-[← Previous](17-choosing-test-cases.md) · [Agenda](AGENDA.md) · [Next →](19-test-cases-from-feature-and-design.md) · 18/33
+[← Previous](16-test-design-template.md) · [Agenda](AGENDA.md) · [Next →](18-test-cases-from-feature-and-design.md) · 17/32
