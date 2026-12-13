@@ -12,6 +12,10 @@ const ui = {
   screenshot: 'only-on-failure' as const,
 };
 
+// Cookie rules differ per browser engine, so silent login also runs outside Chromium (FT-13).
+const otherBrowsers = Object.entries({ firefox: 'Desktop Firefox', webkit: 'Desktop Safari' });
+const silentLogin = '**/silent-login.spec.ts';
+
 export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -39,5 +43,22 @@ export default defineConfig({
       use: { ...ui, storageState: STORAGE_STATE },
       dependencies: ['setup'],
     },
+
+    // 4. The silent-login cases in the other engines.
+    ...otherBrowsers.flatMap(([browser, device]) => [
+      {
+        name: `e2e-public-${browser}`,
+        testDir: './tests/e2e/public',
+        testMatch: silentLogin,
+        use: { ...ui, ...devices[device] },
+      },
+      {
+        name: `e2e-auth-${browser}`,
+        testDir: './tests/e2e/secured',
+        testMatch: silentLogin,
+        use: { ...ui, ...devices[device] },
+        dependencies: ['setup'],
+      },
+    ]),
   ],
 });

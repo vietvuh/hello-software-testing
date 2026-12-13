@@ -40,7 +40,7 @@ state and no secrets, so it can be scaled or replaced freely.
 ## Dependencies
 
 - **Backend**: `GET /backend/v0/hello` (public), `GET /backend/v0/greeting` (Bearer).
-- **Auth0**: Universal Login, `/authorize`, `/oauth/token`, `/oidc/logout`, silent
+- **Auth0**: Universal Login, `/authorize`, `/oauth/token`, `/v2/logout`, silent
   authentication.
 - **Runtime config**: `/config.json`, provided per environment.
 

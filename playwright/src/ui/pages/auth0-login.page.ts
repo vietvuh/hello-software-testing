@@ -1,4 +1,14 @@
-import type { Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+
+/**
+ * Not fill(): Playwright writes the filled value into its reports and error messages, and both
+ * the password and the user name (an e-mail address) must stay out of them.
+ */
+const setValue = (field: Locator, text: string) =>
+  field.evaluate((input: HTMLInputElement, value) => {
+    input.value = value;
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }, text);
 
 // Auth0 Universal Login. Auth0 owns this page, so ids are used; adjust to the tenant's template.
 export class Auth0LoginPage {
@@ -8,15 +18,11 @@ export class Auth0LoginPage {
     const submit = this.page.getByRole('button', { name: /^(continue|log in)$/i });
     const passwordField = this.page.locator('#password');
 
-    await this.page.locator('#username').fill(username);
+    await setValue(this.page.locator('#username'), username);
     // "Identifier first" tenants ask for the password on a second page.
     if (!(await passwordField.isVisible())) await submit.click();
     await passwordField.waitFor();
-    // Not fill(): Playwright writes the typed value into its reports and error messages.
-    await passwordField.evaluate((input: HTMLInputElement, value) => {
-      input.value = value;
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    }, password);
+    await setValue(passwordField, password);
     await submit.click();
   }
 

@@ -4,9 +4,9 @@ Functional (API) tests for the backend and end-to-end (UI) tests for the whole a
 with [Playwright](https://playwright.dev) and TypeScript.
 
 > **Status:** scaffold with lint and format (TK-33, TK-34), the public API tests for health
-> (TK-35, TK-36), not-found paths and methods (TK-37, TK-38) and CORS (TK-39, TK-40), and the public FT-2 E2E tests (TK-41 to TK-45).
-> Still to come: the setup spec, the secured tests and the other E2E tests. Commands that need
-> those will not work until then.
+> (TK-35, TK-36), not-found paths and methods (TK-37, TK-38) and CORS (TK-39, TK-40), the E2E tests for FT-2 and FT-4 (TK-41 to
+> TK-45, TK-55), the greeting API tests (TK-57) and the login and logout tests (TK-59).
+> Still to come: the E2E tests of the signed-in pages and the profile page.
 
 ## Purpose
 
@@ -23,15 +23,15 @@ Each suite has **public** tests (no credentials) and **secured** tests (signed-i
 
 ## What is where
 
-| Path                                   | Contents                                                                                                   |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend                                                    |
-| [design/tech.md](design/tech.md)       | Stack, environment variables, configuration, lint and formatting                                           |
-| [design/design.md](design/design.md)   | Project layout, authentication, shared code, how to add a test                                             |
-| [test-cases/](test-cases/README.md)    | Which test case is automated where                                                                         |
-| `src/`                                 | Shared code: `config/`, `auth/`, API clients and fixtures, UI fixtures, Page Objects and assertions        |
-| `tests/`                               | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/`; only the public API and E2E specs exist so far |
-| `test-data/`                           | Static files: `config/valid.json`, the config the E2E tests stub                                           |
+| Path                                   | Contents                                                                                            |
+| -------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| [design/product.md](design/product.md) | Why Playwright, what it covers for backend and frontend                                             |
+| [design/tech.md](design/tech.md)       | Stack, environment variables, configuration, lint and formatting                                    |
+| [design/design.md](design/design.md)   | Project layout, authentication, shared code, how to add a test                                      |
+| [test-cases/](test-cases/README.md)    | Which test case is automated where                                                                  |
+| `src/`                                 | Shared code: `config/`, `auth/`, API clients and fixtures, UI fixtures, Page Objects and assertions |
+| `tests/`                               | `setup/`, `api/{public,secured}/`, `e2e/{public,secured}/`; one spec file per resource or page      |
+| `test-data/`                           | Static files: `config/valid.json`, the config the E2E tests stub                                    |
 
 ## Build
 
@@ -98,6 +98,25 @@ browser. In `playwright/`, after `npm ci`:
 
 Run both again after upgrading `@playwright/test`, because a new version can need a new
 browser build.
+
+### Firefox and WebKit
+
+Only the [silent-login tests](#e2e-tests-for-silent-login) also run in Firefox and WebKit,
+because cookie rules differ per browser. Skip this if you run Chromium only
+(`npm run test:e2e`). Otherwise, `npm test` needs all three browsers.
+
+1. Download the browsers. These are Playwright's own builds: a Firefox or Safari you installed
+   yourself is not used.
+
+   ```bash
+   npx playwright install firefox webkit
+   ```
+
+2. On Linux, including WSL, install their system libraries:
+
+   ```bash
+   sudo npx playwright install-deps firefox webkit
+   ```
 
 ### Browser does not start
 
@@ -182,6 +201,44 @@ npm run test:e2e:public
 `tests/e2e/public/landing.spec.ts` (TC-LAND-01 to 07), `app-shell.spec.ts` (TC-SHELL-01 to 05)
 and `theme.spec.ts` (TC-THEME-01) stub `GET /backend/v0/hello`, so they also need only the
 frontend and run with the same command. TC-THEME-02 is `Blocked`.
+
+### E2E tests for login and logout
+
+`tests/e2e/public/login.spec.ts` (TC-LOGIN-01 to 08) stubs Auth0, the backend and
+`config.json`, so it needs only the frontend.
+
+`tests/e2e/secured/login.spec.ts` (TC-LOGIN-09 to 11, TC-LOGOUT-01, 02) logs in on the real
+tenant through the app. It needs the frontend with its real `config.json`, the backend, the
+`AUTH0_*` values in `.env`, and in Auth0: `<APP_BASE_URL>/` as callback and logout URL, and
+**Allow Offline Access** on the API.
+
+```bash
+npx playwright test tests/e2e/secured/login.spec.ts --project=e2e-auth
+```
+
+### E2E tests for silent login
+
+`tests/e2e/public/silent-login.spec.ts` (TC-SILENT-01 to 09) stubs Auth0;
+`tests/e2e/secured/silent-login.spec.ts` (TC-SILENT-10 to 14) uses the real tenant, which also
+needs `<APP_BASE_URL>` as **Allowed Web Origin**. The frontend must include TK-60: rebuild a
+Docker Compose stack with `docker compose up -d --build frontend`.
+
+Both files also run in Firefox and WebKit, which need a download once (and on Linux
+`sudo npx playwright install-deps firefox webkit`):
+
+```bash
+npx playwright install firefox webkit
+```
+
+```bash
+npm run test:e2e:browsers
+```
+
+### E2E tests for the signed-in landing page
+
+`tests/e2e/public/signed-in-landing.spec.ts` (TC-LAND-08 to 15) stubs Auth0, `/greeting` and
+the rest, so it needs only the frontend. `tests/e2e/secured/signed-in-landing.spec.ts`
+(TC-LAND-16 to 18) uses the real tenant and backend. The frontend must include TK-62.
 
 ## Adding a test
 

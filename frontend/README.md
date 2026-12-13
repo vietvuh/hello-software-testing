@@ -6,9 +6,8 @@ theme) single-page app, served by nginx, that logs users in with Auth0 and calls
 > Status: in progress ([FT-2](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-2-frontend-application-layout.md),
 > TK-11 to TK-18 done). The Vite + React + TypeScript project installs, type-checks, builds,
 > formats, lints, tests and loads `/config.json` at start-up. It has a Material 3 theme with a
-> light/dark toggle, an app shell with a top bar, hash routes with placeholder pages, and an
-> API client with a TanStack Query client. Docker and login arrive with later FT-2 tasks and
-> later features; steps that need them are marked "works after <id>".
+> light/dark toggle, an app shell with a top bar, hash routes, login and logout with Auth0, and an
+> API client with a TanStack Query client. The other features arrive later; steps that need them are marked "works after <id>".
 
 ## Start here
 
@@ -124,18 +123,18 @@ nothing otherwise (CI, Docker).
 
 #### Code map
 
-| Folder         | What it holds                                                                            |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| `src/app/`     | `bootstrap.tsx`, `App.tsx`, `providers.tsx` (Config, Theme, Query, Router), `router.tsx` |
-| `src/theme/`   | Material 3 tokens, `createTheme`, component overrides, bundled Roboto                    |
-| `src/layouts/` | `AppLayout` with top bar, color scheme toggle and `<main>`                               |
-| `src/pages/`   | Placeholder pages (heading only)                                                         |
-| `src/api/`     | `client.ts` (fetch wrapper), `ApiError`, `queryClient.ts` (retry and cache defaults)     |
-| `src/auth/`    | Placeholder: FT-8 adds `Auth0Provider` here                                              |
+| Folder         | What it holds                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| `src/app/`     | `bootstrap.tsx`, `App.tsx`, `providers.tsx` (Config, Theme, Auth, Query, Router), `router.tsx` |
+| `src/theme/`   | Material 3 tokens, `createTheme`, component overrides, bundled Roboto                          |
+| `src/layouts/` | `AppLayout` with top bar, color scheme toggle and `<main>`                                     |
+| `src/pages/`   | Landing and login pages; Profile and Not found are a heading only                              |
+| `src/api/`     | `client.ts` (fetch wrapper), `ApiError`, `queryClient.ts` (retry and cache defaults)           |
+| `src/auth/`    | `AuthProvider` (Auth0, tokens in memory) and the silent login, failed-login redirect           |
 
 The theme follows the system light or dark preference and the toggle in the top bar
-switches it; the choice is not stored. A 401 from the backend is a normal `ApiError`; signing
-out on 401 comes with FT-12.
+switches it; the choice is not stored. A `401` from `/greeting` signs the user out in the app
+(FT-12).
 
 #### Tests
 
@@ -183,10 +182,10 @@ rest works after the features named below.
 
 1. Open http://localhost:5173: the welcome message from the backend appears (works after FT-4).
 2. Click **Login**, sign in with an Auth0 test user: you return to `/` with "Hello <name>"
-   (works after FT-8 and FT-12).
+   (for a database user the name can be the e-mail address).
 3. Click **Profile**: your name, email and picture (works after FT-11).
 4. Open a new tab on http://localhost:5173: you are signed in again without clicking (silent
-   login, works after FT-13).
+   login).
 5. **Logout**, then open http://localhost:5173/#/profile: you are sent to the Login page
    (works after FT-10).
 
@@ -203,8 +202,8 @@ rest works after the features named below.
 | "Configuration error" screen                                                    | `public/config.json` missing or invalid: the screen names the problem. Missing file under `pnpm dev` shows "is not valid JSON" (the dev server answers with `index.html`); run `cp public/config.json.tmp public/config.json` |
 | "Configuration error" screen with a 404 hint in Docker                          | The host path of the `config.json` mount does not exist, so Docker created a directory there and nginx returns `404`. Create the file (`cp public/config.json.tmp public/config.json`), remove the stray directory, and rerun |
 | Welcome message does not load (works after FT-4)                                | Backend not running, wrong `backendUrl`, or CORS not allowing `http://localhost:5173`                                                                                                                                         |
-| Auth0 says "Callback URL mismatch" (works after FT-8)                           | Add `http://localhost:5173` to the Auth0 application's allowed URLs                                                                                                                                                           |
-| Silent login never works (works after FT-13)                                    | Browser blocks third-party cookies; see FT-13 mitigations                                                                                                                                                                     |
+| Auth0 says "Callback URL mismatch"                                              | Add `http://localhost:5173` to the Auth0 application's allowed URLs                                                                                                                                                           |
+| Silent login never works                                                        | Browser blocks third-party cookies; see FT-13 mitigations                                                                                                                                                                     |
 
 ## Related
 

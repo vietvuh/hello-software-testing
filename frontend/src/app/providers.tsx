@@ -5,6 +5,7 @@ import { RouterProvider } from 'react-router/dom';
 import { createAppRouter } from './router';
 
 import { createQueryClient } from '@/api/queryClient';
+import { AuthProvider } from '@/auth/AuthProvider';
 import { ConfigProvider } from '@/config/ConfigContext';
 import type { AppConfig } from '@/config/schema';
 import { AppThemeProvider } from '@/theme/AppThemeProvider';
@@ -16,10 +17,11 @@ export function Providers({ config }: { config: AppConfig }) {
   return (
     <ConfigProvider config={config}>
       <AppThemeProvider>
-        {/* FT-8: Auth0Provider goes here, see src/auth/README.md */}
-        <QueryClientProvider client={queryClient}>
-          <RouterProvider router={router} />
-        </QueryClientProvider>
+        <AuthProvider>
+          <QueryClientProvider client={queryClient}>
+            <RouterProvider router={router} />
+          </QueryClientProvider>
+        </AuthProvider>
       </AppThemeProvider>
     </ConfigProvider>
   );

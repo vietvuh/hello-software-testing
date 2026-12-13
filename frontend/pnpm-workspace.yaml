@@ -1,3 +1,6 @@
 # pnpm 12 reads these settings from here, not from .npmrc (kept for npm and older pnpm).
 engineStrict: true
 saveExact: true
+# Dependency install scripts that must not run. Listing them keeps the install from failing.
+allowBuilds:
+  browser-tabs-lock: false

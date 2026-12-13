@@ -28,10 +28,10 @@ frontend/
     ├── app/
     │   ├── App.tsx              App({ config }) renders Providers
     │   ├── bootstrap.tsx        start(rootEl): loadConfig(), render <App config/> or ConfigErrorScreen
-    │   ├── providers.tsx        Providers: Config, Theme, (FT-8: Auth0), QueryClient, RouterProvider
+    │   ├── providers.tsx        Providers: Config, Theme, Auth, QueryClient, RouterProvider
     │   └── router.tsx           routes (lazy pages) and createAppRouter() (hash router)
     ├── config/                  schema.ts (Zod), ConfigError.ts, loadConfig.ts, ConfigContext.tsx, ConfigErrorScreen.tsx, tests
-    ├── auth/                    README.md placeholder now; Auth0Provider setup, useAuth helpers, RequireAuth guard (FT-8, FT-10, FT-13)
+    ├── auth/                    AuthProvider, silent login and failed-login redirect; RequireAuth guard later (FT-10)
     ├── theme/                   tokens.ts (seed color, M3 roles, type scale, radii), theme.ts (createTheme), components.ts (overrides), fonts.ts (bundled Roboto), AppThemeProvider.tsx
     ├── api/                     ApiError.ts, client.ts (fetch + backendUrl + bearer), useApiClient.ts, queryClient.ts
     ├── layouts/AppLayout/       AppLayout.tsx (top bar + <main> + <Outlet/>), TopBar.tsx, ColorSchemeToggle.tsx
@@ -64,14 +64,15 @@ Repo-level files used by the frontend: `.gitattributes` (LF) at the root,
    ```text
    ConfigProvider
    └── AppThemeProvider            ThemeProvider + CssBaseline
-       ├ - - - Auth0Provider       added by FT-8 (see src/auth/README.md), from config.idp.auth0
-       └── QueryClientProvider     one client per app lifetime (useState initializer)
-           └── RouterProvider      from react-router/dom; hash router from createAppRouter()
-               └── AppLayout       TopBar + <main> ErrorBoundary > Suspense > <Outlet/>
+       └── AuthProvider            Auth0Provider, from config.idp.auth0
+           └── QueryClientProvider one client per app lifetime (useState initializer)
+               └── RouterProvider  from react-router/dom; hash router from createAppRouter()
+                   └── AppLayout   LoginFailureRedirect + useSilentLoginFallback + TopBar + <main> ErrorBoundary > Suspense > <Outlet/>
    ```
 
-3. FT-8 and FT-13: the Auth0 SDK handles a login callback, or tries silent login when its
-   hint cookie exists. Pages wait for `isLoading` to finish before deciding visitor vs signed in.
+3. The Auth0 SDK handles a login callback, or runs the silent login when its hint cookie exists
+   (see "Login and logout"). Pages wait for `isLoading` to finish before deciding visitor vs
+   signed in.
 
 ## Routes
 
@@ -81,22 +82,63 @@ imported from `react-router/dom`.
 
 | Hash URL     | Route      | Page         | Heading     |
 | ------------ | ---------- | ------------ | ----------- |
-| `/`          | `/`        | LandingPage  | the welcome message (see below) |
+| `/`          | `/`        | LandingPage  | welcome message for visitors, greeting when signed in (see below) |
 | `/#/login`   | `/login`   | LoginPage    | `Login`     |
 | `/#/profile` | `/profile` | ProfilePage  | `Profile`   |
 | any other    | `*`        | NotFoundPage | `Not found` |
 
-The landing page shows the message of `GET /backend/v0/hello` (FT-4). The other pages are
-placeholders with a heading only; no page calls the identity provider yet (FT-8, FT-10). `AppLayout` renders the top bar (title, color scheme toggle,
-**Login** link to `/#/login`) above a `main` landmark. The page sits in an `ErrorBoundary`
+The landing page shows the message of `GET /backend/v0/hello` (FT-4). The login page starts the
+Auth0 login; Profile and Not found are a heading only (FT-10, FT-11). `AppLayout` renders the top bar (title, color scheme toggle,
+**Login** link to `/#/login`, or **Logout**
+when signed in) above a `main` landmark. The page sits in an `ErrorBoundary`
 keyed by the pathname, so the top bar stays visible on a render error and the next
 navigation recovers. A `Suspense` fallback shows `LoadingState` (`role="status"`, name
 "Loading content") while a lazy page loads. Tests build `createMemoryRouter(routes, …)` from
 the same `routes`.
 
+## Login and logout
+
+`auth/AuthProvider.tsx` configures `Auth0Provider` with `cacheLocation="memory"`,
+`useRefreshTokens`, `useRefreshTokensFallback` and a 10 s limit (DEC-34), so the flow is Authorization Code with PKCE and no token is stored. The
+SDK keeps the `state`, nonce and code verifier in `sessionStorage` during the redirect, and
+sets a hint cookie `auth0.<clientId>.is.authenticated` with no token in it.
+
+| Situation | Shown |
+| --- | --- |
+| SDK loading, or leaving for the full-page check | No Login or Logout button; landing and login show `LoadingState` |
+| Visitor | **Login** link in the top bar; **Login** button on `/#/login` |
+| Signed in | **Profile** and **Logout** in the top bar (DEC-32); `/` greets the user; `/#/login` goes to `/` |
+| Login failed | `/#/login` with "Login did not complete. Please try again." (DEC-33) |
+
+- Success: the SDK removes `code` and `state` from the address and the app is on `/`.
+- Failure (cancel, Auth0 error, wrong `state`, refused code): the SDK leaves the parameters
+  and sets `error`; `LoginFailureRedirect` removes them and goes to `/login`.
+- Logout calls `logout()` with `returnTo` the configured `redirectUri`; the SDK uses
+  Auth0's `/v2/logout`.
+- The SDK needs a secure origin (`https`, or `localhost`). On plain `http` on another host
+  it throws at start-up and the app does not render.
+
+### Silent login
+
+A reload or a new tab starts with no token. When the hint cookie exists, the SDK asks Auth0 for
+new ones with `prompt=none` in a hidden iframe (`useRefreshTokensFallback`), which works while
+the Auth0 session lasts. A visitor without the cookie causes no request.
+
+| Answer to the hidden check | Hint cookie | Then |
+| --- | --- | --- |
+| code | kept | Signed in |
+| `login_required` | removed by the SDK | `useSilentLoginFallback` does one full-page `prompt=none` |
+| `consent_required`, `interaction_required`, none in 10 s | kept | Visitor view |
+
+The full-page check covers browsers that block the Auth0 cookie in an iframe. It runs on `/`
+and `/#/login` only, and carries `appState {silent, from}`: if Auth0 refuses it,
+`LoginFailureRedirect` returns to that page with no message. It cannot loop, because the hint
+cookie is gone on the next load.
+
 ## Welcome message
 
-`features/welcome` holds the query and the component; `LandingPage` renders only the component.
+`features/welcome` holds the query and the component. `LandingPage` renders it for visitors,
+and `features/greeting` for signed-in users.
 
 | State | Shown |
 | --- | --- |
@@ -111,6 +153,21 @@ the same `routes`.
 - The alert never shows the status, the error code or the response text.
 - A request that never answers keeps the indicator: the client has no timeout.
 
+## Signed-in greeting
+
+`features/greeting` gets an access token with `getAccessTokenSilently()` and calls
+`GET /backend/v0/greeting`. The query key holds the user's `sub`, never the token.
+
+| State | Shown |
+| --- | --- |
+| Pending, retries included | `LoadingState` |
+| Success | The `message` as the `h1`, as plain text |
+| `401`, or the SDK answers `login_required` or `missing_refresh_token` | Sign out in the app, then the visitor view (DEC-35) |
+| Anything else | `Alert`: "Your greeting is not available right now. Please try again later." (DEC-36) |
+
+The sign-out is `logout({ openUrl: false })`: it clears the tokens and the hint cookie without
+leaving the app, and the cached greeting is removed. The Auth0 session stays (OQ-27).
+
 ## Data and auth flow
 
 - `api/client.ts`: `createApiClient(backendUrl).get<T>(path, { token, signal })` joins
@@ -123,12 +180,13 @@ the same `routes`.
   `ERR_UNEXPECTED_RESPONSE`, a 2xx body that is not JSON gives `ERR_INVALID_RESPONSE`, and a
   network or CORS failure gives `ERR_NETWORK` with no status. An aborted request rethrows the
   `AbortError` unchanged.
-- A 401 is an ordinary `ApiError`. The client does not sign the user out; **signing out on
-  401 is added in FT-12** (needs Auth0).
+- A 401 is an ordinary `ApiError`. The client does not sign the user out: the greeting
+  feature does (see "Signed-in greeting").
 - Query defaults (`api/queryClient.ts`, `createQueryClient()`): `staleTime` 60 s,
   `refetchOnWindowFocus: false`, and `retry: shouldRetry`: no retry for a 4xx `ApiError`;
   network errors and 5xx retry at most 2 times.
-- Landing: visitor → `useQuery(['hello'])` (FT-4); signed in → `useQuery(['greeting'])` (FT-12).
+- Landing: visitor → `useQuery(['hello'])` (FT-4); signed in → `useQuery(['greeting', sub])`
+  (FT-12). Both read the body with `api/readMessage.ts`.
 - Profile: `RequireAuth` guard → redirect to `/#/login` when signed out (FT-10); claims from
   `useAuth0().user` (FT-11).
 
@@ -205,8 +263,8 @@ host). `worker-src blob:` is needed by the Auth0 SDK's token worker.
 - Component tests with `renderWithProviders()` and MSW handlers for `/config.json`,
   `/backend/v0/hello` and `/backend/v0/greeting`; Auth0 state stubbed at the provider.
 - `renderWithProviders(ui, { config, route, fullApp, auth })` wraps `ConfigProvider` →
-  `AppThemeProvider` → `AuthStubProvider` (signed out, no network; replaced by an Auth0 mock
-  in FT-8) → `QueryClientProvider` (fresh client per call, retries off) → a memory router
+  `AppThemeProvider` → `AuthStubProvider` (fills the SDK's context; signed out by default, option `auth`,
+  no network) → `QueryClientProvider` (fresh client per call, retries off) → a memory router
   starting at `route` (default `/`). With `fullApp: true` it renders the real `routes` and
   ignores `ui`.
 - `src/test/matchMedia.ts` stubs `window.matchMedia` for jsdom; `setSystemColorScheme('dark')`

@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
 | Epic | EP-4 |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-15, 19; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, security |
 | Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) §5 |
@@ -33,7 +33,8 @@ with PKCE. Tokens stay in memory. The user can log out.
 Implementation: `@auth0/auth0-react` with `cacheLocation: "memory"` and
 `useRefreshTokens: true` (see `design.md`).
 
-Out of scope: the greeting and signed-in top bar (FT-12), the Profile page (EP-5), and
+Out of scope: the greeting and the Profile link in the signed-in top bar (FT-12; the
+**Logout** button is part of this feature, DEC-32), the Profile page (EP-5), and
 automatic sign-in from an existing Auth0 session on page load (FT-13).
 
 ## Feature acceptance criteria
@@ -80,6 +81,15 @@ Scenario: Logout
 - Keep tokens in memory and refresh silently.
 - Logout.
 
+## Tasks
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-58](FT-8-tasks/TK-58-frontend-login-with-auth0.md) | Login and logout with Auth0, starting from the landing page | TK-17, TK-54 | M | In progress |
+| [TK-59](FT-8-tasks/TK-59-e2e-login-logout.md) | E2E tests: login and logout | TK-41, TK-58 | M | In progress |
+
+Test design: [docs/test/FT-8](../../test/FT-8/test-design.md).
+
 ## Test focus
 
 - State transition: visitor → redirecting → signed in → logged out; error branch.
@@ -92,4 +102,5 @@ Scenario: Logout
 
 ## Open questions
 
-- OQ-10: button label "Login" or "Login with Auth0"?
+- OQ-10: button label "Login" or "Login with Auth0"? (current reading: "Login")
+- OQ-25: logout through `/oidc/logout` or the SDK's `/v2/logout`?

@@ -77,12 +77,12 @@ issue in this repo and an item in the
 | [FT-5](EP-2-landing-page/FT-5-backend-welcome-api.md) | Backend Welcome API | EP-2 | Draft | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
 | [FT-6](EP-3-environment-and-deployment/FT-6-local-environment-docker-compose.md) | Local environment with Docker Compose | EP-3 | Draft | [#14](https://github.com/vietvuh/hello-software-testing/issues/14) |
 | [FT-7](EP-3-environment-and-deployment/FT-7-run-tests-locally.md) | Run tests locally against the Compose stack | EP-3 | Draft | [#15](https://github.com/vietvuh/hello-software-testing/issues/15) |
-| [FT-8](EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | EP-4 | Draft | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
+| [FT-8](EP-4-authentication-and-authorization/FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | EP-4 | In progress | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
 | [FT-9](EP-4-authentication-and-authorization/FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | EP-4 | In progress | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
 | [FT-10](EP-5-profile-page/FT-10-profile-access-guard.md) | Profile access guard | EP-5 | Draft | [#18](https://github.com/vietvuh/hello-software-testing/issues/18) |
 | [FT-11](EP-5-profile-page/FT-11-profile-user-information.md) | Show user information from the JWT | EP-5 | Draft | [#19](https://github.com/vietvuh/hello-software-testing/issues/19) |
-| [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | Draft | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
-| [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | Draft | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
+| [FT-12](EP-2-landing-page/FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | EP-2 | In progress | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
+| [FT-13](EP-4-authentication-and-authorization/FT-13-silent-login.md) | Silent login with an existing Auth0 session | EP-4 | In progress | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
 | [FT-14](EP-1-initialize-project-structure/FT-14-playwright-project-layout.md) | Playwright project initialization and layout | EP-1 | In progress | [#53](https://github.com/vietvuh/hello-software-testing/issues/53) |
 
 ## Not yet defined

@@ -18,7 +18,12 @@ spec with `tests/api/secured/greeting.spec.ts`. Built in TK-41 to TK-45: `ui.fix
 `configStub` fixture, the `TopBar`, `AppShellPage` and `ConfigErrorPage` objects, the
 `expectConfigError` assertion, `test-data/config/valid.json`, `relativeLuminance`
 (`ui/color.ts`) and the FT-2 E2E specs (config, app shell, theme). Built in TK-55: the
-`helloStub` fixture, the `LandingPage` object and `tests/e2e/public/landing.spec.ts`. Still missing: the other Page Objects and the secured E2E tests. The code for those is the pattern
+`helloStub` fixture, the `LandingPage` object and `tests/e2e/public/landing.spec.ts`. Built in TK-59: the Auth0 stub
+(`fixtures/auth0.stub.ts`), the `auth0Stub`, `secondVisitor` and `loginPage` fixtures, the `LoginPage`
+object and the public and secured `login.spec.ts`. Built in TK-61: hidden-request answers in the
+Auth0 stub, the `returningVisitor` fixture, `ui/flows/` and the public and secured
+`silent-login.spec.ts`. Built in TK-63: the `greetingStub` and `signedIn` fixtures,
+`TopBar.profile()` and the public and secured `signed-in-landing.spec.ts`. Still missing: the Profile page object and tests. The code for those is the pattern
 to follow when they are built; adjust selectors to what the app and the Auth0 pages really
 render.
 
@@ -69,6 +74,7 @@ playwright/
 │   │   │   ├── greeting.client.ts
 │   │   │   ├── cors.client.ts      # preflight(path, origin)
 │   │   │   └── path.client.ts      # any method, the path is the test data
+│   │   ├── flows/                  # steps shared by specs: logIn, browserStorage
 │   │   ├── assertions/             # checks shared by specs
 │   │   │   ├── cors.ts             # expectNoCorsAllowHeaders
 │   │   │   ├── not-found.ts        # expectNotFound: the 404 ERR_NOT_FOUND response
@@ -91,6 +97,7 @@ playwright/
 │   │       └── config-error.ts     # expectConfigError: the error screen, nothing of the app
 │   └── fixtures/
 │       ├── api.fixture.ts          # publicApi, tokens, typed clients, pathClient
+│       ├── auth0.stub.ts           # a stand-in Auth0 tenant for the public E2E tests
 │       ├── ui.fixture.ts           # page objects, configStub, helloStub, validConfig
 │       └── second-backend.fixture.ts  # startBackend: a backend with its own settings
 │
@@ -112,8 +119,14 @@ playwright/
 │       │   ├── config.spec.ts
 │       │   ├── config-errors.spec.ts
 │       │   ├── theme.spec.ts
-│       │   └── landing.spec.ts
+│       │   ├── landing.spec.ts
+│       │   ├── login.spec.ts       # Auth0 stubbed
+│       │   ├── silent-login.spec.ts  # Auth0 stubbed; also Firefox, WebKit
+│       │   └── signed-in-landing.spec.ts  # Auth0 and /greeting stubbed
 │       └── secured/                # signed-in user
+│           ├── login.spec.ts       # logs in through the app
+│           ├── silent-login.spec.ts  # also Firefox, WebKit
+│           ├── signed-in-landing.spec.ts
 │           └── profile.spec.ts
 │
 ├── test-data/                      # static JSON payloads and files
@@ -162,12 +175,33 @@ tests/setup/auth.setup.ts
   7. save .auth/user.json    (Auth0 session cookies)           -> for e2e-auth
 ```
 
-- The password is set on the field with `evaluate`, not `fill`: Playwright writes filled values
+- The user name and password are set on their fields with `evaluate`, not `fill`: Playwright writes filled values
   into reports and error messages. The `setup` project records no trace or screenshot.
 - `tests/api/secured/` reads the tokens through the `tokens` fixture.
 - The suite does not refresh tokens. When one has expired, run again.
 
-What this means for E2E tests, once FT-8 and FT-13 exist:
+The login and logout tests (FT-8) do not use this session. They start with an empty
+`storageState` and log in through the app, with trace, video and screenshot off. The public
+login tests use `auth0.stub.ts`, which is installed on the browser context because the SDK
+calls `/oauth/token` from a web worker.
+
+The silent-login tests (FT-13) add two things. A returning visitor is one cookie, the SDK's hint
+(`returningVisitor()`). The stub answers the hidden `/authorize` request
+(`response_mode=web_message`) with `onSilentAuthorize`, and can leave it open with `holdSilent`.
+Log in and storage reading live in `src/ui/flows/`, shared with the login tests.
+
+A public test gets a signed-in user with `signedIn()` (hint cookie, silent answer, stub
+tokens), and must stub `/greeting` too (`greetingStub`): the real backend rejects a stub token,
+and the app then signs out. The greeting request is preflighted, so the route stubs answer
+`OPTIONS`.
+
+Typing into Auth0 uses `evaluate`, not `fill`, for the user name as well as the password:
+filled values appear in the reports.
+
+The SDK writes `appState.returnTo` into the address after a callback: TC-SILENT-08 checks the
+final URL for that reason.
+
+What this means for the other E2E tests, now that silent login (FT-13) exists:
 
 - `user.json` holds cookies only, no app tokens. The app signs in again by itself through
   **silent login** (FT-13). The "is authenticated" hint cookie of the SDK is set by the app,

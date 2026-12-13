@@ -8,6 +8,7 @@ import { AppLayout } from './AppLayout';
 
 import { ConfigProvider } from '@/config/ConfigContext';
 import { AppThemeProvider } from '@/theme/AppThemeProvider';
+import { AuthStubProvider } from '@/test/authStub';
 import { renderWithProviders } from '@/test/utils';
 import { validConfig, welcomeMessage } from '@/test/mocks/handlers';
 
@@ -25,7 +26,9 @@ function renderRoutes(children: RouteObject[], initialEntries = ['/']) {
   return render(
     <ConfigProvider config={validConfig}>
       <AppThemeProvider>
-        <RouterProvider router={router} />
+        <AuthStubProvider>
+          <RouterProvider router={router} />
+        </AuthStubProvider>
       </AppThemeProvider>
     </ConfigProvider>,
   );
@@ -70,7 +73,9 @@ describe('AppLayout', () => {
     render(
       <ConfigProvider config={validConfig}>
         <AppThemeProvider>
-          <RouterProvider router={router} />
+          <AuthStubProvider>
+            <RouterProvider router={router} />
+          </AuthStubProvider>
         </AppThemeProvider>
       </ConfigProvider>,
     );

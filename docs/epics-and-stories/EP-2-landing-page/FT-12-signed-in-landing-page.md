@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 | Epic | EP-2 |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-03, 16, 17 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, backend |
 
@@ -55,6 +55,18 @@ Scenario: Rejected token
 - Greeting API success response.
 - Landing page shows greeting when signed in.
 - Signed-in top bar with Profile and Logout.
+
+## Tasks
+
+The backend part (scope 1) is implemented and tested (TC-GREET-01 to 10), so both tasks are
+about the frontend.
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-62](FT-12-tasks/TK-62-signed-in-landing-page.md) | Signed-in landing page: greeting and Profile button | TK-58, TK-60 | M | In progress |
+| [TK-63](FT-12-tasks/TK-63-e2e-signed-in-landing-page.md) | E2E tests: signed-in landing page | TK-61, TK-62 | M | In progress |
+
+Test design: [docs/test/FT-12](../../test/FT-12/test-design.md).
 
 ## Test focus
 

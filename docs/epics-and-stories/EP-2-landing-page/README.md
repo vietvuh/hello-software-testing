@@ -27,7 +27,7 @@ frontend, backend and their contract.
 | --- | --- | --- | --- |
 | [FT-4](FT-4-landing-page-top-bar-and-welcome.md) | Landing page with top bar and welcome message | Done   | [#12](https://github.com/vietvuh/hello-software-testing/issues/12) |
 | [FT-5](FT-5-backend-welcome-api.md) | Backend Welcome API | Done   | [#13](https://github.com/vietvuh/hello-software-testing/issues/13) |
-| [FT-12](FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | Draft | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
+| [FT-12](FT-12-signed-in-landing-page.md) | Signed-in landing page with personal greeting | In progress | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 
 ## Risks and non-functional needs
 

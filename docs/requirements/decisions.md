@@ -33,6 +33,11 @@
 | DEC-29 | 2026-12-12 | Token checks: 60 seconds of clock skew on `exp` and `nbf`; the `Bearer` scheme ignores letter case; an empty `Authorization` header counts as a missing token; a token without `sub` is illegal. | Agreed | REQ-APP-04, 05, 21, TK-56 |
 | DEC-30 | 2026-12-12 | Signed-in Playwright tests log in with the Authorization Code flow and PKCE driven by the `setup` project itself: it opens Auth0 `/authorize`, fills in Universal Login, reads the code from the redirect and exchanges it at `/oauth/token`. The frontend is not needed, so API tests do not wait for FT-8. It replaces the "through the app" part of DEC-25. E2E tests of login still go through the app (FT-8). | Agreed | REQ-TST-07, OQ-07, TK-57 |
 | DEC-31 | 2026-12-13 | The user's name reaches the access token in the claim `full-name`, added by an Auth0 post-login Action. `/greeting` answers `Hello <full-name>`, or `Hello <sub>` when the claim is absent or empty. | Agreed | REQ-APP-07, FT-12, TK-27 |
+| DEC-32 | 2026-12-13 | FT-8 adds the **Logout** button: a signed-in user's top bar shows Logout instead of Login. FT-12 adds the Profile link and the greeting. | Proposed | REQ-APP-19, FT-8, FT-12 |
+| DEC-33 | 2026-12-13 | Every failed login (cancel, Auth0 error, `state` mismatch, refused code exchange) shows on the login page "Login did not complete. Please try again." with no technical details. | Proposed | REQ-APP-15, FT-8 |
+| DEC-34 | 2026-12-13 | A silent login that gets no answer is given up after 10 seconds (the SDK default is 60), and the visitor view is shown. | Proposed | REQ-APP-23, FT-13 |
+| DEC-35 | 2026-12-13 | When `/greeting` answers `401`, the app signs the user out locally (no redirect to Auth0) and shows the visitor view. | Proposed | REQ-APP-16, FT-12 |
+| DEC-36 | 2026-12-13 | When `/greeting` fails in any other way, the landing page shows "Your greeting is not available right now. Please try again later." with no technical details, and the user stays signed in. | Proposed | REQ-APP-16, FT-12 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
@@ -49,4 +54,8 @@
 | OQ-21 | Auth0 tenant name and region (sets `AUTH0_DOMAIN`). | Not decided. | REQ-APP-06 |
 | OQ-23 | How large is the clock-skew allowance for `exp` and `nbf` (FT-9 says "small")? | Answered: 60 seconds (DEC-29). | REQ-APP-21, FT-9 |
 | OQ-24 | Is a lower-case `bearer` scheme accepted, and is an empty `Authorization` header a missing or an illegal token? | Answered: `bearer` is accepted and an empty header counts as missing (DEC-29). | REQ-APP-04, 05 |
+| OQ-25 | FT-8 says logout ends the session through `/oidc/logout`; `logout()` of the Auth0 React SDK calls `/v2/logout`. Which one? | Use the SDK default: checked in TK-58, `/v2/logout` ends the Auth0 session and returns to `/`. | REQ-APP-19, FT-8 |
+| OQ-26 | The SDK hint cookie expires after one day. Should it last as long as the Auth0 session (`sessionCheckExpiryDays`)? | Keep the default until the tenant session lifetime is decided. | REQ-APP-23, FT-13 |
+| OQ-27 | Should a rejected token also end the Auth0 session? With DEC-35 the next click on **Login** signs in again without a password. | Keep the Auth0 session. | REQ-APP-16, FT-12 |
+| OQ-28 | For database users the `full-name` claim is the e-mail address, so the greeting shows it. Is that the intended name? | Show what the API sends. | REQ-APP-07, FT-12, TK-27 |
 | OQ-22 | May `CORS_ALLOWED_ORIGINS` be the wildcard `*`? | Answered: no, it is rejected at start-up (DEC-26). | REQ-APP-24 |

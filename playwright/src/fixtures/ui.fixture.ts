@@ -6,6 +6,8 @@ import { TopBar } from '../ui/components/top-bar';
 import { AppShellPage } from '../ui/pages/app-shell.page';
 import { ConfigErrorPage } from '../ui/pages/config-error.page';
 import { LandingPage } from '../ui/pages/landing.page';
+import { LoginPage } from '../ui/pages/login.page';
+import { installAuth0Stub, type Auth0Stub } from './auth0.stub';
 
 /** The shape of `/config.json`. Declared here, not imported from `frontend/`: black-box tests. */
 export interface FrontendConfig {
@@ -77,6 +79,11 @@ async function installRouteStub(
 
   await page.route(url, async (route) => {
     const request = route.request();
+    // The preflight of a request with an Authorization header. It is not one of the app's calls.
+    if (request.method() === 'OPTIONS') {
+      await route.fulfill({ status: 204, headers });
+      return;
+    }
     requests.push({ method: request.method(), url: request.url(), headers: request.headers() });
     if (held) {
       pending.push(route);
@@ -116,7 +123,29 @@ async function installRouteStub(
 /** The message the `/hello` stub answers with unless a test sets another. */
 export const welcomeMessage = 'Welcome to Hello Testing';
 
+/** The message the `/greeting` stub answers with unless a test sets another. */
+export const greetingMessage = 'Hello Test Student';
+
+/** A visitor in another browser context, with its own Auth0 stub. */
+export interface Visitor {
+  loginPage: LoginPage;
+  auth0Stub: Auth0Stub;
+}
+
+const appOrigin = () => new URL(env.appBaseUrl).origin;
+
+const stubAuth0 = (page: Page) =>
+  installAuth0Stub(page.context(), validConfig.idp.auth0.domain, appOrigin());
+
 type UiFixtures = {
+  auth0Stub: Auth0Stub;
+  secondVisitor: Visitor;
+  /** Call before the first load: the browser then looks as if it had logged in before. */
+  returningVisitor: () => Promise<void>;
+  /** Call before the first load: the app then signs in silently with stub tokens. */
+  signedIn: () => Promise<void>;
+  greetingStub: RouteStub;
+  loginPage: LoginPage;
   configStub: RouteStub;
   helloStub: RouteStub;
   landingPage: LandingPage;
@@ -145,6 +174,52 @@ export const test = base.extend<UiFixtures>({
     );
     await use(stub);
     await stub.release();
+  },
+  // Fails the test if the app asked the tenant for something the test did not arrange.
+  auth0Stub: async ({ page }, use) => {
+    const stub = await stubAuth0(page);
+    await use(stub);
+    expect(stub.unexpected, 'unexpected requests to Auth0').toEqual([]);
+  },
+  secondVisitor: async ({ browser }, use) => {
+    const context = await browser.newContext({ baseURL: env.appBaseUrl });
+    const page = await context.newPage();
+    await installRouteStub(page, '**/config.json', { status: 200, body: validConfig });
+    const auth0Stub = await stubAuth0(page);
+    await use({ loginPage: new LoginPage(page), auth0Stub });
+    expect(auth0Stub.unexpected, 'unexpected requests to Auth0').toEqual([]);
+    await context.close();
+  },
+  // `/greeting` on any host. The request has an Authorization header, so CORS must allow it.
+  greetingStub: async ({ page }, use) => {
+    const stub = await installRouteStub(
+      page,
+      '**/backend/v0/greeting',
+      { status: 200, body: { message: greetingMessage } },
+      {
+        'Access-Control-Allow-Origin': appOrigin(),
+        'Access-Control-Allow-Headers': 'Authorization',
+      },
+    );
+    await use(stub);
+    await stub.release();
+  },
+  signedIn: async ({ returningVisitor, auth0Stub }, use) => {
+    await use(async () => {
+      await returningVisitor();
+      auth0Stub.onSilentAuthorize((params) => ({
+        state: params.get('state') ?? '',
+        code: 'stub-code',
+      }));
+      auth0Stub.onTokenSuccess();
+    });
+  },
+  returningVisitor: async ({ context }, use) => {
+    const name = `auth0.${validConfig.idp.auth0.clientId}.is.authenticated`;
+    await use(() => context.addCookies([{ name, value: 'true', url: env.appBaseUrl }]));
+  },
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
   },
   landingPage: async ({ page }, use) => {
     await use(new LandingPage(page));
