@@ -1,4 +1,6 @@
-# The Profile page test design
+# Example: The Profile page test design
+
+> This is an **example of a test design**, following the template on the previous slide.
 
 From [FT-11 test design](../../test/FT-11/test-design.md): group the token's possible contents.
 

@@ -39,7 +39,7 @@ If a part runs long, cut its examples, never the discussion block.
 14. [Design is testable too](14-design-before-code.md)
 15. [How do we write a test design?](15-how-to-write-a-test-design.md)
 16. [A test design template](16-test-design-template.md)
-17. [The Profile page test design](17-profile-page-test-design.md)
+17. [Example: The Profile page test design](17-profile-page-test-design.md)
 
 ### Test cases
 
