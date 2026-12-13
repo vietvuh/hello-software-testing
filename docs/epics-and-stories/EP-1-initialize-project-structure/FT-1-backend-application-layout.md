@@ -94,7 +94,7 @@ has its own description and acceptance criteria.
 
 | ID | Task | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-1](FT-1-tasks/TK-1-backend-tech-stack.md) | Define the backend tech stack in detail | — | S | In progress | [#22](https://github.com/vietvuh/hello-software-testing/issues/22) |
+| [TK-1](FT-1-tasks/TK-1-backend-tech-stack.md) | Define the backend tech stack in detail | — | S | Done | [#22](https://github.com/vietvuh/hello-software-testing/issues/22) |
 | [TK-2](FT-1-tasks/TK-2-openapi-spec.md) | Write the OpenAPI spec for all listed APIs | TK-1 | M | Done | [#23](https://github.com/vietvuh/hello-software-testing/issues/23) |
 | [TK-3](FT-1-tasks/TK-3-scaffold-echo-server.md) | Scaffold the Go module and Echo server | TK-1 | M | Done | [#24](https://github.com/vietvuh/hello-software-testing/issues/24) |
 | [TK-4](FT-1-tasks/TK-4-error-model-and-not-found.md) | Shared error model and not-found handling | TK-3 | S | Done | [#25](https://github.com/vietvuh/hello-software-testing/issues/25) |

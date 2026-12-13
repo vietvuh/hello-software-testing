@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
 | Epic | EP-4 |
-| Status | In progress |
+| Status | Done |
 | Requirements | REQ-APP-02, 04, 05, 06, 21 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, security |
 | Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) §5.5, §6.3 |
@@ -74,8 +74,8 @@ A technical feature, so it breaks down directly into tasks.
 
 | Task | Title | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-56](FT-9-tasks/TK-56-backend-oidc-jwt-verification.md) | Backend OIDC integration with Auth0: protect private APIs | TK-4, TK-31, TK-52 | M | In progress | — |
-| [TK-57](FT-9-tasks/TK-57-playwright-tests-jwt-verification.md) | Playwright end-to-end tests for JWT verification | TK-56 | M | In progress | — |
+| [TK-56](FT-9-tasks/TK-56-backend-oidc-jwt-verification.md) | Backend OIDC integration with Auth0: protect private APIs | TK-4, TK-31, TK-52 | M | Done | [#86](https://github.com/vietvuh/hello-software-testing/issues/86) |
+| [TK-57](FT-9-tasks/TK-57-playwright-tests-jwt-verification.md) | Playwright end-to-end tests for JWT verification | TK-56 | M | Done | [#87](https://github.com/vietvuh/hello-software-testing/issues/87) |
 
 ## Test focus
 

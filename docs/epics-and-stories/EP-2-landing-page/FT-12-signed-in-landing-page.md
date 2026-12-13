@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#20](https://github.com/vietvuh/hello-software-testing/issues/20) |
 | Epic | EP-2 |
-| Status | In progress |
+| Status | Done |
 | Requirements | REQ-APP-03, 16, 17 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, backend |
 
@@ -63,8 +63,8 @@ about the frontend.
 
 | ID | Task | Depends on | Estimate | Status |
 | --- | --- | --- | --- | --- |
-| [TK-62](FT-12-tasks/TK-62-signed-in-landing-page.md) | Signed-in landing page: greeting and Profile button | TK-58, TK-60 | M | In progress |
-| [TK-63](FT-12-tasks/TK-63-e2e-signed-in-landing-page.md) | E2E tests: signed-in landing page | TK-61, TK-62 | M | In progress |
+| [TK-62](FT-12-tasks/TK-62-signed-in-landing-page.md) | Signed-in landing page: greeting and Profile button | TK-58, TK-60 | M | Done |
+| [TK-63](FT-12-tasks/TK-63-e2e-signed-in-landing-page.md) | E2E tests: signed-in landing page | TK-61, TK-62 | M | Done |
 
 Test design: [docs/test/FT-12](../../test/FT-12/test-design.md).
 

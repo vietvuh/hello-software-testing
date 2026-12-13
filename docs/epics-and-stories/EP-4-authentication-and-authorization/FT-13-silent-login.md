@@ -106,7 +106,7 @@ Scenario: Tokens stay in memory
 
 | ID | Task | Depends on | Estimate | Status |
 | --- | --- | --- | --- | --- |
-| [TK-60](FT-13-tasks/TK-60-silent-login.md) | Silent login on the landing and login pages | TK-58 | M | In progress |
+| [TK-60](FT-13-tasks/TK-60-silent-login.md) | Silent login on the landing and login pages | TK-58 | M | Done |
 | [TK-61](FT-13-tasks/TK-61-e2e-silent-login.md) | E2E tests: silent login | TK-59, TK-60 | M | In progress |
 
 Test design: [docs/test/FT-13](../../test/FT-13/test-design.md). Until FT-12 adds the greeting,

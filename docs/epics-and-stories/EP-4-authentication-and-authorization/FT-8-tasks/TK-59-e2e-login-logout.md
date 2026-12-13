@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#89](https://github.com/vietvuh/hello-software-testing/issues/89) |
 | Feature | [FT-8](../FT-8-frontend-login-with-auth0.md) |
-| Status | In progress: all cases automated, not merged |
+| Status | Done |
 | Requirements | REQ-APP-15, REQ-APP-19, REQ-NFR-01, REQ-TST-04, REQ-TST-07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-41, TK-58; for the secured cases also TK-25, TK-26, TK-28 |
 | Estimate | M |

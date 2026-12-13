@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#91](https://github.com/vietvuh/hello-software-testing/issues/91) |
 | Feature | [FT-13](../FT-13-silent-login.md) |
-| Status | In progress: all cases automated, not merged; WebKit not run |
+| Status | In progress: all cases automated and merged; WebKit not run |
 | Requirements | REQ-APP-23, REQ-NFR-01, REQ-TST-04, REQ-TST-07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-59, TK-60; for the secured cases also TK-26, TK-28 |
 | Estimate | M |

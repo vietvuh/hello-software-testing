@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#84](https://github.com/vietvuh/hello-software-testing/issues/84) |
 | Feature | [FT-4](../FT-4-landing-page-top-bar-and-welcome.md) |
 | Status | Done |
 | Requirements | REQ-APP-11, REQ-APP-13, REQ-APP-14 ([docs/requirements](../../../requirements/README.md)) |

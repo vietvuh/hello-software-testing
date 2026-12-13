@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#82](https://github.com/vietvuh/hello-software-testing/issues/82) |
 | Feature | [FT-5](../FT-5-backend-welcome-api.md) |
 | Status | Done |
 | Requirements | REQ-APP-01, REQ-APP-09, REQ-APP-24 ([docs/requirements](../../../requirements/README.md)) |
