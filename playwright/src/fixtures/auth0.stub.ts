@@ -17,8 +17,11 @@ export interface Auth0Stub {
   onAuthorize(answer: (params: URLSearchParams) => CallbackParams): void;
   /** Answer `POST /oauth/token`. Without it the request is unexpected. */
   onToken(status: number, body: unknown): void;
-  /** Answer `POST /oauth/token` with tokens the SDK accepts for the last `/authorize`. */
-  onTokenSuccess(): void;
+  /**
+   * Answer `POST /oauth/token` with tokens the SDK accepts for the last `/authorize`. `claims`
+   * are added to the ID token, replacing the default ones of the same name.
+   */
+  onTokenSuccess(claims?: IdTokenClaims): void;
   /** Answer the hidden request. Without it, and without a hold, the request is unexpected. */
   onSilentAuthorize(answer: (params: URLSearchParams) => CallbackParams): void;
   /** Leave hidden requests unanswered until `releaseSilent()`. */
@@ -26,11 +29,13 @@ export interface Auth0Stub {
   releaseSilent(): Promise<void>;
 }
 
+export type IdTokenClaims = Record<string, unknown>;
+
 /** The access token `onTokenSuccess` hands out. */
 export const STUB_ACCESS_TOKEN = 'stub-access-token';
 
 /** An ID token the SPA SDK accepts. It does not check the signature. */
-function idToken(domain: string, authorize: URLSearchParams): string {
+function idToken(domain: string, authorize: URLSearchParams, extra: IdTokenClaims): string {
   const now = Math.floor(Date.now() / 1000);
   const part = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
   const claims = {
@@ -40,6 +45,7 @@ function idToken(domain: string, authorize: URLSearchParams): string {
     nonce: authorize.get('nonce'),
     iat: now,
     exp: now + 3600,
+    ...extra,
   };
   return `${part({ alg: 'RS256', typ: 'JWT' })}.${part(claims)}.stub-signature`;
 }
@@ -126,13 +132,13 @@ export async function installAuth0Stub(
     onToken(status, body) {
       tokenAnswer = { status, body: () => body };
     },
-    onTokenSuccess() {
+    onTokenSuccess(claims = {}) {
       tokenAnswer = {
         status: 200,
         body: () => ({
           access_token: STUB_ACCESS_TOKEN,
           refresh_token: 'stub-refresh-token',
-          id_token: idToken(domain, lastAuthorize),
+          id_token: idToken(domain, lastAuthorize, claims),
           expires_in: 3600,
           token_type: 'Bearer',
         }),

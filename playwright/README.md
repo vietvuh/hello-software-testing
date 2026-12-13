@@ -7,7 +7,7 @@ with [Playwright](https://playwright.dev) and TypeScript.
 > (TK-35, TK-36), not-found paths and methods (TK-37, TK-38) and CORS (TK-39, TK-40), the E2E tests for FT-2 and FT-4 (TK-41 to
 > TK-45, TK-55), the greeting API tests (TK-57) and the login and logout tests (TK-59).
 > The signed-in landing page (TK-61, TK-63) and the profile access guard (TK-65) are covered too.
-> Still to come: the E2E tests of the profile page content.
+> So is the profile page content (TK-67).
 
 ## Purpose
 

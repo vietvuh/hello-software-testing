@@ -88,7 +88,8 @@ imported from `react-router/dom`.
 | any other    | `*`        | NotFoundPage | `Not found` |
 
 The landing page shows the message of `GET /backend/v0/hello` (FT-4). The login page starts the
-Auth0 login; Profile and Not found are a heading only (FT-11). Profile is a child of the
+Auth0 login; Not found is a heading only. Profile shows the user's card (FT-11, see "Profile
+card") and is a child of the
 `RequireAuth` route (see "Profile guard"). `AppLayout` renders the top bar (title, color scheme toggle,
 **Login** link to `/#/login`, or **Logout**
 when signed in) above a `main` landmark. The page sits in an `ErrorBoundary`
@@ -159,6 +160,23 @@ A login started from that redirect comes back to the profile page (DEC-37):
 `LoginFailureRedirect` keeps the path for the next attempt. A refused code exchange or a wrong
 `state` carries no `appState`, so the next login ends on `/`.
 
+## Profile card
+
+`features/profile` shows who is signed in, from the ID token (FT-11, DEC-39). No backend call.
+
+| Item | Source | Missing or blank (DEC-40) |
+| --- | --- | --- |
+| Picture, named "Profile picture" | `picture`, `https` only | initials, or a person icon without a name; also when it does not load |
+| Heading (`h2`) | `name` | `Not provided` |
+| Email, with `Verified` / `Not verified` | `email`, `email_verified` | `Not provided`; no badge |
+| Nickname, User ID | `nickname`, `sub` | `Not provided` |
+| Session expires | `exp` of `getIdTokenClaims()` | `Not provided` |
+
+`toProfile()` turns `useAuth0().user` into these values; anything that is not a non-blank string
+counts as missing. `useSessionExpiry()` returns only the date: the claims object also holds the
+raw token. Each value is a `role="group"` named by its `dt`, because browsers give a `dd` no
+accessible name.
+
 ## Welcome message
 
 `features/welcome` holds the query and the component. `LandingPage` renders it for visitors,
@@ -211,7 +229,7 @@ leaving the app, and the cached greeting is removed. The Auth0 session stays (OQ
   network errors and 5xx retry at most 2 times.
 - Landing: visitor → `useQuery(['hello'])` (FT-4); signed in → `useQuery(['greeting', sub])`
   (FT-12). Both read the body with `api/readMessage.ts`.
-- Profile: `RequireAuth` guard (see "Profile guard"); claims from `useAuth0().user` (FT-11).
+- Profile: `RequireAuth` guard (see "Profile guard"), then the card (see "Profile card").
 
 ## Material 3 theme
 

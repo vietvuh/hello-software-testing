@@ -146,6 +146,7 @@ Follow [.kiro/steering/testing.md](.kiro/steering/testing.md). In short:
 | Feature | `FT-<n>` | `FT-2` |
 | Story | `ST-<n>` | `ST-5` |
 | Task | `TK-<n>` | `TK-12` |
+| Bug | `BUG-<n>` | `BUG-1` |
 | Test case | `TC-<AREA>-<nn>` | `TC-GREET-02` |
 
 ### API contract

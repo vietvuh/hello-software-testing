@@ -3,6 +3,10 @@ import { defineConfig, devices } from '@playwright/test';
 import { STORAGE_STATE } from './src/auth/auth.paths';
 import { env } from './src/config/env';
 
+// On a failure Playwright writes a snapshot of the page to `error-context.md`, also with traces
+// and screenshots off. A signed-in page holds the user's name and e-mail address, so it is off.
+process.env.PLAYWRIGHT_NO_COPY_PROMPT = '1';
+
 const api = { baseURL: env.apiBaseUrl };
 
 const ui = {
