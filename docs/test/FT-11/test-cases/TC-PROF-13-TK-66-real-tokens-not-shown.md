@@ -7,7 +7,7 @@
 | Related tasks | [TK-67](../../../epics-and-stories/EP-5-profile-page/FT-11-tasks/TK-67-e2e-profile-user-information.md) (automation) |
 | Type | Security |
 | Priority | High |
-| Automated test | Not yet: planned `playwright/tests/e2e/secured/profile.spec.ts` (`@e2e`) |
+| Automated test | `playwright/tests/e2e/secured/profile.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend (with its real `config.json`) and the backend are running; the Auth0 tenant and test user are set up as in the [test design](../test-design.md#test-environment); the browser starts with no cookies. No trace, video or screenshot.
 

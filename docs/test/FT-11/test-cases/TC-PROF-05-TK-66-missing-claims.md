@@ -7,7 +7,7 @@
 | Related tasks | [TK-67](../../../epics-and-stories/EP-5-profile-page/FT-11-tasks/TK-67-e2e-profile-user-information.md) (automation) |
 | Type | Negative |
 | Priority | High |
-| Automated test | Not yet: planned `playwright/tests/e2e/public/profile.spec.ts` (`@e2e`) |
+| Automated test | `playwright/tests/e2e/public/profile.spec.ts` (`@e2e`) |
 
 **Preconditions:** the frontend is running on `http://localhost:5173`; `/config.json`, `/hello`, `/greeting` and Auth0 are stubbed, and the user is signed in as described in the [test design](../test-design.md#test-environment). No credentials are needed.
 

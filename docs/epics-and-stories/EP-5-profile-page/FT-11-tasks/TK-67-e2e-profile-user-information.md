@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | — (added when synced to the GitHub Project) |
 | Feature | [FT-11](../FT-11-profile-user-information.md) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-18, REQ-TST-04, REQ-TST-07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-65, TK-66; for the secured cases also TK-28 |
 | Estimate | M |
