@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 import { LOGIN_FAILED_MESSAGE } from './loginFailure';
 
@@ -39,6 +40,16 @@ describe('failed login callback', () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     expect(window.location.search).toBe('');
+  });
+
+  it('keeps the return path for the next attempt', async () => {
+    openCallback('?error=access_denied&state=abc');
+    const cancelled = Object.assign(new Error('access_denied'), { appState: { from: '/profile' } });
+    const loginWithRedirect = vi.fn(() => Promise.resolve());
+    renderWithProviders(<></>, { fullApp: true, auth: { error: cancelled, loginWithRedirect } });
+    expect(await screen.findByRole('alert')).toHaveTextContent(LOGIN_FAILED_MESSAGE);
+    await userEvent.click(screen.getByRole('button', { name: 'Login' }));
+    expect(loginWithRedirect).toHaveBeenCalledExactlyOnceWith({ appState: { from: '/profile' } });
   });
 
   it.each([

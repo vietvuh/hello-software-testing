@@ -8,8 +8,8 @@ export function isLoginFailedState(state: unknown): boolean {
   return typeof state === 'object' && state !== null && 'loginFailed' in state;
 }
 
-/** The pages that try to restore a session, and may be returned to. */
-export const SILENT_LOGIN_PATHS = ['/', '/login'];
+/** The pages that try to restore a session, and may be returned to (DEC-38 adds Profile). */
+export const SILENT_LOGIN_PATHS = ['/', '/login', '/profile'];
 
 /** Kept by the SDK across the full-page check, and attached to its error. */
 export interface SilentLoginState {

@@ -7,6 +7,7 @@ import { AppShellPage } from '../ui/pages/app-shell.page';
 import { ConfigErrorPage } from '../ui/pages/config-error.page';
 import { LandingPage } from '../ui/pages/landing.page';
 import { LoginPage } from '../ui/pages/login.page';
+import { ProfilePage } from '../ui/pages/profile.page';
 import { installAuth0Stub, type Auth0Stub } from './auth0.stub';
 
 /** The shape of `/config.json`. Declared here, not imported from `frontend/`: black-box tests. */
@@ -146,6 +147,7 @@ type UiFixtures = {
   signedIn: () => Promise<void>;
   greetingStub: RouteStub;
   loginPage: LoginPage;
+  profilePage: ProfilePage;
   configStub: RouteStub;
   helloStub: RouteStub;
   landingPage: LandingPage;
@@ -220,6 +222,9 @@ export const test = base.extend<UiFixtures>({
   },
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
+  },
+  profilePage: async ({ page }, use) => {
+    await use(new ProfilePage(page));
   },
   landingPage: async ({ page }, use) => {
     await use(new LandingPage(page));

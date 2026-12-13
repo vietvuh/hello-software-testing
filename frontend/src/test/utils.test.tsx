@@ -32,8 +32,8 @@ describe('renderWithProviders', () => {
   });
 
   it('renders the real route tree with fullApp', async () => {
-    renderWithProviders(<p>ignored</p>, { fullApp: true, route: '/profile' });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Profile' })).toBeVisible();
+    renderWithProviders(<p>ignored</p>, { fullApp: true, route: '/nope' });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Not found' })).toBeVisible();
     expect(screen.queryByText('ignored')).not.toBeInTheDocument();
   });
 

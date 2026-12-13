@@ -51,7 +51,7 @@ afterEach(() => {
 });
 
 describe('useSilentLoginFallback', () => {
-  it.each(['/', '/login'])('asks once with prompt=none from %s', (route) => {
+  it.each(['/', '/login', '/profile'])('asks once with prompt=none from %s', (route) => {
     const { view, loginWithRedirect } = load({ route });
     expect(view.result.current).toBe(true);
     view.rerender();

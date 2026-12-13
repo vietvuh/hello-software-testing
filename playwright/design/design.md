@@ -23,9 +23,9 @@ spec with `tests/api/secured/greeting.spec.ts`. Built in TK-41 to TK-45: `ui.fix
 object and the public and secured `login.spec.ts`. Built in TK-61: hidden-request answers in the
 Auth0 stub, the `returningVisitor` fixture, `ui/flows/` and the public and secured
 `silent-login.spec.ts`. Built in TK-63: the `greetingStub` and `signedIn` fixtures,
-`TopBar.profile()` and the public and secured `signed-in-landing.spec.ts`. Still missing: the Profile page object and tests. The code for those is the pattern
-to follow when they are built; adjust selectors to what the app and the Auth0 pages really
-render.
+`TopBar.profile()` and the public and secured `signed-in-landing.spec.ts`. Built in TK-65: the
+`ProfilePage` object, the `profilePage` fixture, `signInOnAuth0` in `ui/flows/` and the public and
+secured `profile-guard.spec.ts`. Still missing: the tests of the profile page content (TK-67).
 
 ## Table of contents
 
@@ -122,12 +122,13 @@ playwright/
 │       │   ├── landing.spec.ts
 │       │   ├── login.spec.ts       # Auth0 stubbed
 │       │   ├── silent-login.spec.ts  # Auth0 stubbed; also Firefox, WebKit
-│       │   └── signed-in-landing.spec.ts  # Auth0 and /greeting stubbed
+│       │   ├── signed-in-landing.spec.ts  # Auth0 and /greeting stubbed
+│       │   └── profile-guard.spec.ts  # Auth0 stubbed
 │       └── secured/                # signed-in user
 │           ├── login.spec.ts       # logs in through the app
 │           ├── silent-login.spec.ts  # also Firefox, WebKit
 │           ├── signed-in-landing.spec.ts
-│           └── profile.spec.ts
+│           └── profile-guard.spec.ts
 │
 ├── test-data/                      # static JSON payloads and files
 │   └── config/valid.json           # the valid config.json of the FT-2 test design
@@ -379,31 +380,12 @@ any host, with the CORS header for `APP_BASE_URL`. Each offers, for one test:
 | `requests`, `requestCount` | Method, URL and headers of the requests seen |
 
 A test that does not request a stub reaches the real file or backend. Page
-fixtures for later features are added the same way:
-
-```ts
-import { test as base, expect } from '@playwright/test';
-import { LoginPage } from '../ui/pages/login.page';
-import { ProfilePage } from '../ui/pages/profile.page';
-
-type Pages = { loginPage: LoginPage; profilePage: ProfilePage };
-
-export const test = base.extend<Pages>({
-  loginPage: async ({ page }, use) => {
-    await use(new LoginPage(page));
-  },
-  profilePage: async ({ page }, use) => {
-    await use(new ProfilePage(page));
-  },
-});
-
-export { expect };
-```
+fixtures for later features are added the same way: a class in `ui/pages/` and a fixture that
+constructs it, as `profilePage` does.
 
 ## Writing tests
 
-Every test title starts with its test case ID and ends with its suite tag. The examples with
-a `TC-PROF` ID are not built yet: those cases are not written.
+Every test title starts with its test case ID and ends with its suite tag.
 
 ### Functional, public
 
@@ -487,12 +469,15 @@ test('TC-GREET-01 a valid Auth0 access token is accepted @api', async ({
 ### E2E, public
 
 ```ts
-// tests/e2e/public/profile.spec.ts
-import { test, expect } from '../../../src/fixtures/ui.fixture';
+// tests/e2e/public/profile-guard.spec.ts (shortened)
+test('TC-GUARD-01 a visitor is redirected from Profile to Login @e2e', async ({
+  page,
+  profilePage,
+  loginPage,
+}) => {
+  await profilePage.goto();
 
-test('TC-PROF-01 visitor opening the profile page is sent to login @e2e', async ({ page }) => {
-  await page.goto('/#/profile');
-
+  await expect(loginPage.heading).toBeVisible();
   await expect(page).toHaveURL(/\/#\/login$/);
 });
 ```
@@ -500,16 +485,17 @@ test('TC-PROF-01 visitor opening the profile page is sent to login @e2e', async 
 ### E2E, secured
 
 ```ts
-// tests/e2e/secured/profile.spec.ts
-import { test, expect } from '../../../src/fixtures/ui.fixture';
+// tests/e2e/secured/profile-guard.spec.ts (shortened)
+test('TC-GUARD-12 log in from the landing page and reload Profile @e2e', async ({
+  page,
+  profilePage,
+  topBar,
+}) => {
+  await logIn(page);
+  await topBar.profile().click();
+  await page.reload();
 
-test('TC-PROF-02 signed-in user can open the profile page @e2e', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible(); // silent login done
-
-  await page.getByRole('link', { name: 'Profile' }).click();
-
-  await expect(page.getByText('test.student@example.com')).toBeVisible();
+  await expect(profilePage.heading).toBeVisible();
 });
 ```
 

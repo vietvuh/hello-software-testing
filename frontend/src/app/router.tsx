@@ -2,6 +2,7 @@
 import { lazy } from 'react';
 import { createHashRouter, type RouteObject } from 'react-router';
 
+import { RequireAuth } from '@/auth/RequireAuth';
 import { AppLayout } from '@/layouts/AppLayout';
 
 const LandingPage = lazy(() =>
@@ -22,7 +23,7 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <LandingPage /> },
       { path: 'login', element: <LoginPage /> },
-      { path: 'profile', element: <ProfilePage /> },
+      { element: <RequireAuth />, children: [{ path: 'profile', element: <ProfilePage /> }] },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

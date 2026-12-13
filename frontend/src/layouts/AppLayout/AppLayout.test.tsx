@@ -15,7 +15,8 @@ import { validConfig, welcomeMessage } from '@/test/mocks/handlers';
 const fullAppRows: [string, string][] = [
   ['/', welcomeMessage],
   ['/login', 'Login'],
-  ['/profile', 'Profile'],
+  // A visitor is sent on to the login page.
+  ['/profile', 'Login'],
   ['/nope', 'Not found'],
 ];
 

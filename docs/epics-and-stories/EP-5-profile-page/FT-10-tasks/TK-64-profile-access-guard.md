@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | — (added when synced to the GitHub Project) |
 | Feature | [FT-10](../FT-10-profile-access-guard.md) |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-22 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-58, TK-60, TK-62 |
 | Estimate | M |

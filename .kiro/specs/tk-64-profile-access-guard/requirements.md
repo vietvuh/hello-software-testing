@@ -35,9 +35,10 @@ Test cases: TC-GUARD-01 to 04, 07, 11, 13.
 
 1. WHEN a login started on the login page after the redirect succeeds, THE app SHALL go to
    `/#/profile`, showing a loading state and no other page on the way.
-2. IF that login fails, THEN THE app SHALL show the usual message (DEC-33) and keep the return
-   path for the next attempt.
-3. THE app SHALL accept `/profile` as the only return path. Other logins SHALL end on `/`.
+2. IF that login fails, THEN THE app SHALL show the usual message (DEC-33).
+3. IF Auth0 refused it (cancel or error), THEN THE app SHALL keep the return path for the next
+   attempt. A refused code exchange or a wrong `state` carries no `appState` and loses it.
+4. THE app SHALL accept `/profile` as the only return path. Other logins SHALL end on `/`.
 
 Test cases: TC-GUARD-08 to 11.
 

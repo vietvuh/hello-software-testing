@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router';
 
 import { isLoginCallback, loginFailedState, silentReturnPath } from './loginFailure';
+import { returnPathFrom } from './returnPath';
 
 /**
  * A failed callback (cancel, Auth0 error, wrong state, refused code) goes to the login page.
@@ -18,8 +19,13 @@ export function LoginFailureRedirect() {
     window.history.replaceState(window.history.state, '', pathname + hash);
     // The user did not start the silent check, so it shows no message.
     const returnTo = silentReturnPath(error);
-    if (returnTo) void navigate(returnTo, { replace: true });
-    else void navigate('/login', { replace: true, state: loginFailedState });
+    if (returnTo) {
+      void navigate(returnTo, { replace: true });
+      return;
+    }
+    // Keep where the user was going, for the next attempt.
+    const from = returnPathFrom((error as { appState?: unknown }).appState);
+    void navigate('/login', { replace: true, state: { ...loginFailedState, from } });
   }, [error, navigate]);
 
   return null;

@@ -100,8 +100,8 @@ What happens on a fresh load of `/#/profile`:
 ## Effect on earlier cases
 
 [TC-SHELL-01](../FT-2/test-cases/TC-SHELL-01-TK-17-known-routes.md) opens `/#/profile` as a
-visitor and expects the `Profile` heading. With the guard a visitor sees `Login`, so TK-65
-changes that row of the case and its test. TK-64 and TK-65 must be merged together.
+visitor. It expected the `Profile` heading; with the guard a visitor sees `Login`, so TK-65
+changed that row of the case and its test. TK-64 and TK-65 must be merged together.
 
 ## Coverage
 

@@ -61,8 +61,8 @@ Scenario: Return to Profile after login (proposed)
 
 | ID | Task | Status |
 | --- | --- | --- |
-| [TK-64](FT-10-tasks/TK-64-profile-access-guard.md) | Profile access guard and login from the landing page (frontend) | Draft |
-| [TK-65](FT-10-tasks/TK-65-e2e-profile-access-guard.md) | E2E tests with Playwright | Draft |
+| [TK-64](FT-10-tasks/TK-64-profile-access-guard.md) | Profile access guard and login from the landing page (frontend) | In progress |
+| [TK-65](FT-10-tasks/TK-65-e2e-profile-access-guard.md) | E2E tests with Playwright | In progress |
 
 Test design: [docs/test/FT-10](../../test/FT-10/test-design.md).
 

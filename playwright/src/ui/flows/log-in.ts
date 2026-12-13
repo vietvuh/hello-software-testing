@@ -9,6 +9,15 @@ export interface Login {
   tokens: { access_token: string; id_token: string; refresh_token: string };
 }
 
+/** From Universal Login back to the app, signed in. */
+export async function signInOnAuth0(page: Page): Promise<void> {
+  const auth0 = new Auth0LoginPage(page);
+  await auth0.login(env.username, env.password);
+  const signedIn = page.getByRole('button', { name: 'Logout' }).waitFor();
+  await auth0.acceptConsentIfAsked(signedIn);
+  await signedIn;
+}
+
 /** From the landing page to signed in, as a user does it. */
 export async function logIn(page: Page): Promise<Login> {
   const context = page.context();
@@ -24,11 +33,7 @@ export async function logIn(page: Page): Promise<Login> {
   await page.getByRole('banner').getByRole('link', { name: 'Login' }).click();
   await page.getByRole('main').getByRole('button', { name: 'Login' }).click();
 
-  const auth0 = new Auth0LoginPage(page);
-  await auth0.login(env.username, env.password);
-  const signedIn = page.getByRole('button', { name: 'Logout' }).waitFor();
-  await auth0.acceptConsentIfAsked(signedIn);
-  await signedIn;
+  await signInOnAuth0(page);
 
   const response = await tokenResponse;
   expect(response.status(), 'token exchange').toBe(200);
