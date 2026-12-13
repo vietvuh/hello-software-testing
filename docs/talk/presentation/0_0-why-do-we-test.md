@@ -2,7 +2,7 @@
 
 We begin with a real story, say what testing is, and meet the example used all session.
 
-**Time:** 7 minutes
+**Time:** 10 minutes, including the opening
 
 - 0.1 [Go-live day: the building that could not get in](0_1-story-blocked-building.md)
 - 0.2 [Impact and root cause](0_2-story-impact-and-root-cause.md)

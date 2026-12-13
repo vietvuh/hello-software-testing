@@ -17,6 +17,8 @@ address (NAT). To our code, hundreds of people looked like **one very busy attac
 
 > Speaker note: show the story first and ask "What went wrong?" before the next slide.
 
+> Speaker note: FOCUS, about 3 min. Ask "What went wrong?" and wait for the chat.
+
 ---
 
 [← Previous](0_0-why-do-we-test.md) · [Agenda](AGENDA.md) · [Section 0](0_0-why-do-we-test.md) · [Next →](0_2-story-impact-and-root-cause.md) · 0.1

@@ -4,6 +4,9 @@ Dec 1, 2026 · @Vu Hoang Viet
 
 ## Session overview
 
+> Timing updated: the slot is 75 minutes including Q&A. The current timing and pace are in the
+> [agenda](presentation/AGENDA.md); the minutes below are the first draft.
+
 A 60-minute online talk, with a third of it kept for discussion, that follows one user story from requirement to automated test, showing where testing happens at every step of a Scrum project.
 
 - **Audience:** IT & Software Engineering students, Hanoi and Saigon South campuses (RMIT)

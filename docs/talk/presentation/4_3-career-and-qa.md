@@ -18,6 +18,8 @@ To finish, a few words on testing as a career, then your questions.
 
 Thank you. The example is yours to read: [repository README](../../../README.md).
 
+> Speaker note: NORMAL, about 1 min. Explain the main point. Then 12 minutes of questions, finishing by 1:09. The last 6 minutes are spare.
+
 ---
 
 [← Previous](4_2-takeaways.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · 4.3

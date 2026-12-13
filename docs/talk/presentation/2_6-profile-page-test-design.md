@@ -23,6 +23,8 @@ From [FT-11 test design](../../test/FT-11/test-design.md): group the token's pos
 - **Test the edges:** with a limit of, say, 100 requests, try 100 and 101.
 - **Follow the states:** after logout, is the data really gone?
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](2_5-test-design-template.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_7-test-cases-from-feature-and-design.md) · 2.6

@@ -15,6 +15,8 @@ real users do.
 
 Testing cannot prove there are **no** bugs. It lowers the risk, and tells you what you know.
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](0_2-story-impact-and-root-cause.md) · [Agenda](AGENDA.md) · [Section 0](0_0-why-do-we-test.md) · [Next →](0_4-example-overview.md) · 0.3

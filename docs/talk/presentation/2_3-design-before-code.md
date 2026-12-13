@@ -14,6 +14,8 @@ Before coding, the team writes the **API contract** ([openapi.yaml](../../../bac
 - QA writes API tests from the contract **before the code exists**.
 - Questions found here ("is an empty `Bearer` missing or illegal?") cost almost nothing.
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](2_2-why-test-design-profile-page.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_4-how-to-write-a-test-design.md) · 2.3

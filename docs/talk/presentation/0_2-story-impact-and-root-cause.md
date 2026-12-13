@@ -23,6 +23,8 @@ The story did not end with blocked users. Here is what it cost, and why it happe
 
 **The code did what it was written to do. Nobody tested whether that was right.**
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](0_1-story-blocked-building.md) · [Agenda](AGENDA.md) · [Section 0](0_0-why-do-we-test.md) · [Next →](0_3-what-and-why.md) · 0.2

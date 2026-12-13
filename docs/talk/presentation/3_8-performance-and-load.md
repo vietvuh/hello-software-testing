@@ -39,6 +39,8 @@ export default function () {
 - **p95** tells you more than the average; thresholds make the run pass or fail.
 - Never load-test production without approval.
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](3_7-e2e-oauth2-flow.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_9-demo-and-ci.md) · 3.8

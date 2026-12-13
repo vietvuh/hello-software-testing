@@ -2,7 +2,7 @@
 
 How we decide what to test, write it down as test cases, run them and report the result.
 
-**Time:** 12 minutes
+**Time:** 20 minutes, including the exercise (4.1)
 
 ## Test design
 

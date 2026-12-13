@@ -20,6 +20,8 @@ still unknown.
 
 Real example: [landing page test design](../../test/FT-4/test-design.md)
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](2_4-how-to-write-a-test-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_6-profile-page-test-design.md) · 2.5

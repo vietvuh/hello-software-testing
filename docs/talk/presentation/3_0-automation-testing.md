@@ -3,7 +3,7 @@
 Automated tests repeat our checks on every change and on a schedule, at three levels (unit,
 functional and E2E, performance and load), so the system stays stable as it grows.
 
-**Time:** 10 minutes
+**Time:** 17 minutes, including the demo
 
 - 3.1 [Why do we automate tests?](3_1-why-automate.md)
 - 3.2 [Three levels of automated testing](3_2-three-levels.md)

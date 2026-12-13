@@ -26,6 +26,8 @@ Page guard (FT-10)     who is allowed to open the page
 
 **Test cases check what we thought of. Test design is how we think of it.**
 
+> Speaker note: FOCUS, about 3 min. Show the task first, ask "What could go wrong?", then reveal the table.
+
 ---
 
 [← Previous](2_1-test-design-before-test-cases.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_3-design-before-code.md) · 2.2

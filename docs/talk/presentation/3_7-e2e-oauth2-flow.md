@@ -27,6 +27,8 @@ test('TC-LOGIN-10 the code is exchanged with PKCE and no secret, for an API toke
 - The test user's password comes from environment variables, never from the code.
 - Traces and screenshots are switched off here, so secrets are not recorded.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on. If you are late, skip this one.
+
 ---
 
 [← Previous](3_6-e2e-ui.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_8-performance-and-load.md) · 3.7

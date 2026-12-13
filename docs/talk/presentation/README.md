@@ -1,7 +1,7 @@
 # Software Testing in Industry
 
 Guest talk for RMIT's *Software Engineering Fundamentals for IT* course (Hanoi and Saigon
-South campuses). Online, 60 minutes, Monday 14 December 2026, 4:30 PM (tentative).
+South campuses). Online, 75 minutes including Q&A, Monday 14 December 2026, 4:30 PM (tentative).
 
 ## About this talk
 

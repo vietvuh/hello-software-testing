@@ -14,6 +14,8 @@ Now that we have seen the parts, here is what a user can do with them.
 
 > Question to keep in mind: what could go wrong on these three pages?
 
+> Speaker note: NORMAL, about 1 min. Explain the main point. Checkpoint: Part 0 ends at 0:10.
+
 ---
 
 [← Previous](0_4-example-overview.md) · [Agenda](AGENDA.md) · [Section 0](0_0-why-do-we-test.md) · [Next →](1_0-testing-in-agile-delivery.md) · 0.5

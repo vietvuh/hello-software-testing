@@ -2,7 +2,7 @@
 
 How testing is part of the daily work of a Scrum team: before, during and after the sprint.
 
-**Time:** 11 minutes
+**Time:** 9 minutes
 
 - 1.1 [How testing fits into real development work](1_1-testing-in-daily-work.md)
 - 1.2 [Before the sprint: from requirement to backlog](1_2-before-the-sprint.md)

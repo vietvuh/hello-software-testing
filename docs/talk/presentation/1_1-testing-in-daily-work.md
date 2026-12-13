@@ -16,6 +16,8 @@ Prepare the sprint  ─>  Work in the sprint  ─>  After the sprint
 
 **Testing is part of all three**, not a step at the end.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](1_0-testing-in-agile-delivery.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_2-before-the-sprint.md) · 1.1

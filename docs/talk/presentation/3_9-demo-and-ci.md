@@ -2,7 +2,7 @@
 
 Let's watch the tests run, and see where they fit when code is merged.
 
-**Demo (about 5 minutes)**
+**Demo (about 8 minutes)**
 
 1. Start the app: `docker compose up --build`
 2. Run a Playwright E2E test headed, and watch it pass:
@@ -22,6 +22,8 @@ Merge to main ─> build Docker image ─> push to ghcr.io
 ```
 
 > Speaker note: record the demo beforehand as a backup. Take the k6 screenshot from a local run.
+
+> Speaker note: DEMO, about 8 min. Follow one feature from requirement to AC, test case, Playwright test and report. CI and k6 are not in the repository yet: present them as the plan. Checkpoint: Part 3 ends at 0:56.
 
 ---
 

@@ -17,6 +17,8 @@ exists. We come back to this in Part 2.
 
 The testing work is **in the backlog before the sprint starts**.
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](1_1-testing-in-daily-work.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_3-shared-understanding.md) · 1.2

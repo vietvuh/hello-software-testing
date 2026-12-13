@@ -15,6 +15,8 @@ open / reload ─> LOADING ─> MESSAGE SHOWN
 
 Each **arrow** and each kind of backend answer needs a test case.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](2_6-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_8-normal-abnormal-boundary.md) · 2.7

@@ -28,6 +28,8 @@ Requirement -> Epic -> Feature -> Story (AC) -> Task -> Test case -> Automated t
 REQ-APP-05     EP-4    FT-9       AC           TK-56   TC-GREET-02   greeting-auth.spec.ts
 ```
 
+> Speaker note: FOCUS, about 2 min.
+
 ---
 
 [← Previous](3_1-why-automate.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_3-unit-tests.md) · 3.2

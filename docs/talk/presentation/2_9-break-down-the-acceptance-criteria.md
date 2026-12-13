@@ -16,6 +16,8 @@ With the feature and its states clear, we turn each Acceptance Criterion into te
 
 All cases: [docs/test/FT-4/test-cases](../../test/FT-4/test-cases/)
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](2_8-normal-abnormal-boundary.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_10-test-case-structure.md) · 2.9

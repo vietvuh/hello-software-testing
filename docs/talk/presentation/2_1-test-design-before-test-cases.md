@@ -15,6 +15,8 @@ The test design comes from the **feature requirements**, even though nothing is 
 
 The design answers **what** to test and **why**. The test cases answer **how**.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](2_0-test-design-and-test-cases.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_2-why-test-design-profile-page.md) · 2.1
