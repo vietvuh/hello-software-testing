@@ -18,4 +18,4 @@ A person can:
 
 ---
 
-[← Previous](23-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Next →](25-unit-tests.md) · 24/34
+[← Previous](22-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Next →](24-unit-tests.md) · 23/33

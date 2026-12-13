@@ -8,4 +8,4 @@
 
 ---
 
-[← Previous](28-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](30-performance-k6.md) · 29/34
+[← Previous](27-playwright-e2e.md) · [Agenda](AGENDA.md) · [Next →](29-performance-k6.md) · 28/33

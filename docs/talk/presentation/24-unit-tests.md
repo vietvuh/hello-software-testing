@@ -16,4 +16,4 @@ Some rules can only be tested inside the code. Example: **expiry with clock skew
 
 ---
 
-[← Previous](24-why-manual-testing.md) · [Agenda](AGENDA.md) · [Next →](26-pyramid-and-traceability.md) · 25/34
+[← Previous](23-why-manual-testing.md) · [Agenda](AGENDA.md) · [Next →](25-pyramid-and-traceability.md) · 24/33

@@ -17,4 +17,4 @@ From [FT-11 test design](../../test/FT-11/test-design.md): group the token's pos
 
 ---
 
-[← Previous](17-profile-page-dependencies.md) · [Agenda](AGENDA.md) · [Next →](19-example-marketplace-order.md) · 18/34
+[← Previous](17-choosing-test-cases.md) · [Agenda](AGENDA.md) · [Next →](19-test-cases-from-feature-and-design.md) · 18/33

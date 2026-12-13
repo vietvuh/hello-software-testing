@@ -17,4 +17,4 @@ Someone else must be able to run it **without asking you**.
 
 ---
 
-[← Previous](21-break-down-the-acceptance-criteria.md) · [Agenda](AGENDA.md) · [Next →](23-from-test-case-to-automation.md) · 22/34
+[← Previous](20-break-down-the-acceptance-criteria.md) · [Agenda](AGENDA.md) · [Next →](22-from-test-case-to-automation.md) · 21/33

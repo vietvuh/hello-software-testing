@@ -17,4 +17,4 @@ address (NAT). To our code, hundreds of people looked like **one very busy attac
 
 ---
 
-[Agenda](AGENDA.md) · [Next →](02-story-impact-and-root-cause.md) · 1/34
+[Agenda](AGENDA.md) · [Next →](02-story-impact-and-root-cause.md) · 1/33

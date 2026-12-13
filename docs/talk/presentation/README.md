@@ -53,9 +53,9 @@ and next one.
 | --- | --- |
 | 0. Why do we test? | [1](01-story-blocked-building.md) to [5](05-example-business.md) |
 | 1. Testing in the Agile delivery flow | [6](06-testing-in-daily-work.md) to [11](11-testing-does-not-stop.md) |
-| 2. Test design and test cases | [12](12-test-design-before-test-cases.md) to [24](24-why-manual-testing.md) |
-| 3. Automation: Playwright and k6 | [25](25-unit-tests.md) to [31](31-demo-and-ci.md) |
-| Wrap-up, discussion and Q&A | [32](32-discussion-exercise.md) to [34](34-career-and-qa.md) |
+| 2. Test design and test cases | [12](12-test-design-before-test-cases.md) to [23](23-why-manual-testing.md) |
+| 3. Automation: Playwright and k6 | [24](24-unit-tests.md) to [30](30-demo-and-ci.md) |
+| Wrap-up, discussion and Q&A | [31](31-discussion-exercise.md) to [33](33-career-and-qa.md) |
 
 ## Source material
 

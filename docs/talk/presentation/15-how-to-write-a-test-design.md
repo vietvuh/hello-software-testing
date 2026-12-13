@@ -15,4 +15,4 @@ Spend the most effort where a failure costs the most.
 
 ---
 
-[← Previous](13-design-before-code.md) · [Agenda](AGENDA.md) · [Next →](15-test-design-template.md) · 14/34
+[← Previous](14-design-before-code.md) · [Agenda](AGENDA.md) · [Next →](16-test-design-template.md) · 15/33

@@ -15,4 +15,4 @@ Each **arrow** and each kind of backend answer needs a test case.
 
 ---
 
-[← Previous](19-example-marketplace-order.md) · [Agenda](AGENDA.md) · [Next →](21-break-down-the-acceptance-criteria.md) · 20/34
+[← Previous](18-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Next →](20-break-down-the-acceptance-criteria.md) · 19/33

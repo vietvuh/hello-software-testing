@@ -14,4 +14,4 @@
 
 ---
 
-[← Previous](04-example-overview.md) · [Agenda](AGENDA.md) · [Next →](06-testing-in-daily-work.md) · 5/34
+[← Previous](04-example-overview.md) · [Agenda](AGENDA.md) · [Next →](06-testing-in-daily-work.md) · 5/33

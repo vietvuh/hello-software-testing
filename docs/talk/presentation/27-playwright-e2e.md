@@ -25,4 +25,4 @@ test('TC-LAND-08 a signed-in user sees the greeting of /greeting @e2e', async ({
 
 ---
 
-[← Previous](27-playwright.md) · [Agenda](AGENDA.md) · [Next →](29-test-code-patterns.md) · 28/34
+[← Previous](26-playwright.md) · [Agenda](AGENDA.md) · [Next →](28-test-code-patterns.md) · 27/33
