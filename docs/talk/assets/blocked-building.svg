@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" font-family="Segoe UI, Arial, sans-serif">
+<rect width="960" height="500" fill="#ffffff"/>
+<text x="480" y="36" font-size="22" fill="#1f2937" font-weight="bold" text-anchor="middle">Go-live day: one building, one IP address, everyone blocked</text>
+<text x="170" y="75" font-size="17" fill="#1f2937" font-weight="bold" text-anchor="middle">Office building</text>
+<rect x="50" y="90" width="240" height="330" rx="8" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<rect x="66" y="108" width="208" height="60" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="96" cy="126" r="9" fill="#2563eb"/><path d="M82 158 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="146" cy="126" r="9" fill="#2563eb"/><path d="M132 158 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="196" cy="126" r="9" fill="#2563eb"/><path d="M182 158 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="246" cy="126" r="9" fill="#2563eb"/><path d="M232 158 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<rect x="66" y="184" width="208" height="60" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="96" cy="202" r="9" fill="#2563eb"/><path d="M82 234 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="146" cy="202" r="9" fill="#2563eb"/><path d="M132 234 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="196" cy="202" r="9" fill="#2563eb"/><path d="M182 234 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="246" cy="202" r="9" fill="#2563eb"/><path d="M232 234 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<rect x="66" y="260" width="208" height="60" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="96" cy="278" r="9" fill="#2563eb"/><path d="M82 310 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="146" cy="278" r="9" fill="#2563eb"/><path d="M132 310 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="196" cy="278" r="9" fill="#2563eb"/><path d="M182 310 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="246" cy="278" r="9" fill="#2563eb"/><path d="M232 310 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<rect x="66" y="336" width="208" height="60" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1"/>
+<circle cx="96" cy="354" r="9" fill="#2563eb"/><path d="M82 386 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="146" cy="354" r="9" fill="#2563eb"/><path d="M132 386 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="196" cy="354" r="9" fill="#2563eb"/><path d="M182 386 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<circle cx="246" cy="354" r="9" fill="#2563eb"/><path d="M232 386 q0 -21 14 -21 q14 0 14 21 z" fill="#2563eb"/>
+<text x="170" y="446" font-size="15" fill="#1f2937" font-weight="normal" text-anchor="middle">Hundreds of real users</text>
+<path d="M290 255 H338" fill="none" stroke="#2563eb" stroke-width="4"/>
+<rect x="338" y="215" width="170" height="80" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="423" y="245" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">Office gateway</text>
+<text x="423" y="270" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">(NAT)</text>
+<text x="423" y="322" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">Everyone leaves as</text>
+<text x="423" y="343" font-size="17" fill="#b91c1c" font-weight="bold" text-anchor="middle">203.0.113.7</text>
+<path d="M508 255 H610" fill="none" stroke="#dc2626" stroke-width="4"/>
+<text x="559" y="243" font-size="13" fill="#1f2937" font-weight="normal" text-anchor="middle">all requests</text>
+<rect x="610" y="150" width="300" height="210" rx="8" fill="#f9fafb" stroke="#374151" stroke-width="2"/>
+<text x="760" y="180" font-size="17" fill="#1f2937" font-weight="bold" text-anchor="middle">Our application</text>
+<rect x="630" y="200" width="260" height="86" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="760" y="226" font-size="15" fill="#1f2937" font-weight="bold" text-anchor="middle">Rate limit written in code</text>
+<text x="760" y="250" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">counts requests per IP</text>
+<text x="760" y="273" font-size="14" fill="#b91c1c" font-weight="bold" text-anchor="middle">203.0.113.7: over the limit</text>
+<text x="760" y="325" font-size="30" fill="#dc2626" font-weight="bold" text-anchor="middle">BLOCKED</text>
+<circle cx="668" cy="402" r="9" fill="#16a34a"/><path d="M654 434 q0 -21 14 -21 q14 0 14 21 z" fill="#16a34a"/>
+<text x="668" y="458" font-size="14" fill="#1f2937" font-weight="normal" text-anchor="middle">One user at home</text>
+<path d="M690 410 H760 V366" fill="none" stroke="#16a34a" stroke-width="4" stroke-dasharray="8 6"/>
+<text x="850" y="405" font-size="14" fill="#15803d" font-weight="bold" text-anchor="middle">own IP: works</text>
+</svg>
