@@ -1,20 +1,19 @@
-/* eslint-disable react-refresh/only-export-components -- test helper exporting a context, its provider and hook together */
-import { createContext, useContext, type ReactNode } from 'react';
+/* eslint-disable react-refresh/only-export-components -- test helper exporting values and their provider together */
+import { Auth0Context, initialContext, type Auth0ContextInterface, User } from '@auth0/auth0-react';
+import type { ReactNode } from 'react';
 
-// Stands in for @auth0/auth0-react until FT-8. No identity provider call, no network.
-export interface AuthStubValue {
-  isAuthenticated: boolean;
-  isLoading: boolean;
-  user: Record<string, unknown> | undefined;
-}
+// Fills the SDK's own context, so useAuth0() works with no identity provider and no network.
+export type AuthStubValue = Partial<Auth0ContextInterface>;
 
-export const signedOut: AuthStubValue = {
-  isAuthenticated: false,
+export const signedOut: AuthStubValue = { isAuthenticated: false, isLoading: false };
+
+export const signedIn: AuthStubValue = {
+  isAuthenticated: true,
   isLoading: false,
-  user: undefined,
+  user: Object.assign(new User(), { sub: 'test|user' }),
+  getAccessTokenSilently: (() =>
+    Promise.resolve('test-access-token')) as Auth0ContextInterface['getAccessTokenSilently'],
 };
-
-const AuthStubContext = createContext<AuthStubValue>(signedOut);
 
 export function AuthStubProvider({
   value = signedOut,
@@ -23,9 +22,9 @@ export function AuthStubProvider({
   value?: AuthStubValue;
   children: ReactNode;
 }) {
-  return <AuthStubContext.Provider value={value}>{children}</AuthStubContext.Provider>;
-}
-
-export function useAuthStub(): AuthStubValue {
-  return useContext(AuthStubContext);
+  return (
+    <Auth0Context.Provider value={{ ...initialContext, ...signedOut, ...value }}>
+      {children}
+    </Auth0Context.Provider>
+  );
 }

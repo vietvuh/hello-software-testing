@@ -13,22 +13,21 @@
 ## Description
 
 Auth0 access tokens do not carry `name` by default (DEC-04). Write a post-login Action
-that adds a namespaced claim, keep its source in the repo, and deploy it in the dashboard
+that adds the `full-name` claim (DEC-31), keep its source in the repo, and deploy it in the dashboard
 (Actions → Library → Build Custom → Login flow).
 
 Source: `docs/design/auth0/actions/add-name-claim.js`
 
 ```javascript
 exports.onExecutePostLogin = async (event, api) => {
-  const namespace = 'https://hello-software-testing/';
   const name = event.user.name || event.user.nickname || event.user.email;
   if (event.authorization) {
-    api.accessToken.setCustomClaim(namespace + 'name', name);
+    api.accessToken.setCustomClaim('full-name', name);
   }
 };
 ```
 
-The backend reads `https://hello-software-testing/name`, falling back to `sub` (FT-9,
+The backend reads `full-name`, falling back to `sub` (FT-9,
 FT-12).
 
 ## Acceptance criteria
@@ -37,7 +36,7 @@ FT-12).
 Scenario: Name claim present
   Given the Action is deployed in the Login flow
   When the test user "Test Student" obtains an access token for the API
-  Then the token has the claim "https://hello-software-testing/name" = "Test Student"
+  Then the token has the claim "full-name" = "Test Student"
 
 Scenario: Fallback when name is empty
   Given a user with no name but a nickname

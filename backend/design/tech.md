@@ -12,7 +12,7 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | Dev tools | Go modules with the `tool` directive: govulncheck v1.10.0, mockgen (`go.uber.org/mock`) v0.6.0 | No extra installer |
 | Config | Environment variables into a typed struct (`os.LookupEnv`), with an optional `.env` file read by `github.com/joho/godotenv` v1.5.1 (DEC-23) | Twelve-factor; fits container platforms; no shell step locally |
 | Logging | `log/slog` with the JSON handler | Standard library, structured |
-| JWT verification | One JWKS-aware JWT library behind `internal/auth` (chosen in FT-9, e.g. `lestrrat-go/jwx`) | Keeps the rest of the code IdP-agnostic |
+| JWT verification | `github.com/lestrrat-go/jwx/v3` v3.5.1, only inside `internal/auth` (TK-56) | One module for keys and tokens; skew and clock are options. No OIDC client is needed: the backend runs no login flow |
 | Unit testing | `testing`, `net/http/httptest`, testify v1.12.1 | Full router in-process |
 | Mocks | `go.uber.org/mock` v0.6.0 via `go tool mockgen`, only for real interfaces | Avoid over-mocking |
 | Lint and static analysis | golangci-lint v2.15.0, pinned in the Makefile (`GOLANGCI_LINT_VERSION`) and run with `go run`; no install needed | One tool, one config |
@@ -39,7 +39,7 @@ Source of truth for the backend's technology choices. Decisions referenced are i
 | `go.yaml.in/yaml/v3` v3.0.6 | `require` in `go.mod` | Pinned (TK-2) |
 | godotenv v1.5.1 | `require` in `go.mod` | Added in TK-31 |
 | Echo v5.4.7, testify v1.12.1 | `require` in `go.mod` | Added by `go get` in TK-3 (`go mod tidy` drops unused modules, so they cannot be pinned before code imports them) |
-| JWT library | `require` in `go.mod` | Chosen in FT-9 (candidate: `lestrrat-go/jwx/v3` v3.5.1) |
+| `lestrrat-go/jwx/v3` v3.5.1 | `require` in `go.mod` | Added in TK-56 |
 | Config library | none | `os.LookupEnv` (TK-3) |
 
 Module path: `github.com/vietvuh/hello-software-testing/backend`. Versions checked on 2026-12-06
@@ -52,8 +52,8 @@ against go.dev and the Go module proxy.
 | `PORT` | `8000` | Listen port |
 | `APP_NAME` | `Hello Software Testing` (DEC-27) | Name in the `/hello` message |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173` | Frontend origin(s), comma separated, each `scheme://host[:port]`; wildcards rejected (DEC-26) |
-| `AUTH0_DOMAIN` | — | Auth0 tenant; issuer and JWKS URL derive from it |
-| `AUTH0_AUDIENCE` | — | API identifier the access token must target |
+| `AUTH0_DOMAIN` | required | Auth0 tenant host name, without scheme or path; issuer and JWKS URL derive from it |
+| `AUTH0_AUDIENCE` | required | API identifier the access token must target |
 | `LOG_LEVEL` | `info` | `debug`, `info`, `warn`, `error` |
 
 Placeholders only in `.env.example`; real values in an untracked `.env` or CI secrets.

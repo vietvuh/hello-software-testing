@@ -30,7 +30,7 @@ func newCaptureServer(t *testing.T) (*echo.Echo, *bytes.Buffer) {
 	t.Helper()
 	buf := &bytes.Buffer{}
 	logger := slog.New(slog.NewJSONHandler(buf, nil))
-	e := New(testHandlers(), []string{allowedOrigin}, logger)
+	e := New(testHandlers(), testRequireJWT(), []string{allowedOrigin}, logger)
 	registerTestRoutes(e)
 	return e, buf
 }

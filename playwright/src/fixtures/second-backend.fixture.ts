@@ -13,7 +13,14 @@ import { test as base, expect } from './api.fixture';
 const backendDir = path.join(import.meta.dirname, '../../../backend');
 
 // Removed from the inherited environment, so that "not set" really is not set.
-const SETTINGS = ['APP_NAME', 'CORS_ALLOWED_ORIGINS'];
+const SETTINGS = ['APP_NAME', 'CORS_ALLOWED_ORIGINS', 'AUTH0_DOMAIN', 'AUTH0_AUDIENCE'];
+
+// The backend does not start without its Auth0 settings (TK-56). These cases send no token,
+// so placeholders are enough and Auth0 is never contacted.
+const AUTH0_PLACEHOLDERS = {
+  AUTH0_DOMAIN: 'tenant.invalid',
+  AUTH0_AUDIENCE: 'https://api.invalid',
+};
 
 function freePort(): Promise<number> {
   return new Promise((resolve, reject) => {
@@ -43,7 +50,12 @@ async function start(binary: string, settings: Record<string, string>, servers: 
   // The working directory is the temporary folder of the binary, so backend/.env is not read.
   const server = spawn(binary, {
     cwd: path.dirname(binary),
-    env: { ...Object.fromEntries(inherited), ...settings, PORT: String(port) },
+    env: {
+      ...Object.fromEntries(inherited),
+      ...AUTH0_PLACEHOLDERS,
+      ...settings,
+      PORT: String(port),
+    },
   });
   servers.push(server);
   let output = '';

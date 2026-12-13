@@ -8,9 +8,10 @@ describe('App', () => {
   it('renders the application heading', async () => {
     render(<App config={validConfig} />);
     expect(
-      await screen.findByRole('heading', { level: 1, name: welcomeMessage }),
+      // The page is lazy loaded, which can take over a second on a busy machine.
+      await screen.findByRole('heading', { level: 1, name: welcomeMessage }, { timeout: 5000 }),
     ).toBeInTheDocument();
     expect(screen.getByText('Hello Software Testing')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Login' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Login' })).toBeInTheDocument();
   });
 });

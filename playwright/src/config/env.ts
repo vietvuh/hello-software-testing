@@ -20,8 +20,18 @@ export const env = {
   get apiBaseUrl() {
     return process.env.API_BASE_URL ?? 'http://localhost:8000';
   },
+  get auth0Domain() {
+    return required('AUTH0_DOMAIN');
+  },
   get tokenUrl() {
     return `https://${required('AUTH0_DOMAIN')}/oauth/token`;
+  },
+  get audience() {
+    return required('AUTH0_AUDIENCE');
+  },
+  // Must be an allowed callback URL of the Auth0 application.
+  get redirectUri() {
+    return `${this.appBaseUrl}/`;
   },
   get clientId() {
     return required('AUTH0_CLIENT_ID');

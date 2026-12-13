@@ -1,7 +1,7 @@
+import { useAuth0 } from '@auth0/auth0-react';
 import { screen } from '@testing-library/react';
 import { useQuery } from '@tanstack/react-query';
 
-import { useAuthStub } from './authStub';
 import { validConfig } from './mocks/handlers';
 import { renderWithProviders } from './utils';
 
@@ -9,7 +9,7 @@ import { useConfig } from '@/config/useConfig';
 
 function Probe() {
   const { backendUrl } = useConfig();
-  const auth = useAuthStub();
+  const auth = useAuth0();
   return (
     <p>
       {backendUrl} {String(auth.isAuthenticated)}

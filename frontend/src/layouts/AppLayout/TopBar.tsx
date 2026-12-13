@@ -1,3 +1,4 @@
+import { useAuth0 } from '@auth0/auth0-react';
 import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -7,7 +8,12 @@ import { Link as RouterLink } from 'react-router';
 
 import { ColorSchemeToggle } from './ColorSchemeToggle';
 
-export function TopBar() {
+import { useConfig } from '@/config/useConfig';
+
+export function TopBar({ busy = false }: { busy?: boolean }) {
+  const { isAuthenticated, isLoading, logout } = useAuth0();
+  const { redirectUri } = useConfig().idp.auth0;
+
   return (
     <AppBar position="static" color="default" elevation={0}>
       <Toolbar>
@@ -16,9 +22,23 @@ export function TopBar() {
         </Typography>
         <Box sx={{ flexGrow: 1 }} />
         <ColorSchemeToggle />
-        <Button component={RouterLink} to="/login">
-          Login
-        </Button>
+        {/* Neither button until the SDK knows who this is, so the label never flips. */}
+        {!isLoading &&
+          !busy &&
+          (isAuthenticated ? (
+            <>
+              <Button component={RouterLink} to="/profile">
+                Profile
+              </Button>
+              <Button onClick={() => void logout({ logoutParams: { returnTo: redirectUri } })}>
+                Logout
+              </Button>
+            </>
+          ) : (
+            <Button component={RouterLink} to="/login">
+              Login
+            </Button>
+          ))}
       </Toolbar>
     </AppBar>
   );

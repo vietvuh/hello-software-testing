@@ -13,6 +13,7 @@
     "test:api:public": "playwright test --project=api-public",
     "test:e2e": "playwright test --project=e2e-public --project=e2e-auth",
     "test:e2e:public": "playwright test --project=e2e-public",
+    "test:e2e:browsers": "playwright test --project=e2e-*-firefox --project=e2e-*-webkit",
     "report": "playwright show-report",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",

@@ -28,8 +28,8 @@ flow, and Go + Echo token validation.
    Grant types: Authorization Code (PKCE) and Refresh Token, with refresh token rotation.
 2. Auth0 **API** with an identifier used as the token `audience`, signing RS256, so access
    tokens are JWTs the backend can validate via the tenant JWKS.
-3. **Post-login Action** adding the user's name to the access token as a namespaced claim
-   (e.g. `https://hello-software-testing/name`) for `/greeting`.
+3. **Post-login Action** adding the user's name to the access token as the `full-name` claim
+   (DEC-31) for `/greeting`.
 4. A **test user** in the user pool (reference §2.4), and later a test-only client, for
    automated tests. Credentials are stored only in GitHub Actions secrets.
 5. Project-specific settings recorded on top of the reference guide (callback URLs,

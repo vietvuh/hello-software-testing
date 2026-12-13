@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
 | Epic | EP-4 |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-02, 04, 05, 06, 21 ([docs/requirements](../../requirements/README.md)) |
 | Area | backend, security |
 | Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) §5.5, §6.3 |
@@ -68,19 +68,25 @@ Scenario: Public APIs need no token
   Then the response is 200
 ```
 
-## Candidate stories
+## Tasks
 
-- JWKS fetch and cache.
-- JWT verification middleware with exact 401 bodies.
-- Wire middleware to private routes and config.
+A technical feature, so it breaks down directly into tasks.
+
+| Task | Title | Depends on | Estimate | Status | Issue |
+| --- | --- | --- | --- | --- | --- |
+| [TK-56](FT-9-tasks/TK-56-backend-oidc-jwt-verification.md) | Backend OIDC integration with Auth0: protect private APIs | TK-4, TK-31, TK-52 | M | In progress | — |
+| [TK-57](FT-9-tasks/TK-57-playwright-tests-jwt-verification.md) | Playwright end-to-end tests for JWT verification | TK-56 | M | In progress | — |
 
 ## Test focus
 
-- Equivalence partitioning on tokens (valid / missing / illegal) and decision table for
-  failure reasons → error code.
-- Boundary on expiry (just expired, just valid with skew).
-- Unit tests with a stub JWKS; API tests with a real test-user token (OQ-07).
+- [Test design](../../test/FT-9/test-design.md), [functional cases](../../test/FT-9/test-cases/)
+  (TC-GREET, automated by TK-57) and [unit cases](../../test/FT-9/unit-tests/) (TC-JWT, part
+  of TK-56).
 
 ## Dependencies
 
 - FT-1 (backend layout, OpenAPI), FT-3 (Auth0 API and audience).
+
+## Open questions
+
+- None. OQ-23 and OQ-24 are answered by DEC-29.

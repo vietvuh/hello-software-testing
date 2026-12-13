@@ -5,7 +5,7 @@
 | DEC-01 | 2026-12-06 | Withdrawn. It belonged to the earlier GitHub-only design and no longer applies; see DEC-02. | Withdrawn | — |
 | DEC-02 | 2026-12-06 | **Auth0 is the IdP and holds the user pool.** Auth0 authenticates users and issues the tokens (ID, access, refresh). The SPA logs in with Authorization Code + PKCE against Auth0 directly. The backend only verifies the Auth0 JWT access token (signature via Auth0 JWKS, issuer, audience, expiry); it has no login or token endpoints. Setup: [Auth0 Getting Started](../references/Auth0-Getting-Started.md). | Agreed | REQ-APP-06, 15, 20, REQ-CON-03 |
 | DEC-03 | 2026-12-06 | Frontend uses React Router hash routes: `/`, `/#/login`, `/#/profile` (DEC-19). | Agreed | REQ-APP-15, 17 |
-| DEC-04 | 2026-12-06 | The user's name reaches the access token through an Auth0 post-login Action adding a namespaced claim. | Proposed | REQ-APP-07 |
+| DEC-04 | 2026-12-06 | The user's name reaches the access token through an Auth0 post-login Action adding a namespaced claim. Replaced by DEC-31. | Withdrawn | REQ-APP-07 |
 | DEC-05 | 2026-12-06 | Backlog stays in repo docs until the product owner asks to sync to GitHub Project 2; sync runs with the owner's `gh` CLI. | Agreed | REQ-PRC-06 |
 | DEC-06 | 2026-12-06 | The talk outline is published at `docs/talk/` without its private prep checklist. | Agreed | REQ-PRC-07 |
 | DEC-07 | 2026-12-06 | EP-4 covers only authentication and authorization (login, logout, token verification). The personal greeting and signed-in top bar extend the landing page (EP-2, FT-12); the Profile page is its own epic (EP-5). | Proposed | REQ-APP-03, 16 to 18, 22 |
@@ -30,6 +30,14 @@
 | DEC-26 | 2026-12-12 | `CORS_ALLOWED_ORIGINS` accepts only exact origins (`scheme://host[:port]`). `*`, other wildcards and malformed entries stop the backend at start-up. | Agreed | REQ-APP-24, TK-31, OQ-22 |
 | DEC-27 | 2026-12-12 | When `APP_NAME` is not set, or is blank (empty or only spaces), the backend starts and `/hello` uses the name `Hello Software Testing`. | Agreed | REQ-APP-01, FT-5 |
 | DEC-28 | 2026-12-12 | Landing page: the message from `/hello` is the page heading. While it is loading, a loading indicator is shown. If the call fails or the answer has no usable `message`, the page shows an alert "The welcome message is not available right now. Please try again later." with no technical details; the top bar stays. | Agreed | REQ-APP-13, 14, FT-4 |
+| DEC-29 | 2026-12-12 | Token checks: 60 seconds of clock skew on `exp` and `nbf`; the `Bearer` scheme ignores letter case; an empty `Authorization` header counts as a missing token; a token without `sub` is illegal. | Agreed | REQ-APP-04, 05, 21, TK-56 |
+| DEC-30 | 2026-12-12 | Signed-in Playwright tests log in with the Authorization Code flow and PKCE driven by the `setup` project itself: it opens Auth0 `/authorize`, fills in Universal Login, reads the code from the redirect and exchanges it at `/oauth/token`. The frontend is not needed, so API tests do not wait for FT-8. It replaces the "through the app" part of DEC-25. E2E tests of login still go through the app (FT-8). | Agreed | REQ-TST-07, OQ-07, TK-57 |
+| DEC-31 | 2026-12-13 | The user's name reaches the access token in the claim `full-name`, added by an Auth0 post-login Action. `/greeting` answers `Hello <full-name>`, or `Hello <sub>` when the claim is absent or empty. | Agreed | REQ-APP-07, FT-12, TK-27 |
+| DEC-32 | 2026-12-13 | FT-8 adds the **Logout** button: a signed-in user's top bar shows Logout instead of Login. FT-12 adds the Profile link and the greeting. | Proposed | REQ-APP-19, FT-8, FT-12 |
+| DEC-33 | 2026-12-13 | Every failed login (cancel, Auth0 error, `state` mismatch, refused code exchange) shows on the login page "Login did not complete. Please try again." with no technical details. | Proposed | REQ-APP-15, FT-8 |
+| DEC-34 | 2026-12-13 | A silent login that gets no answer is given up after 10 seconds (the SDK default is 60), and the visitor view is shown. | Proposed | REQ-APP-23, FT-13 |
+| DEC-35 | 2026-12-13 | When `/greeting` answers `401`, the app signs the user out locally (no redirect to Auth0) and shows the visitor view. | Proposed | REQ-APP-16, FT-12 |
+| DEC-36 | 2026-12-13 | When `/greeting` fails in any other way, the landing page shows "Your greeting is not available right now. Please try again later." with no technical details, and the user stays signed in. | Proposed | REQ-APP-16, FT-12 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
@@ -44,4 +52,10 @@
 | OQ-12 | Should the Profile page also show decoded access-token claims (audience, scopes, expiry) as a teaching aid? | Not decided. | REQ-APP-18 |
 | OQ-13 | Third-party-cookie mitigation for silent login: Auth0 custom domain, top-level `prompt=none` redirect, or both? | Top-level redirect as fallback now; custom domain when deployed. | REQ-APP-23 |
 | OQ-21 | Auth0 tenant name and region (sets `AUTH0_DOMAIN`). | Not decided. | REQ-APP-06 |
+| OQ-23 | How large is the clock-skew allowance for `exp` and `nbf` (FT-9 says "small")? | Answered: 60 seconds (DEC-29). | REQ-APP-21, FT-9 |
+| OQ-24 | Is a lower-case `bearer` scheme accepted, and is an empty `Authorization` header a missing or an illegal token? | Answered: `bearer` is accepted and an empty header counts as missing (DEC-29). | REQ-APP-04, 05 |
+| OQ-25 | FT-8 says logout ends the session through `/oidc/logout`; `logout()` of the Auth0 React SDK calls `/v2/logout`. Which one? | Use the SDK default: checked in TK-58, `/v2/logout` ends the Auth0 session and returns to `/`. | REQ-APP-19, FT-8 |
+| OQ-26 | The SDK hint cookie expires after one day. Should it last as long as the Auth0 session (`sessionCheckExpiryDays`)? | Keep the default until the tenant session lifetime is decided. | REQ-APP-23, FT-13 |
+| OQ-27 | Should a rejected token also end the Auth0 session? With DEC-35 the next click on **Login** signs in again without a password. | Keep the Auth0 session. | REQ-APP-16, FT-12 |
+| OQ-28 | For database users the `full-name` claim is the e-mail address, so the greeting shows it. Is that the intended name? | Show what the API sends. | REQ-APP-07, FT-12, TK-27 |
 | OQ-22 | May `CORS_ALLOWED_ORIGINS` be the wildcard `*`? | Answered: no, it is rejected at start-up (DEC-26). | REQ-APP-24 |

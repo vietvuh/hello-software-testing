@@ -7,10 +7,10 @@ The project is scaffolded (TK-33): `package.json`, `tsconfig.json`, `playwright.
 `.env.example`, `.gitignore` and the folders exist. Lint and format are in place (TK-34):
 `eslint.config.mjs`, `.prettierrc`, `.prettierignore`, `.editorconfig` and the `lint`,
 `lint:fix`, `format`, `format:check` and `check` scripts. The health client, the public API
-fixtures and the first test, `tests/api/public/health.spec.ts` (TK-35), are built. Still
-missing:
+fixtures and the first test, `tests/api/public/health.spec.ts` (TK-35), are built. The login and logout E2E tests
+(TK-59) are built. Still missing:
 
-- The `setup` spec and the secured tests (they need FT-3, FT-8 and FT-13).
+- The E2E tests of the signed-in pages (they need FT-11, FT-12 and FT-13).
 
 Installed versions (lockfile): `@playwright/test` 1.66.0, `typescript` 6.0.3 (pinned `~6.0.3`,
 see [TypeScript version](#typescript-version)), `dotenv` 18.0.10, `@types/node` 26.6.12,
@@ -40,7 +40,7 @@ non-zero with its own message.
 | Runtime          | Node.js 26 LTS, pinned in `.nvmrc` and `engines`                                   | Same version as the frontend (DEC-18)                                 |
 | Language         | TypeScript, strict                                                                 |                                                                       |
 | Test runner      | `@playwright/test` 1.x                                                             | Exact version fixed by the lockfile                                   |
-| Browser          | Chromium (`Desktop Chrome`)                                                        | Add more browsers only with a reason                                  |
+| Browser          | Chromium; Firefox and WebKit for silent login                                      | Add more browsers only with a reason                                  |
 | Package manager  | npm, `package-lock.json` committed                                                 | `npm ci` in CI                                                        |
 | Environment file | `dotenv` (config) and `process.loadEnvFile` (`env.ts`)                             | Load `playwright/.env` when it exists; real environment variables win |
 | Response schemas | `zod` (optional)                                                                   | Only where a contract check needs more than a few `expect`s           |
@@ -62,6 +62,8 @@ API_BASE_URL=http://localhost:8000
 # Auth0, only needed for the secured suites
 AUTH0_DOMAIN=your-tenant.auth0.com
 AUTH0_CLIENT_ID=
+# The API identifier, the same value as in backend/.env
+AUTH0_AUDIENCE=
 
 # Test user (TK-28)
 AUTH0_TEST_USERNAME=
@@ -78,15 +80,20 @@ AUTH0_TEST_PASSWORD=
 
 ## Playwright configuration
 
-`playwright.config.ts` defines five projects:
+`playwright.config.ts` defines five projects, plus four for the silent-login files in other
+browsers:
 
-| Project      | Folder               | Needs                               | Depends on |
-| ------------ | -------------------- | ----------------------------------- | ---------- |
-| `setup`      | `tests/setup/`       | Auth0 test user                     | none       |
-| `api-public` | `tests/api/public/`  | backend                             | none       |
-| `api-auth`   | `tests/api/secured/` | backend, and frontend for the login | `setup`    |
-| `e2e-public` | `tests/e2e/public/`  | frontend, backend                   | none       |
-| `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user  | `setup`    |
+| Project      | Folder               | Needs                              | Depends on |
+| ------------ | -------------------- | ---------------------------------- | ---------- |
+| `setup`      | `tests/setup/`       | Auth0 test user (no frontend)      | none       |
+| `api-public` | `tests/api/public/`  | backend                            | none       |
+| `api-auth`   | `tests/api/secured/` | backend, Auth0 test user           | `setup`    |
+| `e2e-public` | `tests/e2e/public/`  | frontend, backend                  | none       |
+| `e2e-auth`   | `tests/e2e/secured/` | frontend, backend, Auth0 test user | `setup`    |
+
+`e2e-public-firefox`, `e2e-public-webkit`, `e2e-auth-firefox` and `e2e-auth-webkit` run only
+`silent-login.spec.ts`: cookie rules differ per browser engine (FT-13). `npm run
+test:e2e:browsers` runs them; plain `npm test` also needs both browsers installed.
 
 `api-public` also needs Go for `TC-CORS-05` and `TC-HELLO-02` to `04`, which start a second backend
 (see [design.md](design.md)).
@@ -108,6 +115,7 @@ const ui = {
   screenshot: 'only-on-failure' as const,
 };
 
+// The real file also adds the four Firefox and WebKit projects for silent-login.spec.ts.
 export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
@@ -152,6 +160,7 @@ CI artifacts.
     "test:api:public": "playwright test --project=api-public",
     "test:e2e": "playwright test --project=e2e-public --project=e2e-auth",
     "test:e2e:public": "playwright test --project=e2e-public",
+    "test:e2e:browsers": "playwright test --project=e2e-*-firefox --project=e2e-*-webkit",
     "report": "playwright show-report",
     "lint": "eslint . --max-warnings=0",
     "lint:fix": "eslint . --fix",
@@ -239,7 +248,13 @@ export default tseslint.config(
       'playwright/expect-expect': [
         'warn',
         {
-          assertFunctionNames: ['expectNotFound', 'expectConfigError', 'expectNoCorsAllowHeaders'],
+          assertFunctionNames: [
+            'expectNotFound',
+            'expectConfigError',
+            'expectNoCorsAllowHeaders',
+            'expectTokenRequired',
+            'expectIllegalToken',
+          ],
         },
       ],
     },
@@ -251,7 +266,7 @@ export default tseslint.config(
 A shared assertion function that wraps `expect` is invisible to `playwright/expect-expect`,
 so a spec that only calls it would be reported as having no assertion. Add each such
 function to `assertFunctionNames` (now `expectNotFound`, `expectConfigError`,
-`expectNoCorsAllowHeaders`) instead of turning the rule off.
+`expectNoCorsAllowHeaders`, `expectTokenRequired`, `expectIllegalToken`) instead of turning the rule off.
 
 `.prettierignore` lists `node_modules/`, `playwright-report/`, `test-results/`, `results/`,
 `.auth/` and `package-lock.json`. A lint warning fails the check (`--max-warnings=0`). Do not disable a rule without a comment

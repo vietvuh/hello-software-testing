@@ -88,13 +88,32 @@ func FromEnv(lookup LookupFunc) (Config, error) {
 		appName = defaultAppName
 	}
 
+	domain, audience := get(lookup, "AUTH0_DOMAIN"), get(lookup, "AUTH0_AUDIENCE")
+	if err := checkAuth0(domain, audience); err != nil {
+		return Config{}, err
+	}
+
 	return Config{
 		Port:               port,
 		AppName:            appName,
 		CORSAllowedOrigins: origins,
-		Auth0Domain:        get(lookup, "AUTH0_DOMAIN"),
-		Auth0Audience:      get(lookup, "AUTH0_AUDIENCE"),
+		Auth0Domain:        domain,
+		Auth0Audience:      audience,
 	}, nil
+}
+
+// checkAuth0 requires both Auth0 settings, so a backend that could not verify any token does
+// not start. The issuer and JWKS URL are built from the domain, so it must be a bare host name.
+func checkAuth0(domain, audience string) error {
+	switch {
+	case domain == "":
+		return errors.New("AUTH0_DOMAIN is required")
+	case strings.ContainsAny(domain, "/ "):
+		return fmt.Errorf("invalid AUTH0_DOMAIN %q: use the host name only, e.g. your-tenant.us.auth0.com", domain)
+	case audience == "":
+		return errors.New("AUTH0_AUDIENCE is required")
+	}
+	return nil
 }
 
 // get returns the trimmed value of key, or "" when it is unset.

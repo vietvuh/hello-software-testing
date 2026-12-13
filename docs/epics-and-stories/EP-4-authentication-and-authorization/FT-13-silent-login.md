@@ -4,7 +4,7 @@
 | --- | --- |
 | Issue | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
 | Epic | EP-4 |
-| Status | Draft |
+| Status | In progress |
 | Requirements | REQ-APP-23; REQ-NFR-01 ([docs/requirements](../../requirements/README.md)) |
 | Area | frontend, security |
 | Design reference | [Auth0 Getting Started](../../references/Auth0-Getting-Started.md) §5; [Auth0: Configure silent authentication](https://auth0.com/docs/authenticate/login/configure-silent-authentication) |
@@ -102,6 +102,27 @@ Scenario: Tokens stay in memory
 - Loading state and guard coordination.
 - Third-party-cookie fallback (top-level `prompt=none` redirect).
 
+## Tasks
+
+| ID | Task | Depends on | Estimate | Status |
+| --- | --- | --- | --- | --- |
+| [TK-60](FT-13-tasks/TK-60-silent-login.md) | Silent login on the landing and login pages | TK-58 | M | In progress |
+| [TK-61](FT-13-tasks/TK-61-e2e-silent-login.md) | E2E tests: silent login | TK-59, TK-60 | M | In progress |
+
+Test design: [docs/test/FT-13](../../test/FT-13/test-design.md). Until FT-12 adds the greeting,
+"signed in" is seen as **Logout** in the top bar.
+
+## Findings (trial on the real tenant, Chromium)
+
+- With the FT-8 settings a reload cannot restore the session; `useRefreshTokensFallback` does.
+- After a silent `login_required` the SDK deletes the hint cookie.
+- The hint cookie lives one day (SDK default `sessionCheckExpiryDays`), see OQ-26.
+- With Chromium's third-party cookie blocking flag the hidden check still succeeded, so the
+  blocked case is not confirmed in a real browser. With the hidden answer faked, the full-page
+  check signed the test user in on the real tenant.
+
+Firefox: the silent-login cases pass. WebKit has not been run.
+
 ## Test focus
 
 - Decision table: hint cookie (yes/no) × Auth0 session (valid/expired) × third-party
@@ -118,3 +139,4 @@ Scenario: Tokens stay in memory
 
 - OQ-13: which third-party-cookie mitigation to use (custom domain, top-level redirect, or
   both)?
+- OQ-26: how long should the hint cookie live, compared with the Auth0 session lifetime?

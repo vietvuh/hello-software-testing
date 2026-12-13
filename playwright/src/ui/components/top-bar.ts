@@ -13,6 +13,16 @@ export class TopBar {
     return text.replace(/login/i, '').trim();
   }
 
+  profile(): Locator {
+    return this.root
+      .getByRole('link', { name: 'Profile' })
+      .or(this.root.getByRole('button', { name: 'Profile' }));
+  }
+
+  logout(): Locator {
+    return this.root.getByRole('button', { name: 'Logout' });
+  }
+
   // "Login" renders as a link today (RouterLink); accept a button too, so either passes.
   login(): Locator {
     return this.root

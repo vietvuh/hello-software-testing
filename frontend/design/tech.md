@@ -74,7 +74,7 @@ When a version here changes, update `.kiro/steering/tech.md` in the same change.
 | Emotion                     | `@emotion/styled`                        | 11.14.1             | TK-16        |
 | Roboto font (self-hosted)   | `@fontsource/roboto`                     | 5.3.1 (see note 4)  | TK-16        |
 | React Router (hash routes)  | `react-router`                           | 8.5.4 (see note 3)  | TK-17        |
-| Auth0 SDK                   | `@auth0/auth0-react`                     | 2.31.0 (see note 5) | FT-8         |
+| Auth0 SDK                   | `@auth0/auth0-react`                     | 2.31.0                | FT-8         |
 | TanStack Query              | `@tanstack/react-query`                  | 5.108.7             | TK-18        |
 
 Tools without an npm package: Git hooks, format rules and `.editorconfig` use the packages
@@ -95,7 +95,8 @@ Notes:
 4. Roboto is self-hosted: `src/theme/fonts.ts` imports the 300, 400, 500 and 700 weights
    from `@fontsource/roboto`, and Vite bundles the files. No request goes to a Google Fonts
    host.
-5. `@auth0/auth0-react` is listed here but not installed yet; FT-8 adds it.
+5. `@auth0/auth0-react` brings `browser-tabs-lock`, whose install script only prints a message.
+   `pnpm-workspace.yaml` sets it to not run (`allowBuilds`).
 
 ## Runtime configuration (`/config.json`)
 

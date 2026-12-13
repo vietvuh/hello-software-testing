@@ -62,8 +62,8 @@ Auth0 setup (one tenant, documented in `docs/design/`):
   web origin: `http://localhost:5173`. Refresh token rotation enabled.
 - An **API** whose identifier is `AUTH0_AUDIENCE`. Requesting this audience makes Auth0
   return a JWT access token (without it the access token is opaque).
-- A **post-login Action** that adds the user's name to the access token as a namespaced
-  custom claim, e.g. `https://hello-software-testing/name`, because Auth0 access tokens
+- A **post-login Action** that adds the user's name to the access token as the custom
+  claim `full-name`, because Auth0 access tokens
   don't carry `name` by default. The backend reads that claim, falling back to `sub`.
 
 Flow:
