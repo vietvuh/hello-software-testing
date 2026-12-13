@@ -21,4 +21,4 @@ users share one IP?"* could have changed the day.
 
 ---
 
-[← Previous](1_5-in-the-sprint.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](2_0-test-design-and-test-cases.md) · 1.6
+[← Previous](1_5-in-the-sprint.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_7-tests-before-production.md) · 1.6

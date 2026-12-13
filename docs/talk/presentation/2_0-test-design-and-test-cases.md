@@ -28,4 +28,4 @@ How we decide what to test, write it down as test cases, run them and report the
 
 ---
 
-[← Previous](1_6-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](2_1-test-design-before-test-cases.md) · 2
+[← Previous](1_7-tests-before-production.md) · [Agenda](AGENDA.md) · [Next →](2_1-test-design-before-test-cases.md) · 2
