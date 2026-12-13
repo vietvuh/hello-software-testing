@@ -15,6 +15,8 @@ One test design **per feature**, written from the requirements, before the code.
 
 Spend the most effort where a failure costs the most.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](2_3-design-before-code.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_5-test-design-template.md) · 2.4

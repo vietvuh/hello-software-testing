@@ -26,6 +26,8 @@ expect(await response.json()).toEqual({ message: `Hello ${name}` });
 - Clients (`greetingClient`) and assertions (`expectTokenRequired`) are written once and shared.
 - Run the public ones with `npm run test:api:public` in `playwright/`.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](3_4-test-doubles.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_6-e2e-ui.md) · 3.5

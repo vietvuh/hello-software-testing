@@ -14,6 +14,8 @@ AC: a visitor or signed-in user sees the right top bar
 - Unclear points are found while a change still costs only a conversation.
 - Testing can start as soon as the feature is ready.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](1_3-shared-understanding.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_5-in-the-sprint.md) · 1.4

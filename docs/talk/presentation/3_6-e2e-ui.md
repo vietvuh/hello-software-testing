@@ -26,6 +26,8 @@ test('TC-LAND-08 a signed-in user sees the greeting of /greeting @e2e', async ({
 - Habits that last: Arrange, Act, Assert; Page Objects (`landingPage`); independent tests; fix a
   flaky test, do not just retry it.
 
+> Speaker note: FOCUS, about 2.5 min.
+
 ---
 
 [← Previous](3_5-functional-testing.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_7-e2e-oauth2-flow.md) · 3.6

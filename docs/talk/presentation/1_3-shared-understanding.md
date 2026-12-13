@@ -21,6 +21,8 @@ feature requirements, then writes the cases. More in Part 2.
 
 **No testable AC, no sprint.**
 
+> Speaker note: FOCUS, about 2.5 min.
+
 ---
 
 [← Previous](1_2-before-the-sprint.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_4-test-cases-before-code.md) · 1.3

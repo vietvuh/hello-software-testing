@@ -32,6 +32,8 @@ tools and teams call it a mock.
 
 Reference: [Test Double, xUnit Patterns](http://xunitpatterns.com/Test%20Double.html)
 
+> Speaker note: FAST, about 30 s. One sentence, then move on. If you are late, skip this one.
+
 ---
 
 [← Previous](3_3-unit-tests.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_5-functional-testing.md) · 3.4

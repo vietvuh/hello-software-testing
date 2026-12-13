@@ -19,6 +19,8 @@ world and notice what the design missed.
 cases to the backlog, and **raise concerns** to the team. In our go-live story, *"what if many
 users share one IP?"* could have changed the day.
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](1_5-in-the-sprint.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_7-tests-before-production.md) · 1.6

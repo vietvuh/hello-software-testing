@@ -16,6 +16,8 @@ Automated tests can run on a schedule and on every important event:
 The team that changes the code in year three may not be the team that wrote it; the tests
 remember what must keep working.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](3_0-automation-testing.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_2-three-levels.md) · 3.1

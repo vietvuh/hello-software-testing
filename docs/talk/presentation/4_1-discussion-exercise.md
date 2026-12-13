@@ -1,4 +1,4 @@
-# Your turn (6 minutes)
+# Your turn (5 minutes)
 
 Now it is your turn to apply these ideas to a system you know: course enrolment.
 
@@ -20,6 +20,8 @@ Scenario: Enrol in a full course
 
 > Speaker note: review 2 or 3 answers live. Ideas if quiet: two students take the last seat
 > at once; timetable clash; expired session.
+
+> Speaker note: EXERCISE, about 5 min. Run this in Part 2, right after slide 2.8.
 
 ---
 

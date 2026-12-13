@@ -11,6 +11,8 @@ Preparation is done and the sprint starts. This is what happens to each backlog 
 3. A bug is found? It is **recorded in the backlog**.
 4. The results go into the **test report**.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](1_4-test-cases-before-code.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](1_6-testing-does-not-stop.md) · 1.5

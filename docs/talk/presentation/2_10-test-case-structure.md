@@ -17,6 +17,8 @@ a visitor sees the top bar and the welcome message
 
 Someone else must be able to run it **without asking you**.
 
+> Speaker note: FAST, about 30 s. One sentence, then move on.
+
 ---
 
 [← Previous](2_9-break-down-the-acceptance-criteria.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_11-from-test-case-to-automation.md) · 2.10

@@ -15,6 +15,8 @@ we ask three questions.
 - **Test the edges** of every limit, just inside and just outside (*boundary value analysis*).
 - **Follow the states**: what may happen before, during and after? (*state transition*)
 
+> Speaker note: FOCUS, about 3 min. Next, run the exercise on slide 4.1, then come back to 2.9.
+
 ---
 
 [← Previous](2_7-test-cases-from-feature-and-design.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_9-break-down-the-acceptance-criteria.md) · 2.8

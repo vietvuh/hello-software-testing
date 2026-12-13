@@ -18,6 +18,8 @@ A person can:
 
 **We need both.**
 
+> Speaker note: NORMAL, about 1 min. Explain the main point.
+
 ---
 
 [← Previous](2_11-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Section 2](2_0-test-design-and-test-cases.md) · [Next →](2_13-test-report.md) · 2.12

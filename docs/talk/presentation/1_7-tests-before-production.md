@@ -27,6 +27,8 @@ accepted any bug that is still open.
 
 Remember our go-live story: *"many users behind one IP address"* was never tested.
 
+> Speaker note: FOCUS, about 2.5 min. Checkpoint: Part 1 ends at 0:19.
+
 ---
 
 [← Previous](1_6-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Section 1](1_0-testing-in-agile-delivery.md) · [Next →](2_0-test-design-and-test-cases.md) · 1.7
