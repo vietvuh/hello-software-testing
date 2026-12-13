@@ -56,6 +56,15 @@ Scenario: Token is not shown
   name, non-ASCII characters).
 - Accessibility: headings and labels usable with role locators.
 
+## Tasks
+
+| ID | Task | Status |
+| --- | --- | --- |
+| [TK-66](FT-11-tasks/TK-66-profile-user-information.md) | Profile page: user information from the ID token (frontend) | Draft |
+| [TK-67](FT-11-tasks/TK-67-e2e-profile-user-information.md) | E2E tests with Playwright | Draft |
+
+Test design: [docs/test/FT-11](../../test/FT-11/test-design.md).
+
 ## Dependencies
 
 - FT-8 (signed-in state, ID token), FT-10 (guard), FT-3 (Auth0 profile and email scopes).
@@ -63,3 +72,4 @@ Scenario: Token is not shown
 ## Open questions
 
 - OQ-12: also show decoded access-token claims (audience, scopes, expiry) as a teaching aid?
+- [DEC-39, DEC-40](../../requirements/decisions.md) (Proposed): what the card shows, and the fallbacks.

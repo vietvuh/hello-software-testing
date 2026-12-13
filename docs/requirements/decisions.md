@@ -38,6 +38,10 @@
 | DEC-34 | 2026-12-13 | A silent login that gets no answer is given up after 10 seconds (the SDK default is 60), and the visitor view is shown. | Proposed | REQ-APP-23, FT-13 |
 | DEC-35 | 2026-12-13 | When `/greeting` answers `401`, the app signs the user out locally (no redirect to Auth0) and shows the visitor view. | Proposed | REQ-APP-16, FT-12 |
 | DEC-36 | 2026-12-13 | When `/greeting` fails in any other way, the landing page shows "Your greeting is not available right now. Please try again later." with no technical details, and the user stays signed in. | Proposed | REQ-APP-16, FT-12 |
+| DEC-37 | 2026-12-13 | A visitor redirected from `/#/profile` to the login page returns to `/#/profile` after signing in, also after a failed attempt. A login started anywhere else ends on `/`. | Proposed | REQ-APP-22, FT-10, OQ-11 |
+| DEC-38 | 2026-12-13 | The full-page `prompt=none` check (FT-13) also runs on a fresh load of `/#/profile`, not only of the landing and login pages. | Proposed | REQ-APP-22, 23, FT-10 |
+| DEC-39 | 2026-12-13 | The profile card shows picture or initials, name, email with verification badge, nickname, user ID and "Session expires", which is the `exp` of the ID token. Access-token claims are not shown (OQ-12 stays open). | Proposed | REQ-APP-18, FT-11 |
+| DEC-40 | 2026-12-13 | A missing or blank claim reads "Not provided". Without a usable picture the initials of the first and last word of the name are shown, without a name a person icon. The email badge is "Verified" or "Not verified" after `email_verified`, and absent when the claim or the email is. | Proposed | REQ-APP-18, FT-11 |
 ## Open questions
 | ID | Question | Our current reading | Affects |
 | --- | --- | --- | --- |
