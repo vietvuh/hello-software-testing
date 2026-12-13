@@ -54,7 +54,7 @@ links to the previous and next one.
 | [0. Why do we test?](0_0-why-do-we-test.md) | 0.1 to 0.5 |
 | [1. Testing in the Agile delivery flow](1_0-testing-in-agile-delivery.md) | 1.1 to 1.6 |
 | [2. Test design and test cases](2_0-test-design-and-test-cases.md) | 2.1 to 2.12 |
-| [3. Automation testing](3_0-automation-testing.md) | 3.1 to 3.7 |
+| [3. Automation testing](3_0-automation-testing.md) | 3.1 to 3.9 |
 | [4. Wrap-up, discussion and Q&A](4_0-wrap-up.md) | 4.1 to 4.3 |
 
 ## Source material

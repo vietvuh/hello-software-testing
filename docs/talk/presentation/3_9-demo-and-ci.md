@@ -25,4 +25,4 @@ Merge to main ─> build Docker image ─> push to ghcr.io
 
 ---
 
-[← Previous](3_6-performance-k6.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](4_0-wrap-up.md) · 3.7
+[← Previous](3_8-performance-and-load.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](4_0-wrap-up.md) · 3.9

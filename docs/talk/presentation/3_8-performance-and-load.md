@@ -1,16 +1,21 @@
-# Performance with k6
+# Performance and load testing
 
-So far we checked that features work. Now we ask whether they still work when many users arrive.
+So far we checked that features work. Now we ask whether they **still** work when many users arrive.
 
-**Scenario:** everyone opens the app at 8:00 AM. Does `/hello` still answer quickly?
+We use it to:
+
+- test the system under a **high workload**;
+- **measure the limits** of its performance;
+- verify that it **scales** and stays **highly available**.
+
+Common tools: **JMeter** (long established) and **Grafana k6** (newer, tests written as code).
+
+**Scenario:** everyone opens the app at 8:00 AM.
 
 > This script is an **illustration**: the k6 suite is not in the repository yet
 > (requirement REQ-TST-05).
 
 ```javascript
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
 export const options = {
   stages: [
     { duration: '1m', target: 200 }, // ramp up
@@ -31,9 +36,9 @@ export default function () {
 ```
 
 - Test types: smoke, load, stress, spike, soak.
-- **p95** tells you more than the average; thresholds make it pass or fail.
+- **p95** tells you more than the average; thresholds make the run pass or fail.
 - Never load-test production without approval.
 
 ---
 
-[← Previous](3_5-test-code-patterns.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_7-demo-and-ci.md) · 3.6
+[← Previous](3_7-e2e-oauth2-flow.md) · [Agenda](AGENDA.md) · [Section 3](3_0-automation-testing.md) · [Next →](3_9-demo-and-ci.md) · 3.8

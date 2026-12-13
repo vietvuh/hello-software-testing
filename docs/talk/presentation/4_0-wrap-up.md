@@ -10,4 +10,4 @@ Your turn to practise, the main points to remember, and your questions.
 
 ---
 
-[← Previous](3_7-demo-and-ci.md) · [Agenda](AGENDA.md) · [Next →](4_1-discussion-exercise.md) · 4
+[← Previous](3_9-demo-and-ci.md) · [Agenda](AGENDA.md) · [Next →](4_1-discussion-exercise.md) · 4
