@@ -21,4 +21,4 @@
 
 ---
 
-[← Previous](15-example-marketplace-order.md) · [Agenda](AGENDA.md) · [Next →](17-test-case.md) · 16/27
+[← Previous](15-test-design-template.md) · [Agenda](AGENDA.md) · [Next →](17-profile-page-dependencies.md) · 16/34

@@ -1,0 +1,18 @@
+# Test cases: start from the feature and its design
+
+**Feature** ([FT-4 landing page](../../epics-and-stories/EP-2-landing-page/FT-4-landing-page-top-bar-and-welcome.md)):
+a top bar with **Login**, and a welcome message from the backend.
+
+**Test design** ([FT-4](../../test/FT-4/test-design.md)): the page moves between states.
+
+```text
+open / reload ─> LOADING ─> MESSAGE SHOWN
+                    │
+                    └─────> ERROR SHOWN ─ reload ─> LOADING
+```
+
+Each **arrow** and each kind of backend answer needs a test case.
+
+---
+
+[← Previous](19-example-marketplace-order.md) · [Agenda](AGENDA.md) · [Next →](21-break-down-the-acceptance-criteria.md) · 20/34

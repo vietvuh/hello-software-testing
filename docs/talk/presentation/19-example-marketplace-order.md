@@ -21,4 +21,4 @@ The feature is "place an order", but the test design **must cover the inventory 
 
 ---
 
-[← Previous](14-test-design-top-down.md) · [Agenda](AGENDA.md) · [Next →](16-design-techniques.md) · 15/27
+[← Previous](18-profile-page-test-design.md) · [Agenda](AGENDA.md) · [Next →](20-test-cases-from-feature-and-design.md) · 19/34

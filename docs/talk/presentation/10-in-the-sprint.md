@@ -11,4 +11,4 @@
 
 ---
 
-[← Previous](09-test-cases-before-code.md) · [Agenda](AGENDA.md) · [Next →](11-testing-does-not-stop.md) · 10/27
+[← Previous](09-test-cases-before-code.md) · [Agenda](AGENDA.md) · [Next →](11-testing-does-not-stop.md) · 10/34

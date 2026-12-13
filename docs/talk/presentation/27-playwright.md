@@ -20,4 +20,4 @@ test('TC-GREET-02 a request without a token is rejected @api', async ({ greeting
 
 ---
 
-[← Previous](20-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](22-playwright-e2e.md) · 21/27
+[← Previous](26-pyramid-and-traceability.md) · [Agenda](AGENDA.md) · [Next →](28-playwright-e2e.md) · 27/34

@@ -32,25 +32,40 @@ If a part runs long, cut its examples, never the discussion block.
 
 ## 2. Test design and test cases (12 min)
 
+### Test design
+
 12. [Test design first, test cases second](12-test-design-before-test-cases.md)
 13. [Design is testable too](13-design-before-code.md)
-14. [Test design, top-down](14-test-design-top-down.md)
-15. [Example: placing an order on a marketplace](15-example-marketplace-order.md)
+14. [How do we write a test design?](14-how-to-write-a-test-design.md)
+15. [A test design template](15-test-design-template.md)
 16. [Choosing cases: use techniques, do not guess](16-design-techniques.md)
-17. [Writing a test case, bottom-up from the AC](17-test-case.md)
-18. [Executing tests, and patterns that last](18-execution-and-patterns.md)
+17. [Example: the Profile page does not stand alone](17-profile-page-dependencies.md)
+18. [The Profile page test design](18-profile-page-test-design.md)
+19. [Example: placing an order on a marketplace](19-example-marketplace-order.md)
+
+### Test cases
+
+20. [Test cases: start from the feature and its design](20-test-cases-from-feature-and-design.md)
+21. [Break the Acceptance Criteria into test cases](21-break-down-the-acceptance-criteria.md)
+22. [The structure of a test case](22-test-case-structure.md)
+
+### Testing methods: automated and manual
+
+23. [From test case to automated test](23-from-test-case-to-automation.md)
+24. [Why manual testing still matters](24-why-manual-testing.md)
 
 ## 3. Automation testing (10 min)
 
-19. [Coding: unit tests belong to developers](19-unit-tests.md)
-20. [Test pyramid and traceability](20-pyramid-and-traceability.md)
-21. [Automation. Two tools, two questions](21-playwright.md)
-22. [E2E: what the user sees](22-playwright-e2e.md)
-23. [Performance with k6](23-performance-k6.md)
-24. [Live demo, then the CI gate](24-demo-and-ci.md)
+25. [Coding: unit tests belong to developers](25-unit-tests.md)
+26. [Test pyramid and traceability](26-pyramid-and-traceability.md)
+27. [Automation. Two tools, two questions](27-playwright.md)
+28. [E2E: what the user sees](28-playwright-e2e.md)
+29. [Test code patterns that last](29-test-code-patterns.md)
+30. [Performance with k6](30-performance-k6.md)
+31. [Live demo, then the CI gate](31-demo-and-ci.md)
 
 ## 4. Wrap-up, discussion and Q&A (20 min)
 
-25. [Your turn (6 minutes)](25-discussion-exercise.md)
-26. [Five takeaways](26-takeaways.md)
-27. [Career angle and Q&A](27-career-and-qa.md)
+32. [Your turn (6 minutes)](32-discussion-exercise.md)
+33. [Five takeaways](33-takeaways.md)
+34. [Career angle and Q&A](34-career-and-qa.md)

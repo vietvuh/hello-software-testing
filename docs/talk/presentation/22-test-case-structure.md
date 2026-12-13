@@ -1,0 +1,20 @@
+# The structure of a test case
+
+[TC-LAND-01](../../test/FT-4/test-cases/TC-LAND-01-TK-54-visitor-sees-welcome.md):
+a visitor sees the top bar and the welcome message
+
+| Part | Content |
+| --- | --- |
+| ID and links | TC-LAND-01, FT-4, TK-54, AC "Visitor sees the welcome message" |
+| Type / Priority | Positive / High |
+| Preconditions | Frontend running; the backend answer is stubbed |
+| Test data | `200 {"message": "Welcome to Hello Testing"}` |
+| Steps | 1. Open `/` |
+| Expected result | Heading is the message; **Login** shown; no alert, no loading |
+| Automated test | `playwright/tests/e2e/public/landing.spec.ts` |
+
+Someone else must be able to run it **without asking you**.
+
+---
+
+[← Previous](21-break-down-the-acceptance-criteria.md) · [Agenda](AGENDA.md) · [Next →](23-from-test-case-to-automation.md) · 22/34

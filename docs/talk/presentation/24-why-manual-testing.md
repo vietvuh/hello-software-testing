@@ -1,0 +1,21 @@
+# Why manual testing still matters
+
+An automated test checks **only what was designed**. It is fixed until someone changes it.
+
+A person can:
+
+- go across the **whole system** and notice what nobody designed,
+- think like a **real user**: impatient, confused, curious,
+- ask "is this right?", not only "does it match?",
+- find remaining issues, **add test cases** to the backlog and **raise concerns**.
+
+| Automated testing | Manual testing |
+| --- | --- |
+| Repeats the known checks, fast | Explores the unknown |
+| Every change, in the pipeline | New features, user experience |
+
+**We need both.**
+
+---
+
+[← Previous](23-from-test-case-to-automation.md) · [Agenda](AGENDA.md) · [Next →](25-unit-tests.md) · 24/34

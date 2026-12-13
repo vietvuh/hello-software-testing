@@ -1,0 +1,18 @@
+# How do we write a test design?
+
+One test design **per feature**, written from the requirements, before the code.
+
+| Step | Question to answer |
+| --- | --- |
+| 1. Scope | What is tested, and what is **not**? |
+| 2. Test basis | Which documents say what is correct? (AC, API spec, pages) |
+| 3. Dependencies | Which other features or settings can change the result? |
+| 4. Techniques | Which inputs and states matter? |
+| 5. Coverage | Does every AC have at least one test case? |
+| 6. Open questions | What is unclear? **Ask, do not guess** |
+
+Spend the most effort where a failure costs the most.
+
+---
+
+[← Previous](13-design-before-code.md) · [Agenda](AGENDA.md) · [Next →](15-test-design-template.md) · 14/34

@@ -15,4 +15,4 @@ The design answers **what** to test and **why**. The test cases answer **how**.
 
 ---
 
-[← Previous](11-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](13-design-before-code.md) · 12/27
+[← Previous](11-testing-does-not-stop.md) · [Agenda](AGENDA.md) · [Next →](13-design-before-code.md) · 12/34
