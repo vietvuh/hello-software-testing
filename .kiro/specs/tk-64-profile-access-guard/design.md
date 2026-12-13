@@ -23,6 +23,7 @@ router state, then as the SDK's `appState`.
 | `src/pages/LoginPage.tsx` | Passes `appState: { from }` to `loginWithRedirect` when the state has a return path |
 | `src/auth/AuthProvider.tsx` | `onRedirectCallback`: clean the address as the SDK does by default (`history.replaceState` to the pathname) and keep the return path in a context |
 | `src/layouts/AppLayout/AppLayout.tsx` | Show `LoadingState` while a return path is pending, navigate to it (`replace`), then clear it |
+| `src/auth/useReturnAfterLogin.ts` (new) | Used by `AppLayout`: navigates to the pending path |
 | `src/auth/LoginFailureRedirect.tsx` | Keeps `appState.from` in the login page state on failure |
 | `src/auth/loginFailure.ts` | Add `/profile` to `SILENT_LOGIN_PATHS` |
 

@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { Navigate, useLocation } from 'react-router';
 
 import { isLoginFailedState, LOGIN_FAILED_MESSAGE } from '@/auth/loginFailure';
+import { returnPathFrom } from '@/auth/returnPath';
 import { LoadingState } from '@/components/LoadingState';
 
 export function LoginPage() {
@@ -16,7 +17,8 @@ export function LoginPage() {
   const failed = startFailed || isLoginFailedState(location.state);
 
   function login() {
-    loginWithRedirect().catch(() => {
+    const from = returnPathFrom(location.state);
+    loginWithRedirect(from && { appState: { from } }).catch(() => {
       setStartFailed(true);
     });
   }

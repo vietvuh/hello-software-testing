@@ -26,6 +26,13 @@ describe('LoginPage', () => {
     expect(loginWithRedirect).toHaveBeenCalledOnce();
   });
 
+  it('asks to return to the profile page when the guard sent the user here', async () => {
+    const loginWithRedirect = vi.fn(() => Promise.resolve());
+    renderWithProviders(<></>, { fullApp: true, route: '/profile', auth: { loginWithRedirect } });
+    await userEvent.click(await screen.findByRole('button', { name: 'Login' }));
+    expect(loginWithRedirect).toHaveBeenCalledExactlyOnceWith({ appState: { from: '/profile' } });
+  });
+
   it('shows the message when the login cannot start', async () => {
     const loginWithRedirect = vi.fn(() => Promise.reject(new Error('secret detail')));
     renderWithProviders(<LoginPage />, { auth: { loginWithRedirect } });

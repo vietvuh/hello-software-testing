@@ -31,7 +31,7 @@ frontend/
     │   ├── providers.tsx        Providers: Config, Theme, Auth, QueryClient, RouterProvider
     │   └── router.tsx           routes (lazy pages) and createAppRouter() (hash router)
     ├── config/                  schema.ts (Zod), ConfigError.ts, loadConfig.ts, ConfigContext.tsx, ConfigErrorScreen.tsx, tests
-    ├── auth/                    AuthProvider, silent login and failed-login redirect; RequireAuth guard later (FT-10)
+    ├── auth/                    AuthProvider, silent login, failed-login redirect, RequireAuth guard and return after login
     ├── theme/                   tokens.ts (seed color, M3 roles, type scale, radii), theme.ts (createTheme), components.ts (overrides), fonts.ts (bundled Roboto), AppThemeProvider.tsx
     ├── api/                     ApiError.ts, client.ts (fetch + backendUrl + bearer), useApiClient.ts, queryClient.ts
     ├── layouts/AppLayout/       AppLayout.tsx (top bar + <main> + <Outlet/>), TopBar.tsx, ColorSchemeToggle.tsx
@@ -67,7 +67,7 @@ Repo-level files used by the frontend: `.gitattributes` (LF) at the root,
        └── AuthProvider            Auth0Provider, from config.idp.auth0
            └── QueryClientProvider one client per app lifetime (useState initializer)
                └── RouterProvider  from react-router/dom; hash router from createAppRouter()
-                   └── AppLayout   LoginFailureRedirect + useSilentLoginFallback + TopBar + <main> ErrorBoundary > Suspense > <Outlet/>
+                   └── AppLayout   LoginFailureRedirect + useSilentLoginFallback + useReturnAfterLogin + TopBar + <main> ErrorBoundary > Suspense > <Outlet/>
    ```
 
 3. The Auth0 SDK handles a login callback, or runs the silent login when its hint cookie exists
@@ -88,7 +88,8 @@ imported from `react-router/dom`.
 | any other    | `*`        | NotFoundPage | `Not found` |
 
 The landing page shows the message of `GET /backend/v0/hello` (FT-4). The login page starts the
-Auth0 login; Profile and Not found are a heading only (FT-10, FT-11). `AppLayout` renders the top bar (title, color scheme toggle,
+Auth0 login; Profile and Not found are a heading only (FT-11). Profile is a child of the
+`RequireAuth` route (see "Profile guard"). `AppLayout` renders the top bar (title, color scheme toggle,
 **Login** link to `/#/login`, or **Logout**
 when signed in) above a `main` landmark. The page sits in an `ErrorBoundary`
 keyed by the pathname, so the top bar stays visible on a render error and the next
@@ -130,10 +131,33 @@ the Auth0 session lasts. A visitor without the cookie causes no request.
 | `login_required` | removed by the SDK | `useSilentLoginFallback` does one full-page `prompt=none` |
 | `consent_required`, `interaction_required`, none in 10 s | kept | Visitor view |
 
-The full-page check covers browsers that block the Auth0 cookie in an iframe. It runs on `/`
-and `/#/login` only, and carries `appState {silent, from}`: if Auth0 refuses it,
+The full-page check covers browsers that block the Auth0 cookie in an iframe. It runs on `/`,
+`/#/login` and `/#/profile` (DEC-38) only, and carries `appState {silent, from}`: if Auth0 refuses it,
 `LoginFailureRedirect` returns to that page with no message. It cannot loop, because the hint
 cookie is gone on the next load.
+
+## Profile guard
+
+`auth/RequireAuth.tsx` (FT-10) wraps the routes for signed-in users:
+
+| State | `/#/profile` |
+| --- | --- |
+| SDK loading, or leaving for the full-page check | `LoadingState`, no redirect |
+| Visitor | Redirect to `/#/login`, replacing the history entry, with router state `{from: '/profile'}` |
+| Signed in | The page |
+
+A login started from that redirect comes back to the profile page (DEC-37):
+
+1. `LoginPage` passes `appState: {from}` to `loginWithRedirect`.
+2. After the callback, `AuthProvider`'s `onRedirectCallback` removes `code` and `state` and keeps
+   the path in `ReturnPathContext`. It does not use `appState.returnTo`: the SDK writes that with
+   `replaceState`, which a hash router does not notice.
+3. `useReturnAfterLogin` (in `AppLayout`) navigates there, showing `LoadingState` meanwhile, so
+   the landing page does not fetch the greeting on the way.
+
+`returnPathFrom()` accepts only `/profile`. When Auth0 refuses the login (cancel, error),
+`LoginFailureRedirect` keeps the path for the next attempt. A refused code exchange or a wrong
+`state` carries no `appState`, so the next login ends on `/`.
 
 ## Welcome message
 
@@ -187,8 +211,7 @@ leaving the app, and the cached greeting is removed. The Auth0 session stays (OQ
   network errors and 5xx retry at most 2 times.
 - Landing: visitor → `useQuery(['hello'])` (FT-4); signed in → `useQuery(['greeting', sub])`
   (FT-12). Both read the body with `api/readMessage.ts`.
-- Profile: `RequireAuth` guard → redirect to `/#/login` when signed out (FT-10); claims from
-  `useAuth0().user` (FT-11).
+- Profile: `RequireAuth` guard (see "Profile guard"); claims from `useAuth0().user` (FT-11).
 
 ## Material 3 theme
 

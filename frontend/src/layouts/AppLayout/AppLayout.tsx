@@ -5,6 +5,7 @@ import { Outlet, useLocation } from 'react-router';
 import { TopBar } from './TopBar';
 
 import { LoginFailureRedirect } from '@/auth/LoginFailureRedirect';
+import { useReturnAfterLogin } from '@/auth/useReturnAfterLogin';
 import { useSilentLoginFallback } from '@/auth/useSilentLoginFallback';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { LoadingState } from '@/components/LoadingState';
@@ -14,6 +15,7 @@ export function AppLayout() {
   const { pathname } = useLocation();
   // While the app leaves for the full-page silent check, show neither view.
   const redirecting = useSilentLoginFallback();
+  const returning = useReturnAfterLogin();
   return (
     <>
       <LoginFailureRedirect />
@@ -21,7 +23,7 @@ export function AppLayout() {
       <Box component="main" sx={{ p: 3 }}>
         <ErrorBoundary key={pathname}>
           <Suspense fallback={<LoadingState />}>
-            {redirecting ? <LoadingState /> : <Outlet />}
+            {redirecting || returning ? <LoadingState /> : <Outlet />}
           </Suspense>
         </ErrorBoundary>
       </Box>
