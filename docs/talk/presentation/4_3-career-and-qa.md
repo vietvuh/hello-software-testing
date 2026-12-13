@@ -2,8 +2,11 @@
 
 To finish, a few words on testing as a career, then your questions.
 
-- **Roles:** QA engineer; SDET (software development engineer in test), also known as **Test
-  Automation Engineer**.
+- **Roles** (titles vary between companies):
+  - **QA engineer:** looks after quality as a whole: test design, exploratory and manual testing.
+  - **Test Automation Engineer:** builds and maintains the automated tests.
+  - **SDET** (software development engineer in test): a software developer who builds test
+    frameworks and tools, and helps make the product testable.
 - **Skills to build:** one programming language, Playwright, API testing, SQL, CI.
 - **Good developers test their own code.**
 
