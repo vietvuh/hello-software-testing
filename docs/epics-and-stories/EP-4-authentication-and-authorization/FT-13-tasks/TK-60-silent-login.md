@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#90](https://github.com/vietvuh/hello-software-testing/issues/90) |
 | Feature | [FT-13](../FT-13-silent-login.md) |
-| Status | In progress: implemented, not merged |
+| Status | Done |
 | Requirements | REQ-APP-23, REQ-NFR-01 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-58; for running against Auth0 also TK-26 (Allowed Web Origins) |
 | Estimate | M |

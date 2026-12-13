@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#87](https://github.com/vietvuh/hello-software-testing/issues/87) |
 | Feature | [FT-9](../FT-9-backend-jwt-verification.md) |
-| Status | In progress: all cases automated, not merged |
+| Status | Done |
 | Requirements | REQ-APP-02, 04, 05, 21; REQ-TST-03, 07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-56; for the secured cases also TK-25 to TK-28 (FT-8 is not needed, DEC-30) |
 | Estimate | M |

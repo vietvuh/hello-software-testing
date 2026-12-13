@@ -51,8 +51,8 @@ A purely technical feature, so it breaks down directly into tasks.
 
 | Task | Title | Depends on | Estimate | Status | Issue |
 | --- | --- | --- | --- | --- | --- |
-| [TK-52](FT-5-tasks/TK-52-welcome-api.md) | Welcome API: GET /backend/v0/hello | TK-4, TK-5, TK-31 | S | Done | — |
-| [TK-53](FT-5-tasks/TK-53-api-tests-welcome.md) | Functional tests for the Welcome API | TK-52, TK-40 | M | Done | — |
+| [TK-52](FT-5-tasks/TK-52-welcome-api.md) | Welcome API: GET /backend/v0/hello | TK-4, TK-5, TK-31 | S | Done | [#82](https://github.com/vietvuh/hello-software-testing/issues/82) |
+| [TK-53](FT-5-tasks/TK-53-api-tests-welcome.md) | Functional tests for the Welcome API | TK-52, TK-40 | M | Done | [#83](https://github.com/vietvuh/hello-software-testing/issues/83) |
 
 ## Test focus
 

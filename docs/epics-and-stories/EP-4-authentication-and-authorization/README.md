@@ -25,8 +25,8 @@ user pool and issues the tokens; the frontend obtains them with the Authorizatio
 
 | ID | Feature | Status | Issue |
 | --- | --- | --- | --- |
-| [FT-8](FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | In progress | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
-| [FT-9](FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | In progress | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
+| [FT-8](FT-8-frontend-login-with-auth0.md) | Frontend login with Auth0 (Authorization Code + PKCE) | Done | [#16](https://github.com/vietvuh/hello-software-testing/issues/16) |
+| [FT-9](FT-9-backend-jwt-verification.md) | Backend JWT verification with Auth0 | Done | [#17](https://github.com/vietvuh/hello-software-testing/issues/17) |
 | [FT-13](FT-13-silent-login.md) | Silent login with an existing Auth0 session | In progress | [#21](https://github.com/vietvuh/hello-software-testing/issues/21) |
 
 ## Risks and non-functional needs

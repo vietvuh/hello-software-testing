@@ -2,9 +2,9 @@
 
 | Field | Value |
 | --- | --- |
-| Issue | — (added when synced to the GitHub Project) |
+| Issue | [#93](https://github.com/vietvuh/hello-software-testing/issues/93) |
 | Feature | [FT-12](../FT-12-signed-in-landing-page.md) |
-| Status | In progress: all cases automated, not merged |
+| Status | Done |
 | Requirements | REQ-APP-03, 16, 17, REQ-TST-04, REQ-TST-07 ([docs/requirements](../../../requirements/README.md)) |
 | Depends on | TK-61, TK-62; for the secured cases also TK-27, TK-28 |
 | Estimate | M |
