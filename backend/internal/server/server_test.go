@@ -223,7 +223,7 @@ const (
 	requiredBody  = `{"error-code":"ERR_TOKEN_REQUIRED","error-message":"Token is missing"}`
 	illegalBody   = `{"error-code":"ERR_ILLEGAL_TOKEN","error-message":"Token is illegal"}`
 	notFoundBody  = `{"error-code":"ERR_NOT_FOUND","error-message":"Page not Found"}`
-	greetingBody  = `{"message":"Hello"}`
+	greetingBody  = `{"message":"Hello Test Student"}`
 	junkAuthValue = "Bearer junk"
 )
 

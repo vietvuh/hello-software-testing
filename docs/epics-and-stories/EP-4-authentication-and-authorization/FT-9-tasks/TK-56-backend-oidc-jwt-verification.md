@@ -23,7 +23,7 @@ Backend task: work only in `backend/`, following [backend/design/](../../../../b
 - `internal/auth`: a `Validator` interface with the Auth0 implementation (RS256 only, keys
   from `https://<AUTH0_DOMAIN>/.well-known/jwks.json`, `iss`, `aud`, `exp`, `nbf`, clock
   skew of 60 s, DEC-29), and the middleware that puts `User{Sub, Name}` in the request
-  context. `Name` is the claim `https://hello-software-testing/name` (TK-27), else `sub`.
+  context. `Name` is the claim `full-name` (TK-27, DEC-31), else `sub`.
 - Fetch the JWKS on first use, not at start-up, so the backend starts and `/health` answers
   without Auth0. Cache the keys and refresh them on an unknown `kid`.
 - Missing header or bare `Bearer` → `apierror.TokenRequired()`; every other failure →

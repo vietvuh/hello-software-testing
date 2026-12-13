@@ -30,7 +30,7 @@ In:
 
 Out of scope:
 
-- The greeting text "Hello <name>" and the signed-in page (FT-12).
+- The signed-in page (FT-12).
 - Login, logout and silent login in the browser (FT-8, FT-13).
 - Auth0 tenant settings (FT-3) and performance (k6).
 
@@ -77,6 +77,21 @@ Rules are checked in order; `-` means the condition is not reached.
 | Within `nbf` and `exp` | - | - | - | - | no | yes |
 | **Status** | 401 | 401 | 401 | 401 | 401 | 200 |
 | **error-code** | `ERR_TOKEN_REQUIRED` | `ERR_ILLEGAL_TOKEN` | `ERR_ILLEGAL_TOKEN` | `ERR_ILLEGAL_TOKEN` | `ERR_ILLEGAL_TOKEN` | - |
+
+Each column is a rule: one combination of answers, with the result it must give. Every rule
+needs at least one test.
+
+| Rule | The request | Result | Test cases |
+| --- | --- | --- | --- |
+| R1 No token | No `Authorization` header, an empty one, or `Bearer` with nothing after it | `401 ERR_TOKEN_REQUIRED` | TC-GREET-02, 03, 04 |
+| R2 Not a bearer JWT | Another scheme, or `Bearer` followed by something that is not a well-formed JWT | `401 ERR_ILLEGAL_TOKEN` | TC-GREET-05, 06 |
+| R3 Signature not ours | A JWT that is unsigned, uses another algorithm or key, or was changed | `401 ERR_ILLEGAL_TOKEN` | TC-GREET-07, 08, 09 |
+| R4 Not for us | Signed by our tenant, but the issuer or audience is wrong | `401 ERR_ILLEGAL_TOKEN` | TC-GREET-10, TC-JWT-03, 04 |
+| R5 Outside its time | Issuer and audience are ours, but the token is expired or not yet valid | `401 ERR_ILLEGAL_TOKEN` | TC-JWT-01, 02 |
+| R6 Valid | Every check passes | `200` | TC-GREET-01, TC-JWT-05 |
+
+A valid token also needs a `sub` claim (DEC-29). The table leaves it out to stay readable;
+TC-JWT-05 covers it.
 
 ### Expiry boundaries
 

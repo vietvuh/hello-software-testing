@@ -158,10 +158,10 @@ The backend is a resource server: it only verifies access tokens. The library is
    `AUTH0_AUDIENCE`, `exp` (required) and `nbf` with 60 s clock skew, and `sub` (required).
    Any failure → `401 ERR_ILLEGAL_TOKEN`; the reason is not sent to the client.
 3. On success a `User{Sub, Name}` goes into the request context (`Name` from the claim
-   `https://hello-software-testing/name`, fallback `sub`). Handlers read it with
+   `full-name`, fallback `sub`). Handlers read it with
    `auth.UserFrom` and answer `500` when it is missing, so a lost middleware fails closed.
 
-`GET /greeting` answers `{"message": "Hello"}` until FT-12 adds the name.
+`GET /greeting` answers `{"message": "Hello <Name>"}`.
 
 ### Signing keys
 

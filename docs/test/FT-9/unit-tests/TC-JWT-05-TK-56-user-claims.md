@@ -13,7 +13,7 @@ Run with `go test -race ./...` in `backend/`.
 | Automated test | `TestUserClaims` in `backend/internal/auth/validator_test.go` |
 
 - **Preconditions:** a test-generated RSA key and a stub JWKS served locally; the real Auth0 is never called.
-- **Test data:** valid tokens with and without the claim `https://hello-software-testing/name`, and with it empty; and one token without `sub`.
+- **Test data:** valid tokens with and without the claim `full-name`, and with it empty; and one token without `sub`.
 - **Expected result:** the request context holds `sub`, and `Name` is the claim value; when the claim is absent or empty, `Name` is `sub`. The token without `sub` gives `401 ERR_ILLEGAL_TOKEN`.
 
 Design: [test-design.md](../test-design.md).

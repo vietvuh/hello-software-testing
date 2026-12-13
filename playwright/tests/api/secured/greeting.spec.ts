@@ -1,6 +1,6 @@
 // The greeting with real Auth0 tokens, taken at login by tests/setup/auth.setup.ts.
 import { expectIllegalToken } from '../../../src/api/assertions/unauthorized';
-import { withChangedSignature, withClaims } from '../../../src/api/builders/jwt';
+import { readClaims, withChangedSignature, withClaims } from '../../../src/api/builders/jwt';
 import { expect, test } from '../../../src/fixtures/api.fixture';
 
 const bearer = (token: string) => ({ Authorization: `Bearer ${token}` });
@@ -14,8 +14,10 @@ test('TC-GREET-01 a valid Auth0 access token is accepted @api', async ({
 
   expect(response.status()).toBe(200);
   expect(response.headers()['content-type']).toContain('application/json');
-  // The text "Hello <name>" comes with FT-12.
-  expect((await response.json()) as unknown).toHaveProperty('message', expect.any(String));
+  // The name is the `full-name` claim, else `sub` (DEC-31).
+  const claims = readClaims(tokens.accessToken);
+  const name = String(claims['full-name'] || claims.sub);
+  expect((await response.json()) as unknown).toEqual({ message: `Hello ${name}` });
 });
 
 // TC-GREET-09: docs/test/FT-9/test-cases/TC-GREET-09-TK-56-tampered-token.md

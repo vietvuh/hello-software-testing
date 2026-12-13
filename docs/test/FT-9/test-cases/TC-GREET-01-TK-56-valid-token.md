@@ -12,6 +12,6 @@
 - **Preconditions:** the backend is configured for the test tenant (`AUTH0_DOMAIN`, `AUTH0_AUDIENCE`); the test user (TK-28) has logged in through Auth0 in the `setup` project (DEC-30).
 - **Test data:** the access token captured at login; `GET /backend/v0/greeting`.
 - **Steps:** send the request with `Authorization: Bearer <access token>`.
-- **Expected result:** status `200`; `Content-Type` contains `application/json`; the body has a `message` string. The text "Hello <name>" belongs to FT-12 and is not checked here.
+- **Expected result:** status `200`; `Content-Type` contains `application/json`; the body is `{"message": "Hello <name>"}`, where `<name>` is the token's `full-name` claim, or `sub` when the claim is absent or empty (DEC-31).
 
 Design: [test-design.md](../test-design.md).

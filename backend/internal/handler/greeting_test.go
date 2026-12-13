@@ -37,7 +37,7 @@ func TestGreeting(t *testing.T) {
 		require.NoError(t, auth.RequireJWT(anyToken{})(greeting)(c))
 
 		assert.Equal(t, http.StatusOK, rec.Code)
-		assert.JSONEq(t, `{"message":"Hello"}`, rec.Body.String())
+		assert.JSONEq(t, `{"message":"Hello Test Student"}`, rec.Body.String())
 	})
 
 	t.Run("fails closed without the middleware", func(t *testing.T) {

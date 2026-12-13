@@ -14,10 +14,10 @@ type greetingResponse struct {
 }
 
 // Greeting answers a signed-in user. GET /backend/v0/greeting, private.
-// FT-12 changes the message to "Hello <name>".
 func (h *Handlers) Greeting(c *echo.Context) error {
-	if _, ok := auth.UserFrom(c.Request().Context()); !ok {
+	user, ok := auth.UserFrom(c.Request().Context())
+	if !ok {
 		return apierror.Internal() // the route was registered without the JWT middleware
 	}
-	return c.JSON(http.StatusOK, greetingResponse{Message: "Hello"})
+	return c.JSON(http.StatusOK, greetingResponse{Message: "Hello " + user.Name})
 }

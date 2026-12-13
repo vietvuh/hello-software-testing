@@ -7,8 +7,8 @@ under `/backend/v0`, with public endpoints and one endpoint protected by Auth0-i
 > [FT-1](../docs/epics-and-stories/EP-1-initialize-project-structure/FT-1-backend-application-layout.md)
 > and [FT-9](../docs/epics-and-stories/EP-4-authentication-and-authorization/FT-9-backend-jwt-verification.md).
 > The `/hello`, `/health` and `/greeting` endpoints, token verification, the OpenAPI spec and
-> the Docker image build work. `/greeting` answers `{"message": "Hello"}`; the user's name
-> comes with FT-12.
+> the Docker image build work. `/greeting` answers `{"message": "Hello <name>"}` with the
+> token's `full-name` claim.
 
 ## Start here
 
@@ -28,7 +28,7 @@ these files in the same pull request.
 | --- | --- | --- | --- |
 | `GET /backend/v0/hello` | Public | `200 {"message": "Welcome to <APP_NAME>"}` | — |
 | `GET /backend/v0/health` | Public | `200 {"status": "UP"}` | — |
-| `GET /backend/v0/greeting` | Bearer JWT (Auth0) | `200 {"message": "Hello"}` (name: FT-12) | `401 ERR_TOKEN_REQUIRED`, `401 ERR_ILLEGAL_TOKEN` |
+| `GET /backend/v0/greeting` | Bearer JWT (Auth0) | `200 {"message": "Hello <full-name>"}` | `401 ERR_TOKEN_REQUIRED`, `401 ERR_ILLEGAL_TOKEN` |
 | Any other path or method under `/backend/*` | — | — | `404 ERR_NOT_FOUND` |
 
 Exact contracts: [.kiro/steering/product.md](../.kiro/steering/product.md) and the OpenAPI spec.
@@ -161,7 +161,7 @@ With a real token: get an access token for your Auth0 API (for a test user, see 
 
 ```bash
 curl -i -H "Authorization: Bearer $ACCESS_TOKEN" http://localhost:8000/backend/v0/greeting
-# 200 {"message":"Hello"}
+# 200 {"message":"Hello Vu Hoang Viet"}  (the full-name claim of your token)
 ```
 
 ### Troubleshooting

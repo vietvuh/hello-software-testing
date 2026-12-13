@@ -14,7 +14,7 @@ import (
 
 const (
 	clockSkew = 60 * time.Second // DEC-29
-	nameClaim = "https://hello-software-testing/name"
+	nameClaim = "full-name"      // set by an Auth0 post-login Action (DEC-31)
 )
 
 // Auth0Validator verifies access tokens of one Auth0 tenant for one API.

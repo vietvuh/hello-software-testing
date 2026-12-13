@@ -33,13 +33,16 @@ export function hmacToken(): string {
   return `${input}.${createHmac('sha256', 'any-secret').update(input).digest('base64url')}`;
 }
 
+/** The payload of a JWT, read without checking the signature. */
+export function readClaims(token: string): Record<string, unknown> {
+  const [, payload = ''] = token.split('.');
+  return JSON.parse(Buffer.from(payload, 'base64url').toString()) as Record<string, unknown>;
+}
+
 /** A real token with claims changed, so its signature no longer fits. */
 export function withClaims(token: string, change: (claims: Record<string, unknown>) => void) {
   const [header = '', payload = '', signature = ''] = token.split('.');
-  const claims = JSON.parse(Buffer.from(payload, 'base64url').toString()) as Record<
-    string,
-    unknown
-  >;
+  const claims = readClaims(`${header}.${payload}`);
   change(claims);
   return `${header}.${encode(claims)}.${signature}`;
 }

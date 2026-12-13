@@ -16,8 +16,8 @@ the top bar shows **Profile** and **Logout** instead of **Login**.
 ## Scope
 
 1. Backend: `GET /backend/v0/greeting` returns `200 {"message": "Hello <name>"}` with the
-   name from the verified Auth0 token (name claim, fallback `sub`). Token checks come from
-   FT-9.
+   name from the verified Auth0 token (`full-name` claim, fallback `sub`; DEC-31). Token
+   checks come from FT-9. **Implemented.**
 2. Frontend: when signed in, the landing page calls `/greeting` with the access token and
    shows its message instead of the welcome message.
 3. Top bar when signed in: **Profile** (to `/#/profile`) and **Logout** (logout from FT-8).
