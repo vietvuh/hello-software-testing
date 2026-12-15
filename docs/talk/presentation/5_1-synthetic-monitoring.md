@@ -7,6 +7,8 @@ your system, such as an API call, a page load or a full login flow. They check t
 correctly and quickly. No real user is involved, so you get **alerts about outages or slowness
 before customers notice**.
 
+<img src="../assets/synthetic-monitoring.svg" alt="Probes in several locations send requests to the system on a schedule, check the responses for status and speed, and raise an alert when a check fails" width="960">
+
 - **Tools:** Grafana Cloud Synthetic Monitoring (built on k6) and New Relic Synthetics.
 - **Check types:** ping, HTTP or API, scripted browser (a login flow).
 - **Compare:**

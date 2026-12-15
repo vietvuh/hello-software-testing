@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" font-family="Segoe UI, Arial, sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b91c1c"/></marker>
+</defs>
+<rect width="960" height="460" fill="#ffffff"/>
+<text x="480" y="36" font-size="22" fill="#1f2937" font-weight="bold" text-anchor="middle">Synthetic monitoring: virtual users check the system around the clock</text>
+
+<text x="140" y="80" font-size="17" fill="#1f2937" font-weight="bold" text-anchor="middle">Probes (virtual users)</text>
+<rect x="30" y="95" width="220" height="70" rx="8" fill="#eaf2fe" stroke="#1f6feb" stroke-width="2"/>
+<text x="140" y="122" font-size="16" fill="#102342" font-weight="bold" text-anchor="middle">Location A</text>
+<text x="140" y="146" font-size="14" fill="#1f2937" text-anchor="middle">runs on a schedule</text>
+<rect x="30" y="180" width="220" height="70" rx="8" fill="#eaf2fe" stroke="#1f6feb" stroke-width="2"/>
+<text x="140" y="207" font-size="16" fill="#102342" font-weight="bold" text-anchor="middle">Location B</text>
+<text x="140" y="231" font-size="14" fill="#1f2937" text-anchor="middle">every minute, say</text>
+<rect x="30" y="265" width="220" height="70" rx="8" fill="#eaf2fe" stroke="#1f6feb" stroke-width="2"/>
+<text x="140" y="292" font-size="16" fill="#102342" font-weight="bold" text-anchor="middle">Location C</text>
+<text x="140" y="316" font-size="14" fill="#1f2937" text-anchor="middle">Grafana, New Relic</text>
+
+<text x="500" y="80" font-size="17" fill="#1f2937" font-weight="bold" text-anchor="middle">Your system</text>
+<rect x="390" y="95" width="220" height="240" rx="8" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<rect x="408" y="115" width="184" height="54" rx="6" fill="#ffffff" stroke="#6b7280"/>
+<text x="500" y="148" font-size="15" fill="#1f2937" text-anchor="middle">API call: GET /hello</text>
+<rect x="408" y="185" width="184" height="54" rx="6" fill="#ffffff" stroke="#6b7280"/>
+<text x="500" y="218" font-size="15" fill="#1f2937" text-anchor="middle">Page load</text>
+<rect x="408" y="255" width="184" height="60" rx="6" fill="#ffffff" stroke="#6b7280"/>
+<text x="500" y="290" font-size="15" fill="#1f2937" text-anchor="middle">Full login flow</text>
+
+<line x1="250" y1="200" x2="388" y2="200" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="319" y="190" font-size="14" fill="#1f2937" text-anchor="middle">requests</text>
+<line x1="388" y1="232" x2="252" y2="232" stroke="#1f2937" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="319" y="256" font-size="14" fill="#1f2937" text-anchor="middle">responses</text>
+
+<text x="800" y="80" font-size="17" fill="#1f2937" font-weight="bold" text-anchor="middle">Checks and alerts</text>
+<rect x="690" y="95" width="220" height="110" rx="8" fill="#ecfdf5" stroke="#15803d" stroke-width="2"/>
+<text x="800" y="124" font-size="16" fill="#14532d" font-weight="bold" text-anchor="middle">Is it correct and fast?</text>
+<text x="800" y="150" font-size="14" fill="#1f2937" text-anchor="middle">status 200</text>
+<text x="800" y="172" font-size="14" fill="#1f2937" text-anchor="middle">response under 500 ms</text>
+<text x="800" y="194" font-size="14" fill="#1f2937" text-anchor="middle">expected content</text>
+<rect x="690" y="255" width="220" height="80" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+<text x="800" y="285" font-size="16" fill="#7f1d1d" font-weight="bold" text-anchor="middle">Check fails: alert</text>
+<text x="800" y="311" font-size="14" fill="#1f2937" text-anchor="middle">email, Slack, on-call</text>
+<line x1="800" y1="205" x2="800" y2="253" stroke="#b91c1c" stroke-width="2.5" marker-end="url(#r)"/>
+<line x1="612" y1="150" x2="688" y2="150" stroke="#1f2937" stroke-width="2.5" marker-end="url(#a)"/>
+
+<rect x="30" y="375" width="880" height="56" rx="8" fill="#f3f5f8"/>
+<text x="470" y="400" font-size="16" fill="#1f2937" text-anchor="middle">No real user is involved: we hear about an outage or slowness</text>
+<text x="470" y="421" font-size="16" fill="#1f2937" font-weight="bold" text-anchor="middle">before customers notice.</text>
+</svg>
