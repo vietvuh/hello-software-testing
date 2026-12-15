@@ -49,6 +49,7 @@ Read these before changing anything:
 | `docs/epics-and-stories/` | Epics, features, stories (with AC) and tasks |
 | `docs/design/` | High level design, diagrams |
 | `docs/test/` | Test design and test cases per feature: `<FT-id>/` |
+| `docs/assignment/` | Student assignments that use this example (e.g. the Logout test design) |
 | `backend/` | Go + Echo service, `Dockerfile`, `README.md`, `design/` (product, tech, design), `api/` (OpenAPI + Markdown) |
 | `frontend/` | React + Material UI app, `README.md`, `design/` (product, tech, design), `public/config.json`, `Dockerfile` |
 | `playwright/` | Playwright functional (API) and E2E tests: `README.md`, `design/` (product, tech, design), `test-cases/`, then `src/` and `tests/` |

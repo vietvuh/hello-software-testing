@@ -23,4 +23,4 @@ Scenario: Enrol in a full course
 
 ---
 
-[← Previous](4_0-wrap-up.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · [Next →](4_2-takeaways.md) · 4.1
+[← Previous](4_0-wrap-up.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · [Next →](4_2-assignment-logout.md) · 4.1

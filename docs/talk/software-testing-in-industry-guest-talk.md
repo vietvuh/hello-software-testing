@@ -195,7 +195,9 @@ Keep the demo to about 5 minutes: run Playwright live, show the k6 summary and C
 
 ## Wrap-up, discussion and Q&A (20 min)
 
-Split: 2 min takeaways → 6 min the Part 2 exercise in chat (one boundary and one negative case for a given story; review 2–3 answers live) → 12 min open Q&A, including the career angle.
+Split: 6 min the Part 2 exercise in chat (one boundary and one negative case for a given story; review 2–3 answers live) → 2 min the assignment → 2 min takeaways → 10 min open Q&A, including the career angle.
+
+**Assignment (2 min):** students write the test design and test cases for **Logout** in groups of 3 to 4 over 2 weeks: requirement review, state diagram and decision table, 3 to 5 test cases, traceability, a short manual run with a test report. Full brief: [docs/assignment/logout-test-design.md](../assignment/logout-test-design.md).
 
 **Five takeaways (closing slide)**
 

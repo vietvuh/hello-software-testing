@@ -10,4 +10,4 @@ Before the questions, here is what to take with you from this session.
 
 ---
 
-[← Previous](4_1-discussion-exercise.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · [Next →](4_3-career-and-qa.md) · 4.2
+[← Previous](4_3-assignment-hand-in.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · [Next →](4_5-career-and-qa.md) · 4.4

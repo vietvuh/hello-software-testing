@@ -70,5 +70,7 @@ If a part runs long, cut its examples, never the discussion block.
 ## [4. Wrap-up, discussion and Q&A](4_0-wrap-up.md) (20 min)
 
 - 4.1 [Your turn (6 minutes)](4_1-discussion-exercise.md)
-- 4.2 [Five takeaways](4_2-takeaways.md)
-- 4.3 [Career angle and Q&A](4_3-career-and-qa.md)
+- 4.2 [Assignment: test design and test cases for Logout](4_2-assignment-logout.md)
+- 4.3 [Assignment: what to hand in](4_3-assignment-hand-in.md)
+- 4.4 [Five takeaways](4_4-takeaways.md)
+- 4.5 [Career angle and Q&A](4_5-career-and-qa.md)

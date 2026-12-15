@@ -79,6 +79,7 @@ docs/
   epics-and-stories/     epics, features, stories and tasks
   design/                high level design
   test/                  test plans and test cases, traced to features and AC
+  assignment/            student assignments that use this example
 backend/                 Go + Echo service: README, design/ (product, tech, design), api/, Dockerfile
 frontend/                React + Material UI app: README, design/ (product, tech, design), Dockerfile
 playwright/              functional (API) and E2E tests: README, design/, test-cases/
