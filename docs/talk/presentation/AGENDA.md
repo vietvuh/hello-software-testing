@@ -74,3 +74,8 @@ If a part runs long, cut its examples, never the discussion block.
 - 4.3 [Assignment: what to hand in](4_3-assignment-hand-in.md)
 - 4.4 [Five takeaways](4_4-takeaways.md)
 - 4.5 [Career angle and Q&A](4_5-career-and-qa.md)
+
+## [5. Appendix](5_0-appendix.md) (extra, not timed)
+
+- 5.1 [Synthetic monitoring](5_1-synthetic-monitoring.md)
+- 5.2 [Test-driven development (TDD)](5_2-test-driven-development.md)

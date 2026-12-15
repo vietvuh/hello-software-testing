@@ -20,4 +20,4 @@ Thank you. The example is yours to read: [repository README](../../../README.md)
 
 ---
 
-[← Previous](4_4-takeaways.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · 4.5
+[← Previous](4_4-takeaways.md) · [Agenda](AGENDA.md) · [Section 4](4_0-wrap-up.md) · [Next →](5_0-appendix.md) · 4.5
