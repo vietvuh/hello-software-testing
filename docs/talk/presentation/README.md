@@ -56,6 +56,7 @@ links to the previous and next one.
 | [2. Test design and test cases](2_0-test-design-and-test-cases.md) | 2.1 to 2.13 |
 | [3. Automation testing](3_0-automation-testing.md) | 3.1 to 3.9 |
 | [4. Wrap-up, discussion and Q&A](4_0-wrap-up.md) | 4.1 to 4.5 |
+| [5. Appendix](5_0-appendix.md) | 5.1 to 5.2 |
 
 ## Source material
 
