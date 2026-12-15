@@ -72,4 +72,5 @@ Scenario: After logout Profile is no longer reachable
 - The state diagram shows what happens **before, during and after** logout, on every page.
 - Every case has one clear expected result: the exact page, text or request, never "works
   correctly".
-- Every rule and every Acceptance Criterion has at least one case, and the gaps are written down.
+- Both Acceptance Criteria have at least one case, and the rules you do not cover are listed
+  under "Not covered" with a reason.
