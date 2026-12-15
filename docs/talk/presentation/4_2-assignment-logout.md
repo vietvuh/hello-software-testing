@@ -17,8 +17,8 @@ Scenario: Logout
 
 1. **Review** the requirement: what is unclear or missing?
 2. **Design** the tests: a state diagram and a decision table, with the template from 2.5.
-3. **Write** 12 to 20 test cases: normal, abnormal, boundary and security.
-4. **Run** some of them on the app and report what you find.
+3. **Write** 3 to 5 test cases: normal, abnormal, boundary or security.
+4. **Run** them on the app and report what you find.
 
 > Speaker note: the team has only two Logout cases today, both happy paths. Hint at what is
 > missing without giving it away: "What about a second tab? The Back button?"

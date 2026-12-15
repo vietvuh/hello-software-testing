@@ -45,13 +45,13 @@ Scenario: After logout Profile is no longer reachable
 
 | Part | Task | Marks |
 | --- | --- | --- |
-| A. Review the requirement | Write at least 5 questions or gaps in the feature above. For each: why it matters for testing, and the answer you assume. | 15 |
+| A. Review the requirement | Write about 3 questions or gaps in the feature above. For each: why it matters for testing, and the answer you assume. | 15 |
 | B. Test design | Follow the [test design template](../talk/presentation/2_5-test-design-template.md): scope, test basis, environment and test data, risks, techniques, coverage, not covered, open questions. Include a **UML state diagram** (visitor, signed in, logged out, and the pages) and a **decision table** (for example: which page you log out from × other tabs open × Auth0 reachable). | 30 |
-| C. Test cases | 12 to 20 test cases in the [test case structure](../talk/presentation/2_10-test-case-structure.md). Mix [normal, abnormal and boundary cases](../talk/presentation/2_8-normal-abnormal-boundary.md), plus security cases. Someone else must be able to run each one without asking you. | 30 |
+| C. Test cases | 3 to 5 test cases in the [test case structure](../talk/presentation/2_10-test-case-structure.md). Include at least one normal, one abnormal and one boundary or security case ([normal, abnormal and boundary cases](../talk/presentation/2_8-normal-abnormal-boundary.md)). Someone else must be able to run each one without asking you. | 30 |
 | D. Traceability | A table from each rule and Acceptance Criterion above to its test cases, and a list of what you do not cover, with the reason. | 10 |
-| E. Run and plan | Run at least 5 of your cases by hand on the app and write a short [test report](../talk/presentation/2_13-test-report.md). Record any bug you find. For every case, say: manual or automated, and at which level (unit, functional, E2E). | 10 |
+| E. Run and plan | Run all your cases by hand on the app and write a short [test report](../talk/presentation/2_13-test-report.md). Record any bug you find. For every case, say: manual or automated, and at which level (unit, functional, E2E). | 10 |
 | F. Reflection | Half a page: which failure of Logout would hurt users most, and which technique gave you the most useful cases. | 5 |
-| Bonus | Automate 2 or more of your cases with Playwright. | +10 |
+| Bonus | Automate about 3 of your cases with Playwright. | +10 |
 
 ## Where to start
 
